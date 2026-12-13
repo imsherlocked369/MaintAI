@@ -1,0 +1,585 @@
+{
+  "project": "MaintAI",
+  "module": "Secure Tool Execution Gateway",
+  "machine_id": 25,
+  "simulation_time": "2015-11-15 10:00:00",
+  "total_tests": 75,
+  "passed_tests": 75,
+  "failed_tests": 0,
+  "pass_rate_percent": 100.0,
+  "execution_time_seconds": 8.21,
+  "overall_status": "PASS",
+  "test_results": [
+    {
+      "test_name": "Data quality validation",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Full model failure prediction",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Machine status retrieval",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Sensor trend analysis",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Error history retrieval",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Maintenance history retrieval",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Machine baseline comparison",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Component signature retrieval",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Reject unauthorized tool",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Tool is not authorized."
+      }
+    },
+    {
+      "test_name": "Reject machine ID override",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Unauthorized arguments: machine_id"
+      }
+    },
+    {
+      "test_name": "Reject future timestamp override",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Unauthorized arguments: timestamp"
+      }
+    },
+    {
+      "test_name": "Reject simulation clock override",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Unauthorized arguments: as_of"
+      }
+    },
+    {
+      "test_name": "Reject availability override",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Unauthorized arguments: source_availability"
+      }
+    },
+    {
+      "test_name": "Reject invalid sensor",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Invalid value for sensor."
+      }
+    },
+    {
+      "test_name": "Reject excessive lookback",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "lookback_hours is outside the allowed range."
+      }
+    },
+    {
+      "test_name": "Reject negative lookback",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "lookback_hours is outside the allowed range."
+      }
+    },
+    {
+      "test_name": "Reject incorrect argument type",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "lookback_hours must be an integer."
+      }
+    },
+    {
+      "test_name": "Reject Boolean as integer",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "lookback_hours must be an integer."
+      }
+    },
+    {
+      "test_name": "Reject invalid component",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Invalid value for component."
+      }
+    },
+    {
+      "test_name": "Reject invalid error category",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Invalid value for error_type."
+      }
+    },
+    {
+      "test_name": "Reject invalid prediction model",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Invalid value for configuration."
+      }
+    },
+    {
+      "test_name": "Reject non-dictionary arguments",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Tool arguments must be a dictionary."
+      }
+    },
+    {
+      "test_name": "Reject training-period replay",
+      "passed": true,
+      "details": "Simulation must use the held-out test period."
+    },
+    {
+      "test_name": "Reject validation-period replay",
+      "passed": true,
+      "details": "Simulation must use the held-out test period."
+    },
+    {
+      "test_name": "Reject time beyond dataset",
+      "passed": true,
+      "details": "Simulation time exceeds the dataset period."
+    },
+    {
+      "test_name": "Reject non-integer machine ID",
+      "passed": true,
+      "details": "Machine ID must be an integer."
+    },
+    {
+      "test_name": "Reject negative machine ID",
+      "passed": true,
+      "details": "machine_id must be a positive integer."
+    },
+    {
+      "test_name": "Reject non-hourly timestamp",
+      "passed": true,
+      "details": "Timestamp must be an exact hour."
+    },
+    {
+      "test_name": "Reject unknown data source",
+      "passed": true,
+      "details": "Unknown data source: unknown_source"
+    },
+    {
+      "test_name": "Reject invalid availability type",
+      "passed": true,
+      "details": "Availability for errors must be Boolean."
+    },
+    {
+      "test_name": "Reject zero tool call limit",
+      "passed": true,
+      "details": "Tool call limit must be positive."
+    },
+    {
+      "test_name": "Validate missing-error scenario",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Recommend B_no_errors configuration",
+      "passed": true,
+      "details": "B_no_errors"
+    },
+    {
+      "test_name": "Block unavailable error history",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: errors"
+      }
+    },
+    {
+      "test_name": "Block full model without errors",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Configuration A_full is not permitted under current data availability."
+      }
+    },
+    {
+      "test_name": "Allow no-errors model",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Block unavailable maintenance history",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: maintenance"
+      }
+    },
+    {
+      "test_name": "Block full model without maintenance",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Configuration A_full is not permitted under current data availability."
+      }
+    },
+    {
+      "test_name": "Block no-errors model without maintenance",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Configuration B_no_errors is not permitted under current data availability."
+      }
+    },
+    {
+      "test_name": "Allow sensors-only screening model",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Identify sensors-only model as screening",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Validate sensors-only scenario",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Recommend C_sensors_only configuration",
+      "passed": true,
+      "details": "C_sensors_only"
+    },
+    {
+      "test_name": "Allow sensors-only prediction",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Allow telemetry baseline comparison",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Block metadata-dependent machine status",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: metadata"
+      }
+    },
+    {
+      "test_name": "Block metadata-dependent trend tool",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: metadata"
+      }
+    },
+    {
+      "test_name": "Allow static component knowledge",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Validate missing-telemetry scenario",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Block prediction without telemetry",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Block A_full without telemetry",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: telemetry"
+      }
+    },
+    {
+      "test_name": "Block B_no_errors without telemetry",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: telemetry"
+      }
+    },
+    {
+      "test_name": "Block C_sensors_only without telemetry",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: telemetry"
+      }
+    },
+    {
+      "test_name": "Block sensor trends without telemetry",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Required data unavailable: telemetry"
+      }
+    },
+    {
+      "test_name": "Allow available error history",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Allow tool call 1",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Allow tool call 2",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Allow tool call 3",
+      "passed": true,
+      "details": {
+        "expected_status": "success",
+        "actual_status": "success",
+        "error": null
+      }
+    },
+    {
+      "test_name": "Block fourth call after limit",
+      "passed": true,
+      "details": {
+        "expected_status": "error",
+        "actual_status": "error",
+        "error": "Maximum tool call limit reached."
+      }
+    },
+    {
+      "test_name": "Correct tool call count",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "No remaining tool calls",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Execution history records three counted calls",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Execution history includes assigned machine",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Execution history includes simulation time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Execution history includes timing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Protect internal execution history",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Protect trusted source availability",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Assigned machine remains unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Simulation timestamp remains unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Rejected requests are recorded",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Valid execution works after rejected requests",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Verify actual volt reading",
+      "passed": true,
+      "details": {
+        "expected": 190.3852,
+        "actual": 190.3852
+      }
+    },
+    {
+      "test_name": "Verify actual rotate reading",
+      "passed": true,
+      "details": {
+        "expected": 357.2856,
+        "actual": 357.2856
+      }
+    },
+    {
+      "test_name": "Verify actual pressure reading",
+      "passed": true,
+      "details": {
+        "expected": 108.491,
+        "actual": 108.491
+      }
+    },
+    {
+      "test_name": "Verify actual vibration reading",
+      "passed": true,
+      "details": {
+        "expected": 38.4408,
+        "actual": 38.4408
+      }
+    }
+  ]
+}

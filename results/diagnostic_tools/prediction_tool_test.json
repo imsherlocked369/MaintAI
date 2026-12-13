@@ -1,0 +1,193 @@
+{
+    "status": "PASSED",
+    "machine_id": 25,
+    "timestamp": "2015-11-15 10:00:00",
+    "configuration_results": [
+        {
+            "status": "success",
+            "tool": "predict_failure",
+            "machine_id": 25,
+            "prediction_timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "prediction_horizon_hours": 24,
+            "configuration": "A_full",
+            "configuration_description": "Sensors, errors, maintenance history and machine metadata",
+            "input_feature_count": 97,
+            "component_risk_scores": {
+                "comp1": 0.0,
+                "comp2": 0.0,
+                "comp3": 0.0,
+                "comp4": 0.0
+            },
+            "component_results": [
+                {
+                    "component": "comp1",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.54765703,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp2",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.68840554,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp3",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.35970102,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp4",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.74865736,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                }
+            ],
+            "flagged_components": [],
+            "investigation_recommended": false,
+            "screening_only": false,
+            "score_type": "uncalibrated_random_forest_score",
+            "limitations": [
+                "Risk scores are not calibrated probabilities.",
+                "Models were trained on a synthetic dataset.",
+                "Predictions are not confirmed physical diagnoses.",
+                "A prediction below threshold does not guarantee that the machine is healthy."
+            ],
+            "execution_time_ms": 1711.88
+        },
+        {
+            "status": "success",
+            "tool": "predict_failure",
+            "machine_id": 25,
+            "prediction_timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "prediction_horizon_hours": 24,
+            "configuration": "B_no_errors",
+            "configuration_description": "Sensors, maintenance history and machine metadata",
+            "input_feature_count": 77,
+            "component_risk_scores": {
+                "comp1": 0.0,
+                "comp2": 0.0,
+                "comp3": 0.0,
+                "comp4": 0.0
+            },
+            "component_results": [
+                {
+                    "component": "comp1",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.43516726,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp2",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.60347459,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp3",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.73777771,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp4",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.45787589,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                }
+            ],
+            "flagged_components": [],
+            "investigation_recommended": false,
+            "screening_only": false,
+            "score_type": "uncalibrated_random_forest_score",
+            "limitations": [
+                "Risk scores are not calibrated probabilities.",
+                "Models were trained on a synthetic dataset.",
+                "Predictions are not confirmed physical diagnoses.",
+                "A prediction below threshold does not guarantee that the machine is healthy.",
+                "Historical error features are excluded. Additional investigation is recommended."
+            ],
+            "execution_time_ms": 189.44
+        },
+        {
+            "status": "success",
+            "tool": "predict_failure",
+            "machine_id": 25,
+            "prediction_timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "prediction_horizon_hours": 24,
+            "configuration": "C_sensors_only",
+            "configuration_description": "Current and historical sensor data",
+            "input_feature_count": 64,
+            "component_risk_scores": {
+                "comp1": 0.0,
+                "comp2": 0.0,
+                "comp3": 0.0,
+                "comp4": 0.0
+            },
+            "component_results": [
+                {
+                    "component": "comp1",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.48610019,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp2",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.94803236,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp3",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.76742026,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                },
+                {
+                    "component": "comp4",
+                    "risk_score": 0.0,
+                    "decision_threshold": 0.88496454,
+                    "threshold_exceeded": false,
+                    "decision": "below_threshold"
+                }
+            ],
+            "flagged_components": [],
+            "investigation_recommended": false,
+            "screening_only": true,
+            "score_type": "uncalibrated_random_forest_score",
+            "limitations": [
+                "Risk scores are not calibrated probabilities.",
+                "Models were trained on a synthetic dataset.",
+                "Predictions are not confirmed physical diagnoses.",
+                "A prediction below threshold does not guarantee that the machine is healthy.",
+                "Sensor-only screening has low precision. Do not use it as the sole basis for maintenance authorization."
+            ],
+            "execution_time_ms": 164.1
+        }
+    ],
+    "future_timestamp_guard": {
+        "status": "error",
+        "tool": "predict_failure",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 11:00:00",
+        "configuration": "A_full",
+        "error_type": "ValueError",
+        "message": "Future prediction requests are not allowed."
+    },
+    "future_guard_passed": true
+}

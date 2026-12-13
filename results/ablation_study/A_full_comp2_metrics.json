@@ -1,0 +1,20 @@
+{
+    "threshold": 0.6884055393634045,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "average_precision": 1.0,
+    "roc_auc": 0.9999999999999999,
+    "true_positives": 1296,
+    "true_negatives": 171504,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "false_positive_rate": 0.0,
+    "positive_prevalence": 0.0075,
+    "experiment": "A_full",
+    "component": "comp2",
+    "feature_count": 97,
+    "training_seconds": null,
+    "inference_seconds": 0.11390660000006392
+}

@@ -1,0 +1,4 @@
+split,no_upcoming_failure,one_component,two_components,three_components,four_components,multiple_components
+train,508204,9720,576,0,0,576
+validation,169536,3072,192,0,0,192
+test,169756,2928,216,0,0,216

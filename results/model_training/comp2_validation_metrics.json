@@ -1,0 +1,20 @@
+{
+    "threshold": 0.6884055393634045,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "average_precision": 1.0,
+    "roc_auc": 0.9999999999999999,
+    "true_negatives": 171504,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_positives": 1296,
+    "false_positive_rate": 0.0,
+    "false_positive_hours_per_1000": 0.0,
+    "positive_prevalence": 0.0075,
+    "component": "comp2",
+    "training_seconds": 18.8023005999994,
+    "validation_inference_seconds": 0.11423699999977543,
+    "default_threshold_f1": 1.0
+}

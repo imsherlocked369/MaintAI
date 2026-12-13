@@ -1,0 +1,51 @@
+{
+  "file_count": 32,
+  "by_directory": {
+    "agents": 6,
+    "config": 1,
+    "tools": 6,
+    "tests": 8,
+    "evaluation": 2,
+    "preprocessing": 6,
+    "models": 3,
+    "simulation": 0
+  },
+  "zero_byte": [
+    "tools/tool_gateway.py"
+  ],
+  "whitespace_only": [],
+  "syntax_errors": [],
+  "placeholder_functions": [],
+  "missing_local_symbols": [
+    {
+      "file": "agents/diagnostic_agent.py",
+      "line": 37,
+      "from": "tools.tool_gateway",
+      "symbol": "ToolGateway"
+    },
+    {
+      "file": "agents/diagnostic_tool_definitions.py",
+      "line": 11,
+      "from": "tools.tool_gateway",
+      "symbol": "TOOL_REGISTRY"
+    },
+    {
+      "file": "tests/test_tool_gateway.py",
+      "line": 15,
+      "from": "tools.tool_gateway",
+      "symbol": "ToolGateway"
+    }
+  ],
+  "unresolved_imports": [],
+  "third_party_imports": [
+    "dotenv",
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "openai",
+    "pandas",
+    "pyarrow",
+    "seaborn",
+    "sklearn"
+  ]
+}

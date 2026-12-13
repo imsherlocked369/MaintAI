@@ -1,0 +1,20 @@
+{
+    "threshold": 0.8849645418457974,
+    "accuracy": 0.9856134259259259,
+    "precision": 0.22448275862068964,
+    "recall": 0.7331081081081081,
+    "f1": 0.3437170010559662,
+    "average_precision": 0.20136952094360228,
+    "roc_auc": 0.9901351981518725,
+    "true_positives": 651,
+    "true_negatives": 169663,
+    "false_positives": 2249,
+    "false_negatives": 237,
+    "false_positive_rate": 0.01308227465214761,
+    "positive_prevalence": 0.005138888888888889,
+    "experiment": "C_sensors_only",
+    "component": "comp4",
+    "feature_count": 64,
+    "training_seconds": 37.46710960000007,
+    "inference_seconds": 0.31014279999999417
+}

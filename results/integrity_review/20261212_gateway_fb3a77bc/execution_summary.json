@@ -1,0 +1,49 @@
+[
+  {
+    "arguments": [
+      "--suite",
+      "tool_gateway"
+    ],
+    "exit_code": 0,
+    "credential_detected": false,
+    "log_file": "tool_gateway.log"
+  },
+  {
+    "arguments": [
+      "--suite",
+      "diagnostic_report"
+    ],
+    "exit_code": 0,
+    "credential_detected": false,
+    "log_file": "diagnostic_report.log"
+  },
+  {
+    "arguments": [
+      "--run",
+      "tests\\test_llm_connection.py"
+    ],
+    "exit_code": 0,
+    "credential_detected": false,
+    "log_file": "test_llm_connection.log"
+  },
+  {
+    "arguments": [
+      "--run",
+      "tests\\test_chat_function_calling.py"
+    ],
+    "exit_code": 0,
+    "credential_detected": false,
+    "log_file": "test_chat_function_calling.log"
+  },
+  {
+    "arguments": [
+      "--run",
+      "evaluation\\run_diagnostic_scenarios.py",
+      "--scenario",
+      "DEV02"
+    ],
+    "exit_code": 0,
+    "credential_detected": false,
+    "log_file": "run_diagnostic_scenarios.log"
+  }
+]

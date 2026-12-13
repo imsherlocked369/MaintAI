@@ -1,0 +1,370 @@
+{
+    "status": "PASSED",
+    "machine_id": 25,
+    "timestamp": "2015-11-15 10:00:00",
+    "checks": {
+        "Machine status retrieval": true,
+        "24-hour sensor trend analysis": true,
+        "48-hour vibration analysis": true,
+        "Future machine status guard": true,
+        "Future sensor trend guard": true,
+        "Invalid machine guard": true,
+        "Invalid sensor guard": true,
+        "Invalid lookback guard": true,
+        "Current reading consistency": true
+    },
+    "machine_status": {
+        "status": "success",
+        "tool": "get_machine_status",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "machine_model": "model4",
+        "machine_age_years": 16,
+        "current_sensor_readings": {
+            "volt": 190.3852,
+            "rotate": 357.2856,
+            "pressure": 108.491,
+            "vibration": 38.4408
+        },
+        "available_sensors": [
+            "volt",
+            "rotate",
+            "pressure",
+            "vibration"
+        ],
+        "sensor_data_complete": true,
+        "limitations": [
+            "Sensor readings use the original dataset measurement scale.",
+            "Current readings alone cannot establish machine health.",
+            "Machine metadata is treated as static in the dataset replay."
+        ],
+        "execution_time_ms": 92.32
+    },
+    "all_sensor_trends": {
+        "status": "success",
+        "tool": "get_sensor_trends",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "window_start": "2015-11-14 11:00:00",
+        "window_end": "2015-11-15 10:00:00",
+        "lookback_hours": 24,
+        "expected_observations": 24,
+        "available_observations": 24,
+        "missing_observations": 0,
+        "data_coverage_percentage": 100.0,
+        "complete_window": true,
+        "current_reading_available": true,
+        "sensor_statistics": {
+            "volt": {
+                "sensor": "volt",
+                "sensor_name": "Voltage",
+                "observation_count": 24,
+                "first_value": 144.3432,
+                "current_value": 190.3852,
+                "mean": 175.4885,
+                "standard_deviation": 17.6025,
+                "minimum": 134.9097,
+                "maximum": 207.6273,
+                "median": 175.5595,
+                "absolute_change": 46.042,
+                "percentage_change": 31.8976,
+                "linear_slope_per_hour": 0.24,
+                "fitted_change_over_window": 5.5211,
+                "trend_direction": "increasing",
+                "first_half_mean": 173.2059,
+                "second_half_mean": 177.771,
+                "half_mean_change": 4.5652
+            },
+            "rotate": {
+                "sensor": "rotate",
+                "sensor_name": "Rotation",
+                "observation_count": 24,
+                "first_value": 441.5984,
+                "current_value": 357.2856,
+                "mean": 457.5715,
+                "standard_deviation": 48.1743,
+                "minimum": 352.9945,
+                "maximum": 534.8073,
+                "median": 461.7344,
+                "absolute_change": -84.3128,
+                "percentage_change": -19.0926,
+                "linear_slope_per_hour": -1.5631,
+                "fitted_change_over_window": -35.9516,
+                "trend_direction": "decreasing",
+                "first_half_mean": 474.6711,
+                "second_half_mean": 440.4719,
+                "half_mean_change": -34.1992
+            },
+            "pressure": {
+                "sensor": "pressure",
+                "sensor_name": "Pressure",
+                "observation_count": 24,
+                "first_value": 89.1875,
+                "current_value": 108.491,
+                "mean": 101.1378,
+                "standard_deviation": 10.3268,
+                "minimum": 87.0052,
+                "maximum": 131.1515,
+                "median": 99.8566,
+                "absolute_change": 19.3035,
+                "percentage_change": 21.6437,
+                "linear_slope_per_hour": -0.368,
+                "fitted_change_over_window": -8.464,
+                "trend_direction": "decreasing",
+                "first_half_mean": 105.165,
+                "second_half_mean": 97.1107,
+                "half_mean_change": -8.0543
+            },
+            "vibration": {
+                "sensor": "vibration",
+                "sensor_name": "Vibration",
+                "observation_count": 24,
+                "first_value": 42.1834,
+                "current_value": 38.4408,
+                "mean": 40.8077,
+                "standard_deviation": 6.0689,
+                "minimum": 27.5202,
+                "maximum": 49.9558,
+                "median": 41.906,
+                "absolute_change": -3.7426,
+                "percentage_change": -8.8723,
+                "linear_slope_per_hour": -0.2897,
+                "fitted_change_over_window": -6.6621,
+                "trend_direction": "decreasing",
+                "first_half_mean": 42.8671,
+                "second_half_mean": 38.7482,
+                "half_mean_change": -4.1189
+            }
+        },
+        "sampled_observations": [
+            {
+                "timestamp": "2015-11-14 11:00:00",
+                "volt": 144.3432,
+                "rotate": 441.5984,
+                "pressure": 89.1875,
+                "vibration": 42.1834
+            },
+            {
+                "timestamp": "2015-11-14 13:00:00",
+                "volt": 168.3346,
+                "rotate": 496.4891,
+                "pressure": 114.0589,
+                "vibration": 47.2657
+            },
+            {
+                "timestamp": "2015-11-14 15:00:00",
+                "volt": 179.9638,
+                "rotate": 497.8598,
+                "pressure": 99.824,
+                "vibration": 42.6207
+            },
+            {
+                "timestamp": "2015-11-14 17:00:00",
+                "volt": 175.5988,
+                "rotate": 413.1042,
+                "pressure": 108.4242,
+                "vibration": 39.8891
+            },
+            {
+                "timestamp": "2015-11-14 19:00:00",
+                "volt": 134.9097,
+                "rotate": 470.5839,
+                "pressure": 95.6701,
+                "vibration": 43.6607
+            },
+            {
+                "timestamp": "2015-11-14 21:00:00",
+                "volt": 169.5957,
+                "rotate": 487.6832,
+                "pressure": 113.7708,
+                "vibration": 45.9823
+            },
+            {
+                "timestamp": "2015-11-14 23:00:00",
+                "volt": 159.1387,
+                "rotate": 352.9945,
+                "pressure": 92.6074,
+                "vibration": 38.0184
+            },
+            {
+                "timestamp": "2015-11-15 01:00:00",
+                "volt": 174.2935,
+                "rotate": 474.4671,
+                "pressure": 99.8893,
+                "vibration": 49.9558
+            },
+            {
+                "timestamp": "2015-11-15 03:00:00",
+                "volt": 175.5202,
+                "rotate": 445.1023,
+                "pressure": 88.9748,
+                "vibration": 45.9609
+            },
+            {
+                "timestamp": "2015-11-15 05:00:00",
+                "volt": 171.8596,
+                "rotate": 534.8073,
+                "pressure": 87.0052,
+                "vibration": 31.11
+            },
+            {
+                "timestamp": "2015-11-15 07:00:00",
+                "volt": 161.8699,
+                "rotate": 431.9448,
+                "pressure": 104.8937,
+                "vibration": 32.5235
+            },
+            {
+                "timestamp": "2015-11-15 10:00:00",
+                "volt": 190.3852,
+                "rotate": 357.2856,
+                "pressure": 108.491,
+                "vibration": 38.4408
+            }
+        ],
+        "limitations": [
+            "Trend direction is descriptive and does not establish an abnormal condition.",
+            "An increasing or decreasing sensor trend does not establish a physical fault.",
+            "Percentage change compares the first and last available observations.",
+            "No certified operating limits are available in this dataset."
+        ],
+        "execution_time_ms": 19.42
+    },
+    "vibration_trends": {
+        "status": "success",
+        "tool": "get_sensor_trends",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "window_start": "2015-11-13 11:00:00",
+        "window_end": "2015-11-15 10:00:00",
+        "lookback_hours": 48,
+        "expected_observations": 48,
+        "available_observations": 48,
+        "missing_observations": 0,
+        "data_coverage_percentage": 100.0,
+        "complete_window": true,
+        "current_reading_available": true,
+        "sensor_statistics": {
+            "vibration": {
+                "sensor": "vibration",
+                "sensor_name": "Vibration",
+                "observation_count": 48,
+                "first_value": 40.6412,
+                "current_value": 38.4408,
+                "mean": 41.1703,
+                "standard_deviation": 5.3663,
+                "minimum": 27.5202,
+                "maximum": 49.9558,
+                "median": 41.5168,
+                "absolute_change": -2.2004,
+                "percentage_change": -5.4142,
+                "linear_slope_per_hour": -0.0262,
+                "fitted_change_over_window": -1.2314,
+                "trend_direction": "decreasing",
+                "first_half_mean": 41.5329,
+                "second_half_mean": 40.8077,
+                "half_mean_change": -0.7252
+            }
+        },
+        "sampled_observations": [
+            {
+                "timestamp": "2015-11-13 11:00:00",
+                "vibration": 40.6412
+            },
+            {
+                "timestamp": "2015-11-13 15:00:00",
+                "vibration": 41.466
+            },
+            {
+                "timestamp": "2015-11-13 19:00:00",
+                "vibration": 39.1606
+            },
+            {
+                "timestamp": "2015-11-13 23:00:00",
+                "vibration": 38.0148
+            },
+            {
+                "timestamp": "2015-11-14 04:00:00",
+                "vibration": 43.6309
+            },
+            {
+                "timestamp": "2015-11-14 08:00:00",
+                "vibration": 32.4163
+            },
+            {
+                "timestamp": "2015-11-14 12:00:00",
+                "vibration": 38.4703
+            },
+            {
+                "timestamp": "2015-11-14 16:00:00",
+                "vibration": 49.4013
+            },
+            {
+                "timestamp": "2015-11-14 21:00:00",
+                "vibration": 45.9823
+            },
+            {
+                "timestamp": "2015-11-15 01:00:00",
+                "vibration": 49.9558
+            },
+            {
+                "timestamp": "2015-11-15 05:00:00",
+                "vibration": 31.11
+            },
+            {
+                "timestamp": "2015-11-15 10:00:00",
+                "vibration": 38.4408
+            }
+        ],
+        "limitations": [
+            "Trend direction is descriptive and does not establish an abnormal condition.",
+            "An increasing or decreasing sensor trend does not establish a physical fault.",
+            "Percentage change compares the first and last available observations.",
+            "No certified operating limits are available in this dataset."
+        ],
+        "execution_time_ms": 17.87
+    },
+    "future_status_test": {
+        "status": "error",
+        "tool": "get_machine_status",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 11:00:00",
+        "error_type": "ValueError",
+        "message": "Future data requests are not allowed."
+    },
+    "future_trend_test": {
+        "status": "error",
+        "tool": "get_sensor_trends",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 11:00:00",
+        "error_type": "ValueError",
+        "message": "Future data requests are not allowed."
+    },
+    "invalid_machine_test": {
+        "status": "error",
+        "tool": "get_machine_status",
+        "machine_id": 999,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "Machine 999 does not exist."
+    },
+    "invalid_sensor_test": {
+        "status": "error",
+        "tool": "get_sensor_trends",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "Sensor must be all, volt, rotate, pressure or vibration."
+    },
+    "invalid_lookback_test": {
+        "status": "error",
+        "tool": "get_sensor_trends",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "lookback_hours must be an integer between 2 and 168."
+    }
+}

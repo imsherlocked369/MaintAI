@@ -1,0 +1,81 @@
+
+# API credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+suro/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Large datasets
+data/raw/
+data/processed/
+*.parquet
+
+# Required runtime model schema
+!data/processed/
+data/processed/*
+!data/processed/training/
+data/processed/training/*
+!data/processed/training/model_schema.json
+
+# Stored final evaluation predictions
+!results/final_evaluation/*_predictions.parquet
+
+# Model artifacts
+*.joblib
+*.pkl
+*.pickle
+
+# Include MaintAI trained Random Forest models
+!models/trained/*.joblib
+!models/ablation/*.joblib
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.log
+
+# Private development reviews (preserved locally)
+/docs/llm_configuration_review.md
+/docs/project_integrity_recovery_review.md
+/docs/project_cleanup_review.md
+
+# Private evidence metadata containing machine-specific paths
+/results/agent_evaluation/scenario_runs/20261202_163124_337537/batch_evaluation_summary.json
+/results/agent_evaluation/scenario_runs/20261202_163124_337537/scenario_run_summary.csv
+/results/agent_evaluation/scenario_runs/20261202_165231_966152/batch_evaluation_summary.json
+/results/agent_evaluation/scenario_runs/20261202_165231_966152/scenario_run_summary.csv
+/results/agent_evaluation/scenario_runs/20261202_165710_510759/batch_evaluation_summary.json
+/results/agent_evaluation/scenario_runs/20261202_165710_510759/scenario_run_summary.csv
+/results/agent_evaluation/scenario_runs/20261212_193601_190913/batch_evaluation_summary.json
+/results/agent_evaluation/scenario_runs/20261212_193601_190913/scenario_run_summary.csv
+/results/integrity_review/20261212_gateway_fb3a77bc/recovery_provenance.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

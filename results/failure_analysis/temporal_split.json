@@ -1,0 +1,7 @@
+{
+    "dataset_start": "2015-01-01 06:00:00",
+    "training_end_exclusive": "2015-08-08 06:00:00",
+    "validation_end_exclusive": "2015-10-20 06:00:00",
+    "dataset_end": "2016-01-01 06:00:00",
+    "prediction_horizon_hours": 24
+}

@@ -1,0 +1,583 @@
+{
+  "total_checks": 119,
+  "passed_checks": 119,
+  "failed_checks": 0,
+  "pass_rate_percent": 100.0,
+  "compression_measurement": {
+    "compressor_version": "1.0",
+    "machine_id": 11,
+    "simulation_time": "2015-12-15 14:00:00",
+    "evidence_count": 8,
+    "original_bytes": 12346,
+    "compressed_bytes": 11339,
+    "bytes_saved": 1007,
+    "overall_reduction_percent": 8.16,
+    "individual_measurements": [
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E001",
+        "tool": "validate_sensor_data",
+        "original_bytes": 1791,
+        "compressed_bytes": 1764,
+        "bytes_saved": 27,
+        "reduction_percent": 1.51,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      },
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E002",
+        "tool": "predict_failure",
+        "original_bytes": 1394,
+        "compressed_bytes": 1279,
+        "bytes_saved": 115,
+        "reduction_percent": 8.25,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      },
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E003",
+        "tool": "get_component_signature",
+        "original_bytes": 2129,
+        "compressed_bytes": 1986,
+        "bytes_saved": 143,
+        "reduction_percent": 6.72,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      },
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E004",
+        "tool": "get_sensor_trends",
+        "original_bytes": 1948,
+        "compressed_bytes": 1397,
+        "bytes_saved": 551,
+        "reduction_percent": 28.29,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      },
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E005",
+        "tool": "get_error_history",
+        "original_bytes": 1200,
+        "compressed_bytes": 1143,
+        "bytes_saved": 57,
+        "reduction_percent": 4.75,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      },
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E006",
+        "tool": "get_maintenance_history",
+        "original_bytes": 1389,
+        "compressed_bytes": 1327,
+        "bytes_saved": 62,
+        "reduction_percent": 4.46,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      },
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E007",
+        "tool": "compare_machine_baseline",
+        "original_bytes": 1857,
+        "compressed_bytes": 1831,
+        "bytes_saved": 26,
+        "reduction_percent": 1.4,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      },
+      {
+        "compressor_version": "1.0",
+        "evidence_id": "E008",
+        "tool": "get_machine_status",
+        "original_bytes": 638,
+        "compressed_bytes": 612,
+        "bytes_saved": 26,
+        "reduction_percent": 4.08,
+        "metric_note": "Serialized UTF-8 byte reduction is a payload-size metric, not measured LLM token reduction."
+      }
+    ],
+    "metric_note": "These measurements represent serialized evidence size only. Actual API token consumption must be measured in live investigations."
+  },
+  "checks": [
+    {
+      "name": "validate_sensor_data: status preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: machine ID preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: data_quality_status preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: prediction_allowed preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: recommended_configuration preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: eligible_configurations preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: screening_only preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: source_checks preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "validate_sensor_data: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: status preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: machine ID preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: configuration preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: prediction_horizon_hours preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: component_results preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: flagged_components preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: score_type preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: screening_only preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: investigation_recommended preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "predict_failure: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: status preserved",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: component_filter preserved",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: component_signatures preserved",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "get_component_signature: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: status preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: machine ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: lookback_hours preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: sensor_statistics preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: data_coverage_percentage preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: complete_window preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "get_sensor_trends: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: status preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: machine ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: lookback_hours preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: error_counts preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: error_details preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: total_error_events preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: recent_events preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: events_truncated preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "get_error_history: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: status preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: machine ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: component_details preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: total_recorded_replacements preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: total_replacements_in_window preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: recent_events preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: events_truncated preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "get_maintenance_history: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: status preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: machine ID preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: baseline_days preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: recent_hours preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: sensor_comparisons preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: baseline_coverage preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: recent_coverage preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: reference_method preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "compare_machine_baseline: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: status preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: tool identity preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: simulation time preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: limitations preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: machine ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: machine_model preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: machine_age_years preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: current_sensor_readings preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: sensor_data_complete preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: payload does not increase",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: evidence ID preserved",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: deterministic compression",
+      "passed": true
+    },
+    {
+      "name": "get_machine_status: valid JSON serialization",
+      "passed": true
+    },
+    {
+      "name": "Original investigation remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "All eight diagnostic tools tested",
+      "passed": true
+    },
+    {
+      "name": "Failed tool results remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Unknown tool results remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "Mismatched tool identity remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "Conflicting score representations preserved",
+      "passed": true
+    },
+    {
+      "name": "Compressed output cannot mutate raw prediction",
+      "passed": true
+    },
+    {
+      "name": "Overall evidence size reduced",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Based on one recorded development scenario.",
+    "Field preservation does not establish semantic grounding.",
+    "Degraded-data outputs require separate testing.",
+    "Byte reduction is not API token reduction."
+  ]
+}
