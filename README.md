@@ -30,7 +30,7 @@ time access, enforces execution budgets, and records tool history.
 
 ## Installation
 
-After the repository is published, clone it and create the Python environment:
+Clone the repository and create the Python environment:
 
 ~~~cmd
 git clone https://github.com/imsherlocked369/MaintAI.git
@@ -146,6 +146,17 @@ MaintAI/
   requirements.txt
   README.md
 ~~~
+
+### Planned integration layout
+
+The teammate's project plan (v1.1) also proposes:
+
+- `orchestration/` for shared state, delegation, and execution limits.
+- `main.py` as the system entry point.
+
+These integration names remain open for discussion. Neither is implemented in
+this checkout; add a proposed directory when its first file is introduced.
+The current structure above describes the existing implementation.
 
 Internal configuration, recovery, and cleanup reviews remain local and ignored.
 Internal tooling checkpoint refs are private development metadata. Any eventual
