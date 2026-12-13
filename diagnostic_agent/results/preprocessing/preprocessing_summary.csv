@@ -1,0 +1,6 @@
+dataset,original_rows,processed_rows,missing_values,duplicate_rows,memory_before_mb,memory_after_mb,parquet_size_mb,validation_status
+telemetry,876100,876100,0,0,55.98,23.395,17.029,PASSED
+errors,3919,3919,0,0,0.183,0.049,0.028,PASSED
+maintenance,3286,3286,0,0,0.151,0.041,0.01,PASSED
+failures,761,761,0,0,0.035,0.01,0.006,PASSED
+machines,100,100,0,0,0.003,0.001,0.003,PASSED

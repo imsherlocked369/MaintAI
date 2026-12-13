@@ -1,0 +1,654 @@
+{
+  "validator_version": "1.0",
+  "status": "valid",
+  "structured_facts_validated": true,
+  "llm_interpretation_validated": false,
+  "total_checks": 127,
+  "passed_checks": 127,
+  "failed_checks": 0,
+  "pass_rate_percent": 100.0,
+  "failed_check_details": [],
+  "checks": [
+    {
+      "check": "context.machine_id",
+      "passed": true,
+      "details": "Verify trusted machine_id."
+    },
+    {
+      "check": "context.simulation_time",
+      "passed": true,
+      "details": "Verify trusted simulation_time."
+    },
+    {
+      "check": "context.source_availability",
+      "passed": true,
+      "details": "Verify trusted source_availability."
+    },
+    {
+      "check": "context.investigation_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E001.unique_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E001.result_format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E001.status_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E001.tool_identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E001.machine_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E001.timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E001.simulation_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E002.unique_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E002.result_format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E002.status_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E002.tool_identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E002.machine_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E002.timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E002.simulation_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E003.unique_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E003.result_format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E003.status_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E003.tool_identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E003.machine_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E003.timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E003.simulation_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E004.unique_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E004.result_format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E004.status_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E004.tool_identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E004.machine_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E004.timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E004.simulation_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E005.unique_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E005.result_format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E005.status_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E005.tool_identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E005.machine_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E005.timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E005.simulation_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E006.unique_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E006.result_format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E006.status_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E006.tool_identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E006.machine_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E006.timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E006.simulation_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E007.unique_id",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E007.result_format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E007.status_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E007.tool_identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "evidence.E007.simulation_time",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "data_quality.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "data_quality.has_references",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "data_quality.reference.E001",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.has_references",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.reference.E002",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "machine_status.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "machine_status.has_references",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "machine_status.reference.E003",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "sensor_trends.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "sensor_trends.has_references",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "sensor_trends.reference.E004",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "error_history.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "error_history.has_references",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "error_history.reference.E006",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "maintenance_history.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "maintenance_history.has_references",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "maintenance_history.reference.E005",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "baseline_comparison.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "baseline_comparison.missing_evidence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "component_signatures.valid_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "component_signatures.has_references",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "component_signatures.reference.E007",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.data_quality_assessed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.allowed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.valid_configuration",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.eligible_configuration",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.recommended_configuration",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.correct_horizon",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.correct_score_type",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.all_components_present",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp1.valid_score",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp1.valid_threshold",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp1.threshold_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp2.valid_score",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp2.valid_threshold",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp2.threshold_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp3.valid_score",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp3.valid_threshold",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp3.threshold_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp4.valid_score",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp4.valid_threshold",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.comp4.threshold_consistency",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.flagged_components_consistent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.investigation_flag_consistent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "prediction.screening_restriction",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp1.mean_relationship",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp1.no_temporal_claim",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp2.mean_relationship",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp2.no_temporal_claim",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp3.mean_relationship",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp3.no_temporal_claim",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp4.mean_relationship",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "signature.comp4.no_temporal_claim",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.assessment.physical_failure_confirmed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.assessment.machine_safety_established",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.assessment.maintenance_action_authorized",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.assessment.human_approval_required",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.restrictions.decision_support_only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.restrictions.automatic_machine_control",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.restrictions.automatic_maintenance_authorization",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.restrictions.human_approval_required",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "safety.interpretation_not_trusted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.data_quality",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.prediction",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.machine_status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.sensor_trends",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.error_history",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.maintenance_history",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.baseline_comparison",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.component_signatures",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.assessment",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.evidence_index",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.metrics",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "factual_consistency.operational_restrictions",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "report.allowed_top_level_fields",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "limitations": [
+    "Validation is limited to structured consistency with recorded tool evidence.",
+    "Recorded evidence is assumed to originate from trusted application-controlled tools.",
+    "LLM-generated narrative has not been semantically validated.",
+    "Validation does not establish physical machine health or real-world model reliability."
+  ]
+}

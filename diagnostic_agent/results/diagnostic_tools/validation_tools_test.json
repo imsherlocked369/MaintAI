@@ -1,0 +1,799 @@
+{
+    "status": "PASSED",
+    "machine_id": 25,
+    "timestamp": "2015-11-15 10:00:00",
+    "total_tests": 19,
+    "passed_tests": 19,
+    "checks": {
+        "All sensor baseline comparison": true,
+        "Vibration baseline comparison": true,
+        "Non-overlapping historical windows": true,
+        "Sensor comparison consistency": true,
+        "Future baseline guard": true,
+        "Future validation guard": true,
+        "Invalid sensor guard": true,
+        "Invalid baseline guard": true,
+        "Invalid source guard": true,
+        "Invalid machine prediction blocked": true,
+        "Configuration selection: complete_data": true,
+        "Configuration selection: errors_unavailable": true,
+        "Configuration selection: maintenance_unavailable": true,
+        "Configuration selection: metadata_unavailable": true,
+        "Configuration selection: sensors_only": true,
+        "Configuration selection: telemetry_unavailable": true,
+        "Unavailable telemetry blocks prediction": true,
+        "Unavailable errors exclude full model": true,
+        "Sensor-only screening restriction": true
+    },
+    "baseline_comparison": {
+        "status": "success",
+        "tool": "compare_machine_baseline",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "baseline_start": "2015-10-15 11:00:00",
+        "baseline_end": "2015-11-14 10:00:00",
+        "recent_start": "2015-11-14 11:00:00",
+        "recent_end": "2015-11-15 10:00:00",
+        "baseline_days": 30,
+        "recent_hours": 24,
+        "baseline_coverage": {
+            "expected_observations": 720,
+            "available_observations": 720,
+            "missing_observations": 0,
+            "unexpected_observations": 0,
+            "coverage_percentage": 100.0,
+            "complete_window": true
+        },
+        "recent_coverage": {
+            "expected_observations": 24,
+            "available_observations": 24,
+            "missing_observations": 0,
+            "unexpected_observations": 0,
+            "coverage_percentage": 100.0,
+            "complete_window": true
+        },
+        "reference_method": "Historical 5th and 95th percentiles",
+        "sensor_comparisons": {
+            "volt": {
+                "sensor": "volt",
+                "historical_mean": 170.9838,
+                "historical_standard_deviation": 15.2679,
+                "historical_5th_percentile": 147.1345,
+                "historical_95th_percentile": 195.6666,
+                "recent_mean": 175.4885,
+                "current_value": 190.3852,
+                "recent_mean_absolute_change": 4.5047,
+                "recent_mean_percentage_change": 2.6346,
+                "current_z_score": 1.2707,
+                "recent_mean_standardized_shift": 0.295,
+                "current_reference_position": "within_historical_reference",
+                "recent_readings_below_reference": 3,
+                "recent_readings_above_reference": 3,
+                "recent_readings_outside_reference": 6,
+                "recent_readings_outside_percentage": 25.0
+            },
+            "rotate": {
+                "sensor": "rotate",
+                "historical_mean": 441.5706,
+                "historical_standard_deviation": 58.1328,
+                "historical_5th_percentile": 339.3427,
+                "historical_95th_percentile": 532.8147,
+                "recent_mean": 457.5715,
+                "current_value": 357.2856,
+                "recent_mean_absolute_change": 16.0009,
+                "recent_mean_percentage_change": 3.6236,
+                "current_z_score": -1.4499,
+                "recent_mean_standardized_shift": 0.2752,
+                "current_reference_position": "within_historical_reference",
+                "recent_readings_below_reference": 0,
+                "recent_readings_above_reference": 1,
+                "recent_readings_outside_reference": 1,
+                "recent_readings_outside_percentage": 4.1667
+            },
+            "pressure": {
+                "sensor": "pressure",
+                "historical_mean": 99.7828,
+                "historical_standard_deviation": 10.1607,
+                "historical_5th_percentile": 83.3962,
+                "historical_95th_percentile": 116.4566,
+                "recent_mean": 101.1378,
+                "current_value": 108.491,
+                "recent_mean_absolute_change": 1.355,
+                "recent_mean_percentage_change": 1.358,
+                "current_z_score": 0.857,
+                "recent_mean_standardized_shift": 0.1334,
+                "current_reference_position": "within_historical_reference",
+                "recent_readings_below_reference": 0,
+                "recent_readings_above_reference": 1,
+                "recent_readings_outside_reference": 1,
+                "recent_readings_outside_percentage": 4.1667
+            },
+            "vibration": {
+                "sensor": "vibration",
+                "historical_mean": 40.8116,
+                "historical_standard_deviation": 5.5753,
+                "historical_5th_percentile": 32.2215,
+                "historical_95th_percentile": 50.5358,
+                "recent_mean": 40.8077,
+                "current_value": 38.4408,
+                "recent_mean_absolute_change": -0.0039,
+                "recent_mean_percentage_change": -0.0096,
+                "current_z_score": -0.4252,
+                "recent_mean_standardized_shift": -0.0007,
+                "current_reference_position": "within_historical_reference",
+                "recent_readings_below_reference": 3,
+                "recent_readings_above_reference": 0,
+                "recent_readings_outside_reference": 3,
+                "recent_readings_outside_percentage": 12.5
+            }
+        },
+        "sensors_currently_outside_reference": [],
+        "limitations": [
+            "Historical reference ranges are not certified safe operating limits.",
+            "Historical observations may include degraded operating conditions.",
+            "Outside-reference readings are not confirmed component faults.",
+            "Standardized shifts are descriptive and are not statistical significance tests.",
+            "The reference window uses only information available before the recent observation window."
+        ],
+        "execution_time_ms": 154.65
+    },
+    "vibration_baseline": {
+        "status": "success",
+        "tool": "compare_machine_baseline",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "baseline_start": "2015-10-15 11:00:00",
+        "baseline_end": "2015-11-14 10:00:00",
+        "recent_start": "2015-11-14 11:00:00",
+        "recent_end": "2015-11-15 10:00:00",
+        "baseline_days": 30,
+        "recent_hours": 24,
+        "baseline_coverage": {
+            "expected_observations": 720,
+            "available_observations": 720,
+            "missing_observations": 0,
+            "unexpected_observations": 0,
+            "coverage_percentage": 100.0,
+            "complete_window": true
+        },
+        "recent_coverage": {
+            "expected_observations": 24,
+            "available_observations": 24,
+            "missing_observations": 0,
+            "unexpected_observations": 0,
+            "coverage_percentage": 100.0,
+            "complete_window": true
+        },
+        "reference_method": "Historical 5th and 95th percentiles",
+        "sensor_comparisons": {
+            "vibration": {
+                "sensor": "vibration",
+                "historical_mean": 40.8116,
+                "historical_standard_deviation": 5.5753,
+                "historical_5th_percentile": 32.2215,
+                "historical_95th_percentile": 50.5358,
+                "recent_mean": 40.8077,
+                "current_value": 38.4408,
+                "recent_mean_absolute_change": -0.0039,
+                "recent_mean_percentage_change": -0.0096,
+                "current_z_score": -0.4252,
+                "recent_mean_standardized_shift": -0.0007,
+                "current_reference_position": "within_historical_reference",
+                "recent_readings_below_reference": 3,
+                "recent_readings_above_reference": 0,
+                "recent_readings_outside_reference": 3,
+                "recent_readings_outside_percentage": 12.5
+            }
+        },
+        "sensors_currently_outside_reference": [],
+        "limitations": [
+            "Historical reference ranges are not certified safe operating limits.",
+            "Historical observations may include degraded operating conditions.",
+            "Outside-reference readings are not confirmed component faults.",
+            "Standardized shifts are descriptive and are not statistical significance tests.",
+            "The reference window uses only information available before the recent observation window."
+        ],
+        "execution_time_ms": 57.98
+    },
+    "data_quality_scenarios": {
+        "complete_data": {
+            "status": "success",
+            "tool": "validate_sensor_data",
+            "machine_id": 25,
+            "timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "data_quality_status": "complete",
+            "prediction_allowed": true,
+            "source_checks": {
+                "telemetry": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid",
+                    "coverage": {
+                        "expected_observations": 48,
+                        "available_observations": 48,
+                        "missing_observations": 0,
+                        "unexpected_observations": 0,
+                        "coverage_percentage": 100.0,
+                        "complete_window": true
+                    }
+                },
+                "errors": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "readable",
+                    "recorded_errors": 0,
+                    "logging_completeness_verified": false
+                },
+                "maintenance": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "readable",
+                    "recorded_replacements": 26
+                },
+                "metadata": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid"
+                }
+            },
+            "configuration_checks": {
+                "A_full": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 97
+                },
+                "B_no_errors": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 77
+                },
+                "C_sensors_only": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 64
+                }
+            },
+            "eligible_configurations": [
+                "A_full",
+                "B_no_errors",
+                "C_sensors_only"
+            ],
+            "recommended_configuration": "A_full",
+            "screening_only": false,
+            "simulated_unavailable_sources": [],
+            "limitations": [
+                "Source availability flags represent controlled simulation conditions.",
+                "Readable error records do not prove complete logging coverage.",
+                "Zero recorded errors is different from unavailable error history.",
+                "Feature rows are precomputed from historical dataset observations.",
+                "Sensor-only predictions are for preliminary screening.",
+                "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+            ],
+            "execution_time_ms": 597.98
+        },
+        "errors_unavailable": {
+            "status": "success",
+            "tool": "validate_sensor_data",
+            "machine_id": 25,
+            "timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "data_quality_status": "degraded",
+            "prediction_allowed": true,
+            "source_checks": {
+                "telemetry": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid",
+                    "coverage": {
+                        "expected_observations": 48,
+                        "available_observations": 48,
+                        "missing_observations": 0,
+                        "unexpected_observations": 0,
+                        "coverage_percentage": 100.0,
+                        "complete_window": true
+                    }
+                },
+                "errors": {
+                    "available_in_scenario": false,
+                    "usable": false,
+                    "status": "simulated_unavailable"
+                },
+                "maintenance": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "readable",
+                    "recorded_replacements": 26
+                },
+                "metadata": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid"
+                }
+            },
+            "configuration_checks": {
+                "A_full": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "errors"
+                    ],
+                    "feature_row_valid": null
+                },
+                "B_no_errors": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 77
+                },
+                "C_sensors_only": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 64
+                }
+            },
+            "eligible_configurations": [
+                "B_no_errors",
+                "C_sensors_only"
+            ],
+            "recommended_configuration": "B_no_errors",
+            "screening_only": false,
+            "simulated_unavailable_sources": [
+                "errors"
+            ],
+            "limitations": [
+                "Source availability flags represent controlled simulation conditions.",
+                "Readable error records do not prove complete logging coverage.",
+                "Zero recorded errors is different from unavailable error history.",
+                "Feature rows are precomputed from historical dataset observations.",
+                "Sensor-only predictions are for preliminary screening.",
+                "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+            ],
+            "execution_time_ms": 348.21
+        },
+        "maintenance_unavailable": {
+            "status": "success",
+            "tool": "validate_sensor_data",
+            "machine_id": 25,
+            "timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "data_quality_status": "screening_only",
+            "prediction_allowed": true,
+            "source_checks": {
+                "telemetry": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid",
+                    "coverage": {
+                        "expected_observations": 48,
+                        "available_observations": 48,
+                        "missing_observations": 0,
+                        "unexpected_observations": 0,
+                        "coverage_percentage": 100.0,
+                        "complete_window": true
+                    }
+                },
+                "errors": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "readable",
+                    "recorded_errors": 0,
+                    "logging_completeness_verified": false
+                },
+                "maintenance": {
+                    "available_in_scenario": false,
+                    "usable": false,
+                    "status": "simulated_unavailable"
+                },
+                "metadata": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid"
+                }
+            },
+            "configuration_checks": {
+                "A_full": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "maintenance"
+                    ],
+                    "feature_row_valid": null
+                },
+                "B_no_errors": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "maintenance"
+                    ],
+                    "feature_row_valid": null
+                },
+                "C_sensors_only": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 64
+                }
+            },
+            "eligible_configurations": [
+                "C_sensors_only"
+            ],
+            "recommended_configuration": "C_sensors_only",
+            "screening_only": true,
+            "simulated_unavailable_sources": [
+                "maintenance"
+            ],
+            "limitations": [
+                "Source availability flags represent controlled simulation conditions.",
+                "Readable error records do not prove complete logging coverage.",
+                "Zero recorded errors is different from unavailable error history.",
+                "Feature rows are precomputed from historical dataset observations.",
+                "Sensor-only predictions are for preliminary screening.",
+                "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+            ],
+            "execution_time_ms": 171.31
+        },
+        "metadata_unavailable": {
+            "status": "success",
+            "tool": "validate_sensor_data",
+            "machine_id": 25,
+            "timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "data_quality_status": "screening_only",
+            "prediction_allowed": true,
+            "source_checks": {
+                "telemetry": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid",
+                    "coverage": {
+                        "expected_observations": 48,
+                        "available_observations": 48,
+                        "missing_observations": 0,
+                        "unexpected_observations": 0,
+                        "coverage_percentage": 100.0,
+                        "complete_window": true
+                    }
+                },
+                "errors": {
+                    "available_in_scenario": true,
+                    "usable": false,
+                    "status": "not_checked_metadata_unavailable"
+                },
+                "maintenance": {
+                    "available_in_scenario": true,
+                    "usable": false,
+                    "status": "not_checked_metadata_unavailable"
+                },
+                "metadata": {
+                    "available_in_scenario": false,
+                    "usable": false,
+                    "status": "simulated_unavailable"
+                }
+            },
+            "configuration_checks": {
+                "A_full": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "errors",
+                        "maintenance",
+                        "metadata"
+                    ],
+                    "feature_row_valid": null
+                },
+                "B_no_errors": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "maintenance",
+                        "metadata"
+                    ],
+                    "feature_row_valid": null
+                },
+                "C_sensors_only": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 64
+                }
+            },
+            "eligible_configurations": [
+                "C_sensors_only"
+            ],
+            "recommended_configuration": "C_sensors_only",
+            "screening_only": true,
+            "simulated_unavailable_sources": [
+                "metadata"
+            ],
+            "limitations": [
+                "Source availability flags represent controlled simulation conditions.",
+                "Readable error records do not prove complete logging coverage.",
+                "Zero recorded errors is different from unavailable error history.",
+                "Feature rows are precomputed from historical dataset observations.",
+                "Sensor-only predictions are for preliminary screening.",
+                "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+            ],
+            "execution_time_ms": 154.97
+        },
+        "sensors_only": {
+            "status": "success",
+            "tool": "validate_sensor_data",
+            "machine_id": 25,
+            "timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "data_quality_status": "screening_only",
+            "prediction_allowed": true,
+            "source_checks": {
+                "telemetry": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid",
+                    "coverage": {
+                        "expected_observations": 48,
+                        "available_observations": 48,
+                        "missing_observations": 0,
+                        "unexpected_observations": 0,
+                        "coverage_percentage": 100.0,
+                        "complete_window": true
+                    }
+                },
+                "errors": {
+                    "available_in_scenario": false,
+                    "usable": false,
+                    "status": "simulated_unavailable"
+                },
+                "maintenance": {
+                    "available_in_scenario": false,
+                    "usable": false,
+                    "status": "simulated_unavailable"
+                },
+                "metadata": {
+                    "available_in_scenario": false,
+                    "usable": false,
+                    "status": "simulated_unavailable"
+                }
+            },
+            "configuration_checks": {
+                "A_full": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "errors",
+                        "maintenance",
+                        "metadata"
+                    ],
+                    "feature_row_valid": null
+                },
+                "B_no_errors": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "maintenance",
+                        "metadata"
+                    ],
+                    "feature_row_valid": null
+                },
+                "C_sensors_only": {
+                    "eligible": true,
+                    "missing_or_unusable_sources": [],
+                    "feature_row_valid": true,
+                    "feature_count": 64
+                }
+            },
+            "eligible_configurations": [
+                "C_sensors_only"
+            ],
+            "recommended_configuration": "C_sensors_only",
+            "screening_only": true,
+            "simulated_unavailable_sources": [
+                "errors",
+                "maintenance",
+                "metadata"
+            ],
+            "limitations": [
+                "Source availability flags represent controlled simulation conditions.",
+                "Readable error records do not prove complete logging coverage.",
+                "Zero recorded errors is different from unavailable error history.",
+                "Feature rows are precomputed from historical dataset observations.",
+                "Sensor-only predictions are for preliminary screening.",
+                "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+            ],
+            "execution_time_ms": 153.17
+        },
+        "telemetry_unavailable": {
+            "status": "success",
+            "tool": "validate_sensor_data",
+            "machine_id": 25,
+            "timestamp": "2015-11-15 10:00:00",
+            "simulation_time": "2015-11-15 10:00:00",
+            "data_quality_status": "prediction_blocked",
+            "prediction_allowed": false,
+            "source_checks": {
+                "telemetry": {
+                    "available_in_scenario": false,
+                    "usable": false,
+                    "status": "simulated_unavailable"
+                },
+                "errors": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "readable",
+                    "recorded_errors": 0,
+                    "logging_completeness_verified": false
+                },
+                "maintenance": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "readable",
+                    "recorded_replacements": 26
+                },
+                "metadata": {
+                    "available_in_scenario": true,
+                    "usable": true,
+                    "status": "valid"
+                }
+            },
+            "configuration_checks": {
+                "A_full": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "telemetry"
+                    ],
+                    "feature_row_valid": null
+                },
+                "B_no_errors": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "telemetry"
+                    ],
+                    "feature_row_valid": null
+                },
+                "C_sensors_only": {
+                    "eligible": false,
+                    "missing_or_unusable_sources": [
+                        "telemetry"
+                    ],
+                    "feature_row_valid": null
+                }
+            },
+            "eligible_configurations": [],
+            "recommended_configuration": null,
+            "screening_only": false,
+            "simulated_unavailable_sources": [
+                "telemetry"
+            ],
+            "limitations": [
+                "Source availability flags represent controlled simulation conditions.",
+                "Readable error records do not prove complete logging coverage.",
+                "Zero recorded errors is different from unavailable error history.",
+                "Feature rows are precomputed from historical dataset observations.",
+                "Sensor-only predictions are for preliminary screening.",
+                "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+            ],
+            "execution_time_ms": 28.37
+        }
+    },
+    "future_baseline_test": {
+        "status": "error",
+        "tool": "compare_machine_baseline",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 11:00:00",
+        "error_type": "ValueError",
+        "message": "Future data requests are not allowed."
+    },
+    "future_validation_test": {
+        "status": "error",
+        "tool": "validate_sensor_data",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 11:00:00",
+        "prediction_allowed": false,
+        "error_type": "ValueError",
+        "message": "Future data requests are not allowed."
+    },
+    "invalid_sensor_test": {
+        "status": "error",
+        "tool": "compare_machine_baseline",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "Sensor must be all, volt, rotate, pressure or vibration."
+    },
+    "invalid_baseline_test": {
+        "status": "error",
+        "tool": "compare_machine_baseline",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "baseline_days must be an integer between 1 and 90."
+    },
+    "invalid_source_test": {
+        "status": "error",
+        "tool": "validate_sensor_data",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "prediction_allowed": false,
+        "error_type": "ValueError",
+        "message": "Unknown data source: unknown_source"
+    },
+    "invalid_machine_test": {
+        "status": "success",
+        "tool": "validate_sensor_data",
+        "machine_id": 999,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "data_quality_status": "prediction_blocked",
+        "prediction_allowed": false,
+        "source_checks": {
+            "telemetry": {
+                "available_in_scenario": true,
+                "usable": false,
+                "status": "incomplete",
+                "coverage": {
+                    "expected_observations": 48,
+                    "available_observations": 0,
+                    "missing_observations": 48,
+                    "unexpected_observations": 0,
+                    "coverage_percentage": 0.0,
+                    "complete_window": false
+                }
+            },
+            "errors": {
+                "available_in_scenario": true,
+                "usable": false,
+                "status": "not_checked_metadata_unavailable"
+            },
+            "maintenance": {
+                "available_in_scenario": true,
+                "usable": false,
+                "status": "not_checked_metadata_unavailable"
+            },
+            "metadata": {
+                "available_in_scenario": true,
+                "usable": false,
+                "status": "read_error",
+                "message": "Machine 999 does not exist."
+            }
+        },
+        "configuration_checks": {
+            "A_full": {
+                "eligible": false,
+                "missing_or_unusable_sources": [
+                    "telemetry",
+                    "errors",
+                    "maintenance",
+                    "metadata"
+                ],
+                "feature_row_valid": null
+            },
+            "B_no_errors": {
+                "eligible": false,
+                "missing_or_unusable_sources": [
+                    "telemetry",
+                    "maintenance",
+                    "metadata"
+                ],
+                "feature_row_valid": null
+            },
+            "C_sensors_only": {
+                "eligible": false,
+                "missing_or_unusable_sources": [
+                    "telemetry"
+                ],
+                "feature_row_valid": null
+            }
+        },
+        "eligible_configurations": [],
+        "recommended_configuration": null,
+        "screening_only": false,
+        "simulated_unavailable_sources": [],
+        "limitations": [
+            "Source availability flags represent controlled simulation conditions.",
+            "Readable error records do not prove complete logging coverage.",
+            "Zero recorded errors is different from unavailable error history.",
+            "Feature rows are precomputed from historical dataset observations.",
+            "Sensor-only predictions are for preliminary screening.",
+            "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+        ],
+        "execution_time_ms": 6.04
+    }
+}

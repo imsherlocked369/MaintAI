@@ -1,0 +1,197 @@
+{
+  "file_count": 32,
+  "by_directory": {
+    "agents": 6,
+    "config": 1,
+    "tools": 6,
+    "tests": 8,
+    "evaluation": 2,
+    "preprocessing": 6,
+    "models": 3,
+    "simulation": 0
+  },
+  "zero_byte": [],
+  "whitespace_only": [],
+  "syntax_errors": [],
+  "placeholder_functions": [],
+  "missing_local_symbols": [],
+  "unresolved_imports": [],
+  "third_party_imports": [
+    "dotenv",
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "openai",
+    "pandas",
+    "pyarrow",
+    "seaborn",
+    "sklearn"
+  ],
+  "runtime_import_results": [
+    {
+      "file": "agents/diagnostic_agent.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "agents/diagnostic_prompt.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "agents/diagnostic_report.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "agents/diagnostic_tool_definitions.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "agents/diagnostic_validator.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "agents/evidence_compressor.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "config/llm_config.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tools/history_tools.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tools/knowledge_tools.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tools/prediction_tool.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tools/sensor_tools.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tools/tool_gateway.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tools/validation_tools.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_chat_function_calling.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_diagnostic_agent.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_diagnostic_report.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_evidence_compressor.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_function_calling.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_integrated_diagnostic_agent.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_llm_connection.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "tests/test_tool_gateway.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "evaluation/run_diagnostic_scenarios.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "evaluation/select_diagnostic_scenarios.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "preprocessing/eda.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "preprocessing/failure_pattern_analysis.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "preprocessing/featureengineering.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "preprocessing/inspect_dataset.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "preprocessing/prepare_training_data.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "preprocessing/preprocess_data.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "models/ablation_study.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "models/evaluate_models.py",
+      "import_status": "PASS",
+      "error": null
+    },
+    {
+      "file": "models/train_random_forest.py",
+      "import_status": "PASS",
+      "error": null
+    }
+  ],
+  "missing_input_paths": [],
+  "notes": [
+    "All modules imported with their canonical package names; no pipeline main() functions, training, or reserved scenarios executed.",
+    "Network connections and writes to pre-existing credentials, models, datasets and results were blocked during the import audit."
+  ]
+}

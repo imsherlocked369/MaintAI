@@ -1,0 +1,75 @@
+{
+    "status": "PASSED",
+    "datasets_processed": 5,
+    "outlier_removal": false,
+    "normalization": false,
+    "temporal_split": {
+        "dataset_start": "2015-01-01 06:00:00",
+        "training_end_exclusive": "2015-08-08 06:00:00",
+        "validation_end_exclusive": "2015-10-20 06:00:00",
+        "dataset_end": "2016-01-01 06:00:00",
+        "prediction_horizon_hours": 24
+    },
+    "raw_telemetry_split_counts": {
+        "training": 525600,
+        "validation": 175200,
+        "testing": 175300
+    },
+    "datasets": [
+        {
+            "dataset": "telemetry",
+            "original_rows": 876100,
+            "processed_rows": 876100,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "memory_before_mb": 55.98,
+            "memory_after_mb": 23.395,
+            "parquet_size_mb": 17.029,
+            "validation_status": "PASSED"
+        },
+        {
+            "dataset": "errors",
+            "original_rows": 3919,
+            "processed_rows": 3919,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "memory_before_mb": 0.183,
+            "memory_after_mb": 0.049,
+            "parquet_size_mb": 0.028,
+            "validation_status": "PASSED"
+        },
+        {
+            "dataset": "maintenance",
+            "original_rows": 3286,
+            "processed_rows": 3286,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "memory_before_mb": 0.151,
+            "memory_after_mb": 0.041,
+            "parquet_size_mb": 0.01,
+            "validation_status": "PASSED"
+        },
+        {
+            "dataset": "failures",
+            "original_rows": 761,
+            "processed_rows": 761,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "memory_before_mb": 0.035,
+            "memory_after_mb": 0.01,
+            "parquet_size_mb": 0.006,
+            "validation_status": "PASSED"
+        },
+        {
+            "dataset": "machines",
+            "original_rows": 100,
+            "processed_rows": 100,
+            "missing_values": 0,
+            "duplicate_rows": 0,
+            "memory_before_mb": 0.003,
+            "memory_after_mb": 0.001,
+            "parquet_size_mb": 0.003,
+            "validation_status": "PASSED"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+dataset,rows,columns,missing_values,duplicate_rows,invalid_timestamps,unique_machines
+Telemetry,876100,6,0,0,0,100
+Errors,3919,3,0,0,0,100
+Maintenance,3286,3,0,0,0,100
+Failures,761,3,0,0,0,98
+Machines,100,3,0,0,0,100

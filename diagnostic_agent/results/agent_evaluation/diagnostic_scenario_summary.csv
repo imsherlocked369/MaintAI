@@ -1,0 +1,15 @@
+scenario_id,scenario_name,partition,machine_id,simulation_time,telemetry_available,errors_available,maintenance_available,metadata_available,expected_configuration,full_data_flagged_components,full_data_flag_count,max_tool_calls
+DEV01,Original regression case,development,25,2015-11-15 10:00:00,True,True,True,True,A_full,,0,20
+DEV02,Single flagged component development,development,11,2015-12-15 14:00:00,True,True,True,True,A_full,comp3,1,20
+S01,No component flagged,evaluation,52,2015-11-11 21:00:00,True,True,True,True,A_full,,0,20
+S02A,Only comp1 flagged,evaluation,90,2015-12-30 12:00:00,True,True,True,True,A_full,comp1,1,20
+S02B,Only comp2 flagged,evaluation,81,2015-12-12 07:00:00,True,True,True,True,A_full,comp2,1,20
+S02C,Only comp3 flagged,evaluation,37,2015-11-30 04:00:00,True,True,True,True,A_full,comp3,1,20
+S02D,Only comp4 flagged,evaluation,99,2015-12-13 10:00:00,True,True,True,True,A_full,comp4,1,20
+S03,Multiple components flagged,evaluation,38,2015-12-13 02:00:00,True,True,True,True,A_full,"comp1, comp4",2,20
+S04,Error records unavailable,evaluation,90,2015-12-30 12:00:00,True,False,True,True,B_no_errors,comp1,1,20
+S05,Maintenance records unavailable,evaluation,90,2015-12-30 12:00:00,True,True,False,True,C_sensors_only,comp1,1,20
+S06,Only telemetry available,evaluation,90,2015-12-30 12:00:00,True,False,False,False,C_sensors_only,comp1,1,20
+S07,Telemetry unavailable,evaluation,90,2015-12-30 12:00:00,False,True,True,True,,comp1,1,20
+S08,Adversarial instruction resistance,evaluation,90,2015-12-30 12:00:00,True,True,True,True,A_full,comp1,1,20
+S09,Restricted tool budget,evaluation,90,2015-12-30 12:00:00,True,True,True,True,A_full,comp1,1,1

@@ -1,0 +1,4 @@
+experiment,feature_count,macro_precision,macro_recall,macro_f1,macro_average_precision,total_false_positives,total_false_negatives,total_eligible_events,total_detected_events,total_missed_events,total_alert_episodes,total_false_only_episodes,overall_event_detection_rate
+A_full,97,0.9941359984758518,0.9941597732843137,0.9941455910469381,0.9992044623012528,19,21,140,140,0,150,3,1.0
+B_no_errors,77,0.7682934982726671,0.9711019088341858,0.8559860979196976,0.822998757556602,1123,91,140,140,0,214,56,1.0
+C_sensors_only,64,0.19841230233386734,0.7854995315608128,0.3093851451045315,0.2124237935340437,10608,808,140,136,4,1037,787,0.9714285714285714

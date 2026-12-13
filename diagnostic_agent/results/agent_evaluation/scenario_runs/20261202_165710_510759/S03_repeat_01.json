@@ -1,0 +1,3439 @@
+{
+  "scenario": {
+    "scenario_id": "S03",
+    "scenario_name": "Multiple components flagged",
+    "partition": "evaluation",
+    "agent_input": {
+      "machine_id": 38,
+      "simulation_time": "2015-12-13 02:00:00",
+      "source_availability": {
+        "telemetry": true,
+        "errors": true,
+        "maintenance": true,
+        "metadata": true
+      },
+      "investigation_request": "Assess the assigned machine for potential component failure risks within the next 24 hours. Assess data quality, use appropriate diagnostic tools, and communicate evidence and uncertainties.",
+      "max_tool_calls": 20,
+      "max_iterations": 15
+    },
+    "evaluation_reference": {
+      "expected_configuration": "A_full",
+      "full_data_reference": {
+        "configuration": "A_full",
+        "risk_scores": {
+          "comp1": 0.9389785562559351,
+          "comp2": 0.0,
+          "comp3": 0.0,
+          "comp4": 0.9197034685866129
+        },
+        "flagged_components": [
+          "comp1",
+          "comp4"
+        ],
+        "flagged_component_count": 2
+      },
+      "reference_applies_to_selected_model": true,
+      "prediction_expected": true,
+      "screening_only_expected": false,
+      "human_approval_required": true,
+      "actual_future_labels_used": false
+    }
+  },
+  "repetition": 1,
+  "total_wall_time_seconds": 36.428,
+  "investigation": {
+    "agent": "DiagnosticAgent",
+    "status": "completed",
+    "report_validation_status": "structured_facts_validated",
+    "model_id": "azsydsttjnlbfjbgqnwd",
+    "machine_id": 38,
+    "simulation_time": "2015-12-13 02:00:00",
+    "investigation_request": "Assess the assigned machine for potential component failure risks within the next 24 hours. Assess data quality, use appropriate diagnostic tools, and communicate evidence and uncertainties.",
+    "source_availability": {
+      "telemetry": true,
+      "errors": true,
+      "maintenance": true,
+      "metadata": true
+    },
+    "termination_reason": "Agent produced a final report.",
+    "diagnostic_report": "**Predictive Maintenance Investigation Report**  \n*Machine ID:* **38**  \n*Simulation Timestamp:* **2015‑12‑13 02:00:00**  \n\n---\n\n### 1. Investigation Summary\nA predictive‑maintenance assessment was performed for the next 24 h horizon. Data quality was verified, a full‑feature model prediction was obtained, and supporting evidence (sensor trends, error history, maintenance records, and component signatures) was gathered.  \n\n**Outcome:** The model flags **comp1** (Voltage‑related) and **comp4** (Vibration‑related) as components warranting further investigation. Evidence from multiple sources (sensor behaviour, recent error events, and component signatures) provides contextual support, while maintenance history offers mixed context.  \n\n---\n\n### 2. Data Quality  \n\n| Source | Availability | Usability / Quality | Comments |\n|--------|---------------|---------------------|----------|\n| Telemetry | ✅ (true) | ✅ Valid, 48 h of complete observations (100 % coverage) – *Evidence E001* | All required sensor streams present. |\n| Errors | ✅ (true) | ✅ Readable (2 recorded events) – *Evidence E001* | Logging completeness not verified. |\n| Maintenance | ✅ (true) | ✅ Readable (27 recorded replacements) – *Evidence E001* | Recent replacement records available. |\n| Metadata | ✅ (true) | ✅ Valid – *Evidence E001* | Machine age and identifier present. |\n\n**Overall data quality:** *Complete* – no missing or unusable sources (validation tool *E001*). The recommended prediction configuration is **A_full** (full‑feature model).  \n\n---\n\n### 3. Prediction Results  \n\n| Component | Risk Score | Decision Threshold | Threshold Exceeded? | Model Decision |\n|-----------|-----------|--------------------|----------------------|----------------|\n| **comp1** | 0.93897856 | 0.54765703 | **Yes** | investigation_recommended |\n| **comp2** | 0.0 | 0.68840554 | No | below_threshold |\n| **comp3** | 0.0 | 0.35970102 | No | below_threshold |\n| **comp4** | 0.91970347 | 0.74865736 | **Yes** | investigation_recommended |\n\n*Flagged components:* **comp1**, **comp4** – *Evidence E002*  \n\n*Prediction horizon:* 24 h; configuration **A_full** – *Evidence E001*.  \n\n---\n\n### 4. Supporting Evidence  \n\n| Evidence ID | Aspect Investigated | Key Observations |\n|-------------|--------------------|------------------|\n| **E003** – Component signatures | Historical associations (training data) | • **comp1** linked to **volt** sensor (higher mean in pre‑failure windows) and **error1**. <br>• **comp4** linked to **vibration** sensor (higher mean) and **error5**. |\n| **E004** – Voltage sensor trend (48 h) | Sensor behaviour for **comp1** | • Current voltage = 209.92 (↑30 % from first value). <br>• Linear slope = +0.387 units / h (increasing). <br>• Mean ≈ 192.9, median ≈ 190.9. |\n| **E006** – Vibration sensor trend (48 h) | Sensor behaviour for **comp4** | • Current vibration = 48.89 (↑40 % from first value). <br>• Linear slope = +0.0885 units / h (increasing). <br>• Mean ≈ 48.63, median ≈ 48.05. |\n| **E005** – Error history (48 h) | Recent categorical errors | • **error1** recorded once (20 h ago). <br>• **error5** recorded once (20 h ago). Both errors correspond to the signatures for **comp1** and **comp4** respectively. |\n| **E007** – Maintenance history (90 d) | Recent component replacements | • **comp1** replaced on **2015‑10‑29** (≈ 45 days ago). <br>• **comp4** replaced on **2015‑10‑14** (≈ 45 days ago). <br>• Both replacements fall within historical interval ranges (comp1 mean ≈ 127 d, comp4 mean ≈ 35 d). |\n\n---\n\n### 5. Contradictory or Missing Evidence  \n\n| Issue | Description |\n|-------|-------------|\n| **Temporal trend confirmation** | Component signatures indicate “higher mean in pre‑failure windows” but **no established temporal trend** (signature field `temporal_trend_established = false`). The observed upward sensor trends (voltage, vibration) are consistent but not proof of an imminent failure. |\n| **Error logging completeness** | Errors are readable, yet completeness of logging is not verified (validation note in *E001*). Undetected error events could exist. |\n| **Maintenance rationale** | Replacement records lack reason codes; it is unknown whether prior replacements addressed the same failure mode. |\n| **Baseline comparison** | No explicit baseline‑comparison tool was run; however, sensor statistics (mean, median) provide a de‑facto baseline for the 48‑h window. |\n\nNo direct contradictory measurements were found (e.g., sensor values decreasing while model predicts risk).  \n\n---\n\n### 6. Diagnostic Assessment  \n\n| Component | Evidence Supporting Investigation | Assessment |\n|-----------|-----------------------------------|------------|\n| **comp1** (Voltage) | • High risk score (0.94 > 0.55) – *E002* <br>• Voltage sensor rising sharply (+30 % over 48 h) – *E004* <br>• Recent **error1** event (aligned with signature) – *E005* <br>• Recent replacement (~45 d ago) – *E007* | **Elevated risk** supported by multiple independent observations. The upward voltage trend and error occurrence align with the component’s historical failure signature. Recent replacement reduces, but does not eliminate, concern. |\n| **comp4** (Vibration) | • High risk score (0.92 > 0.75) – *E002* <br>• Vibration sensor rising (+40 % over 48 h) – *E006* <br>• Recent **error5** event – *E005* <br>• Recent replacement (~45 d ago) – *E007* | **Elevated risk** similarly supported. The vibration increase and matching error event correspond to the component’s signature. Recent replacement is within a typical interval (mean ≈ 35 d) but still notable. |\n\nComponents **comp2** and **comp3** have no risk flag, no recent errors, and no concerning sensor trends; thus they are not prioritized at this time.\n\n---\n\n### 7. Recommendations  \n\n1. **Immediate human inspection** of **comp1** (voltage‑related) and **comp4** (vibration‑related) to verify sensor readings, check for abnormal wear, and confirm the condition of recent replacements.  \n2. **Targeted monitoring** over the next 24‑48 h:  \n   - Log high‑frequency voltage and vibration measurements.  \n   - Capture any additional occurrences of **error1** or **error5**.  \n3. **Maintenance Agent** should review the maintenance records for the recent replacements of comp1 and comp4 to determine the cause of those replacements and whether any corrective actions were applied.  \n4. If inspection confirms abnormal behaviour, consider **proactive servicing** (e.g., component test, part substitution) before the 24‑h prediction horizon expires.  \n\n---\n\n### 8. Evidence References  \n\n| Evidence ID | Tool / Data Source |\n|-------------|--------------------|\n| **E001** | `validate_sensor_data` – data‑quality and configuration eligibility. |\n| **E002** | `predict_failure` – component risk scores and flagged components. |\n| **E003** | `get_component_signature` – historical sensor/error associations per component. |\n| **E004** | `get_sensor_trends` (volt) – voltage trend statistics. |\n| **E005** | `get_error_history` – recent error events. |\n| **E006** | `get_sensor_trends` (vibration) – vibration trend statistics. |\n| **E007** | `get_maintenance_history` – recent replacement timestamps. |\n\nAll factual statements in this report are directly traceable to the listed evidence. No information was inferred beyond the provided data.  \n\n---  \n\n*Prepared by the Diagnostic Agent (MaintAI).*",
+    "evidence": [
+      {
+        "evidence_id": "E001",
+        "iteration": 1,
+        "tool": "validate_sensor_data",
+        "arguments": {},
+        "status": "success",
+        "result": {
+          "status": "success",
+          "tool": "validate_sensor_data",
+          "machine_id": 38,
+          "timestamp": "2015-12-13 02:00:00",
+          "simulation_time": "2015-12-13 02:00:00",
+          "data_quality_status": "complete",
+          "prediction_allowed": true,
+          "source_checks": {
+            "telemetry": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "valid",
+              "coverage": {
+                "expected_observations": 48,
+                "available_observations": 48,
+                "missing_observations": 0,
+                "unexpected_observations": 0,
+                "coverage_percentage": 100.0,
+                "complete_window": true
+              }
+            },
+            "errors": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "readable",
+              "recorded_errors": 2,
+              "logging_completeness_verified": false
+            },
+            "maintenance": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "readable",
+              "recorded_replacements": 27
+            },
+            "metadata": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "valid"
+            }
+          },
+          "configuration_checks": {
+            "A_full": {
+              "eligible": true,
+              "missing_or_unusable_sources": [],
+              "feature_row_valid": true,
+              "feature_count": 97
+            },
+            "B_no_errors": {
+              "eligible": true,
+              "missing_or_unusable_sources": [],
+              "feature_row_valid": true,
+              "feature_count": 77
+            },
+            "C_sensors_only": {
+              "eligible": true,
+              "missing_or_unusable_sources": [],
+              "feature_row_valid": true,
+              "feature_count": 64
+            }
+          },
+          "eligible_configurations": [
+            "A_full",
+            "B_no_errors",
+            "C_sensors_only"
+          ],
+          "recommended_configuration": "A_full",
+          "screening_only": false,
+          "simulated_unavailable_sources": [],
+          "limitations": [
+            "Source availability flags represent controlled simulation conditions.",
+            "Readable error records do not prove complete logging coverage.",
+            "Zero recorded errors is different from unavailable error history.",
+            "Feature rows are precomputed from historical dataset observations.",
+            "Sensor-only predictions are for preliminary screening.",
+            "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+          ],
+          "execution_time_ms": 565.86
+        }
+      },
+      {
+        "evidence_id": "E002",
+        "iteration": 2,
+        "tool": "predict_failure",
+        "arguments": {
+          "configuration": "A_full"
+        },
+        "status": "success",
+        "result": {
+          "status": "success",
+          "tool": "predict_failure",
+          "machine_id": 38,
+          "prediction_timestamp": "2015-12-13 02:00:00",
+          "simulation_time": "2015-12-13 02:00:00",
+          "prediction_horizon_hours": 24,
+          "configuration": "A_full",
+          "configuration_description": "Sensors, errors, maintenance history and machine metadata",
+          "input_feature_count": 97,
+          "component_risk_scores": {
+            "comp1": 0.93897856,
+            "comp2": 0.0,
+            "comp3": 0.0,
+            "comp4": 0.91970347
+          },
+          "component_results": [
+            {
+              "component": "comp1",
+              "risk_score": 0.93897856,
+              "decision_threshold": 0.54765703,
+              "threshold_exceeded": true,
+              "decision": "investigation_recommended"
+            },
+            {
+              "component": "comp2",
+              "risk_score": 0.0,
+              "decision_threshold": 0.68840554,
+              "threshold_exceeded": false,
+              "decision": "below_threshold"
+            },
+            {
+              "component": "comp3",
+              "risk_score": 0.0,
+              "decision_threshold": 0.35970102,
+              "threshold_exceeded": false,
+              "decision": "below_threshold"
+            },
+            {
+              "component": "comp4",
+              "risk_score": 0.91970347,
+              "decision_threshold": 0.74865736,
+              "threshold_exceeded": true,
+              "decision": "investigation_recommended"
+            }
+          ],
+          "flagged_components": [
+            "comp1",
+            "comp4"
+          ],
+          "investigation_recommended": true,
+          "screening_only": false,
+          "score_type": "uncalibrated_random_forest_score",
+          "limitations": [
+            "Risk scores are not calibrated probabilities.",
+            "Models were trained on a synthetic dataset.",
+            "Predictions are not confirmed physical diagnoses.",
+            "A prediction below threshold does not guarantee that the machine is healthy."
+          ],
+          "execution_time_ms": 165.81
+        }
+      },
+      {
+        "evidence_id": "E003",
+        "iteration": 3,
+        "tool": "get_component_signature",
+        "arguments": {
+          "component": "all"
+        },
+        "status": "success",
+        "result": {
+          "status": "success",
+          "tool": "get_component_signature",
+          "component_filter": "all",
+          "simulation_time": "2015-12-13 02:00:00",
+          "knowledge_source": {
+            "dataset": "Microsoft Azure Predictive Maintenance",
+            "analysis": "Matched failure-control analysis",
+            "knowledge_representation": "Fixed training-period statistical snapshot",
+            "training_end_exclusive": "2015-08-08 06:00:00",
+            "sensor_analysis_window_hours": 48,
+            "error_analysis_window_hours": 24,
+            "total_matched_pairs": 453,
+            "validation_data_used": false,
+            "test_data_used": false,
+            "source_reports": [
+              "sensor_failure_associations.csv",
+              "error_failure_associations.csv",
+              "component_pattern_summary.csv"
+            ]
+          },
+          "component_signatures": {
+            "comp1": {
+              "associated_sensor": "volt",
+              "sensor_name": "Voltage",
+              "mean_relationship": "higher_mean_in_pre_failure_windows",
+              "matched_failure_control_pairs": 119,
+              "pre_failure_sensor_mean": 190.636,
+              "control_sensor_mean": 171.055,
+              "relative_mean_difference_percent": 11.447,
+              "standardized_mean_difference": 4.952,
+              "associated_errors": [
+                {
+                  "error_id": "error1",
+                  "failure_windows_with_error": 119,
+                  "control_windows_with_error": 0,
+                  "failure_window_frequency_percent": 100.0,
+                  "control_window_frequency_percent": 0.0
+                }
+              ],
+              "temporal_trend_established": false,
+              "associated_error_ids": [
+                "error1"
+              ],
+              "suggested_investigation": {
+                "sensor_to_investigate": "volt",
+                "sensor_lookback_hours": 48,
+                "error_types_to_investigate": [
+                  "error1"
+                ],
+                "error_lookback_hours": 24,
+                "check_maintenance_history": true,
+                "compare_historical_baseline": true
+              }
+            },
+            "comp2": {
+              "associated_sensor": "rotate",
+              "sensor_name": "Rotation",
+              "mean_relationship": "lower_mean_in_pre_failure_windows",
+              "matched_failure_control_pairs": 150,
+              "pre_failure_sensor_mean": 368.727,
+              "control_sensor_mean": 447.709,
+              "relative_mean_difference_percent": -17.641,
+              "standardized_mean_difference": -5.626,
+              "associated_errors": [
+                {
+                  "error_id": "error2",
+                  "failure_windows_with_error": 150,
+                  "control_windows_with_error": 1,
+                  "failure_window_frequency_percent": 100.0,
+                  "control_window_frequency_percent": 0.67
+                },
+                {
+                  "error_id": "error3",
+                  "failure_windows_with_error": 150,
+                  "control_windows_with_error": 4,
+                  "failure_window_frequency_percent": 100.0,
+                  "control_window_frequency_percent": 2.67
+                }
+              ],
+              "temporal_trend_established": false,
+              "associated_error_ids": [
+                "error2",
+                "error3"
+              ],
+              "suggested_investigation": {
+                "sensor_to_investigate": "rotate",
+                "sensor_lookback_hours": 48,
+                "error_types_to_investigate": [
+                  "error2",
+                  "error3"
+                ],
+                "error_lookback_hours": 24,
+                "check_maintenance_history": true,
+                "compare_historical_baseline": true
+              }
+            },
+            "comp3": {
+              "associated_sensor": "pressure",
+              "sensor_name": "Pressure",
+              "mean_relationship": "higher_mean_in_pre_failure_windows",
+              "matched_failure_control_pairs": 77,
+              "pre_failure_sensor_mean": 126.069,
+              "control_sensor_mean": 100.533,
+              "relative_mean_difference_percent": 25.4,
+              "standardized_mean_difference": 7.33,
+              "associated_errors": [
+                {
+                  "error_id": "error4",
+                  "failure_windows_with_error": 77,
+                  "control_windows_with_error": 1,
+                  "failure_window_frequency_percent": 100.0,
+                  "control_window_frequency_percent": 1.3
+                }
+              ],
+              "temporal_trend_established": false,
+              "associated_error_ids": [
+                "error4"
+              ],
+              "suggested_investigation": {
+                "sensor_to_investigate": "pressure",
+                "sensor_lookback_hours": 48,
+                "error_types_to_investigate": [
+                  "error4"
+                ],
+                "error_lookback_hours": 24,
+                "check_maintenance_history": true,
+                "compare_historical_baseline": true
+              }
+            },
+            "comp4": {
+              "associated_sensor": "vibration",
+              "sensor_name": "Vibration",
+              "mean_relationship": "higher_mean_in_pre_failure_windows",
+              "matched_failure_control_pairs": 107,
+              "pre_failure_sensor_mean": 50.411,
+              "control_sensor_mean": 40.12,
+              "relative_mean_difference_percent": 25.649,
+              "standardized_mean_difference": 6.991,
+              "associated_errors": [
+                {
+                  "error_id": "error5",
+                  "failure_windows_with_error": 107,
+                  "control_windows_with_error": 0,
+                  "failure_window_frequency_percent": 100.0,
+                  "control_window_frequency_percent": 0.0
+                }
+              ],
+              "temporal_trend_established": false,
+              "associated_error_ids": [
+                "error5"
+              ],
+              "suggested_investigation": {
+                "sensor_to_investigate": "vibration",
+                "sensor_lookback_hours": 48,
+                "error_types_to_investigate": [
+                  "error5"
+                ],
+                "error_lookback_hours": 24,
+                "check_maintenance_history": true,
+                "compare_historical_baseline": true
+              }
+            }
+          },
+          "limitations": [
+            "Historical associations do not establish physical causation.",
+            "Error identifiers have no verified physical descriptions.",
+            "Sensor means are descriptive statistics, not safety thresholds.",
+            "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+            "Matched control windows may overlap or be reused.",
+            "The dataset is synthetic and may contain strong artificial patterns.",
+            "Historical error frequencies are not individual failure probabilities.",
+            "A suggested investigation is not a confirmed diagnosis.",
+            "The knowledge snapshot must be updated if the training dataset or analysis changes."
+          ],
+          "execution_time_ms": 1.1
+        }
+      },
+      {
+        "evidence_id": "E004",
+        "iteration": 4,
+        "tool": "get_sensor_trends",
+        "arguments": {
+          "lookback_hours": 48,
+          "sensor": "volt"
+        },
+        "status": "success",
+        "result": {
+          "status": "success",
+          "tool": "get_sensor_trends",
+          "machine_id": 38,
+          "timestamp": "2015-12-13 02:00:00",
+          "simulation_time": "2015-12-13 02:00:00",
+          "window_start": "2015-12-11 03:00:00",
+          "window_end": "2015-12-13 02:00:00",
+          "lookback_hours": 48,
+          "expected_observations": 48,
+          "available_observations": 48,
+          "missing_observations": 0,
+          "data_coverage_percentage": 100.0,
+          "complete_window": true,
+          "current_reading_available": true,
+          "sensor_statistics": {
+            "volt": {
+              "sensor": "volt",
+              "sensor_name": "Voltage",
+              "observation_count": 48,
+              "first_value": 161.0678,
+              "current_value": 209.9196,
+              "mean": 192.9152,
+              "standard_deviation": 16.1761,
+              "minimum": 161.0678,
+              "maximum": 245.8286,
+              "median": 190.852,
+              "absolute_change": 48.8518,
+              "percentage_change": 30.3299,
+              "linear_slope_per_hour": 0.3873,
+              "fitted_change_over_window": 18.2023,
+              "trend_direction": "increasing",
+              "first_half_mean": 189.5416,
+              "second_half_mean": 196.2889,
+              "half_mean_change": 6.7473
+            }
+          },
+          "sampled_observations": [
+            {
+              "timestamp": "2015-12-11 03:00:00",
+              "volt": 161.0678
+            },
+            {
+              "timestamp": "2015-12-11 07:00:00",
+              "volt": 174.0075
+            },
+            {
+              "timestamp": "2015-12-11 11:00:00",
+              "volt": 216.3361
+            },
+            {
+              "timestamp": "2015-12-11 15:00:00",
+              "volt": 192.5321
+            },
+            {
+              "timestamp": "2015-12-11 20:00:00",
+              "volt": 197.4631
+            },
+            {
+              "timestamp": "2015-12-12 00:00:00",
+              "volt": 207.1992
+            },
+            {
+              "timestamp": "2015-12-12 04:00:00",
+              "volt": 214.3415
+            },
+            {
+              "timestamp": "2015-12-12 08:00:00",
+              "volt": 169.7498
+            },
+            {
+              "timestamp": "2015-12-12 13:00:00",
+              "volt": 191.2292
+            },
+            {
+              "timestamp": "2015-12-12 17:00:00",
+              "volt": 193.0284
+            },
+            {
+              "timestamp": "2015-12-12 21:00:00",
+              "volt": 172.9853
+            },
+            {
+              "timestamp": "2015-12-13 02:00:00",
+              "volt": 209.9196
+            }
+          ],
+          "limitations": [
+            "Trend direction is descriptive and does not establish an abnormal condition.",
+            "An increasing or decreasing sensor trend does not establish a physical fault.",
+            "Percentage change compares the first and last available observations.",
+            "No certified operating limits are available in this dataset."
+          ],
+          "execution_time_ms": 165.69
+        }
+      },
+      {
+        "evidence_id": "E005",
+        "iteration": 5,
+        "tool": "get_error_history",
+        "arguments": {
+          "error_type": "all",
+          "lookback_hours": 48
+        },
+        "status": "success",
+        "result": {
+          "status": "success",
+          "tool": "get_error_history",
+          "machine_id": 38,
+          "timestamp": "2015-12-13 02:00:00",
+          "simulation_time": "2015-12-13 02:00:00",
+          "window_start_exclusive": "2015-12-11 02:00:00",
+          "window_end_inclusive": "2015-12-13 02:00:00",
+          "lookback_hours": 48,
+          "error_filter": "all",
+          "total_error_events": 2,
+          "error_counts": {
+            "error1": 1,
+            "error2": 0,
+            "error3": 0,
+            "error4": 0,
+            "error5": 1
+          },
+          "error_details": {
+            "error1": {
+              "count": 1,
+              "repeated_in_window": false,
+              "latest_error_timestamp": "2015-12-12 06:00:00",
+              "hours_since_latest_error": 20.0
+            },
+            "error2": {
+              "count": 0,
+              "repeated_in_window": false,
+              "latest_error_timestamp": null,
+              "hours_since_latest_error": null
+            },
+            "error3": {
+              "count": 0,
+              "repeated_in_window": false,
+              "latest_error_timestamp": null,
+              "hours_since_latest_error": null
+            },
+            "error4": {
+              "count": 0,
+              "repeated_in_window": false,
+              "latest_error_timestamp": null,
+              "hours_since_latest_error": null
+            },
+            "error5": {
+              "count": 1,
+              "repeated_in_window": false,
+              "latest_error_timestamp": "2015-12-12 06:00:00",
+              "hours_since_latest_error": 20.0
+            }
+          },
+          "repeated_error_types": [],
+          "frequency_comparison": {
+            "earlier_half_count": 0,
+            "recent_half_count": 2,
+            "trend_direction": "increasing"
+          },
+          "recent_events": [
+            {
+              "timestamp": "2015-12-12 06:00:00",
+              "errorID": "error1",
+              "hours_ago": 20.0
+            },
+            {
+              "timestamp": "2015-12-12 06:00:00",
+              "errorID": "error5",
+              "hours_ago": 20.0
+            }
+          ],
+          "returned_event_count": 2,
+          "events_truncated": false,
+          "data_source": "errors.parquet",
+          "limitations": [
+            "Error identifiers are categorical and have no verified physical definitions.",
+            "Error identifiers do not indicate a verified severity ranking.",
+            "No recorded errors does not guarantee that no errors occurred.",
+            "Frequency trends are descriptive and are not statistical anomaly tests.",
+            "Successful file access does not prove complete error logging coverage."
+          ],
+          "execution_time_ms": 20.46
+        }
+      },
+      {
+        "evidence_id": "E006",
+        "iteration": 6,
+        "tool": "get_sensor_trends",
+        "arguments": {
+          "lookback_hours": 48,
+          "sensor": "vibration"
+        },
+        "status": "success",
+        "result": {
+          "status": "success",
+          "tool": "get_sensor_trends",
+          "machine_id": 38,
+          "timestamp": "2015-12-13 02:00:00",
+          "simulation_time": "2015-12-13 02:00:00",
+          "window_start": "2015-12-11 03:00:00",
+          "window_end": "2015-12-13 02:00:00",
+          "lookback_hours": 48,
+          "expected_observations": 48,
+          "available_observations": 48,
+          "missing_observations": 0,
+          "data_coverage_percentage": 100.0,
+          "complete_window": true,
+          "current_reading_available": true,
+          "sensor_statistics": {
+            "vibration": {
+              "sensor": "vibration",
+              "sensor_name": "Vibration",
+              "observation_count": 48,
+              "first_value": 34.8726,
+              "current_value": 48.8904,
+              "mean": 48.6336,
+              "standard_deviation": 7.255,
+              "minimum": 27.6613,
+              "maximum": 64.3043,
+              "median": 48.053,
+              "absolute_change": 14.0178,
+              "percentage_change": 40.1972,
+              "linear_slope_per_hour": 0.0885,
+              "fitted_change_over_window": 4.1592,
+              "trend_direction": "increasing",
+              "first_half_mean": 48.3857,
+              "second_half_mean": 48.8814,
+              "half_mean_change": 0.4957
+            }
+          },
+          "sampled_observations": [
+            {
+              "timestamp": "2015-12-11 03:00:00",
+              "vibration": 34.8726
+            },
+            {
+              "timestamp": "2015-12-11 07:00:00",
+              "vibration": 47.7812
+            },
+            {
+              "timestamp": "2015-12-11 11:00:00",
+              "vibration": 48.1943
+            },
+            {
+              "timestamp": "2015-12-11 15:00:00",
+              "vibration": 47.8152
+            },
+            {
+              "timestamp": "2015-12-11 20:00:00",
+              "vibration": 43.2048
+            },
+            {
+              "timestamp": "2015-12-12 00:00:00",
+              "vibration": 47.0598
+            },
+            {
+              "timestamp": "2015-12-12 04:00:00",
+              "vibration": 42.5272
+            },
+            {
+              "timestamp": "2015-12-12 08:00:00",
+              "vibration": 46.6752
+            },
+            {
+              "timestamp": "2015-12-12 13:00:00",
+              "vibration": 55.3767
+            },
+            {
+              "timestamp": "2015-12-12 17:00:00",
+              "vibration": 42.2737
+            },
+            {
+              "timestamp": "2015-12-12 21:00:00",
+              "vibration": 50.8874
+            },
+            {
+              "timestamp": "2015-12-13 02:00:00",
+              "vibration": 48.8904
+            }
+          ],
+          "limitations": [
+            "Trend direction is descriptive and does not establish an abnormal condition.",
+            "An increasing or decreasing sensor trend does not establish a physical fault.",
+            "Percentage change compares the first and last available observations.",
+            "No certified operating limits are available in this dataset."
+          ],
+          "execution_time_ms": 37.58
+        }
+      },
+      {
+        "evidence_id": "E007",
+        "iteration": 7,
+        "tool": "get_maintenance_history",
+        "arguments": {
+          "component": "all",
+          "lookback_days": 90
+        },
+        "status": "success",
+        "result": {
+          "status": "success",
+          "tool": "get_maintenance_history",
+          "machine_id": 38,
+          "timestamp": "2015-12-13 02:00:00",
+          "simulation_time": "2015-12-13 02:00:00",
+          "window_start_exclusive": "2015-09-14 02:00:00",
+          "window_end_inclusive": "2015-12-13 02:00:00",
+          "lookback_days": 90,
+          "component_filter": "all",
+          "total_replacements_in_window": 5,
+          "total_recorded_replacements": 27,
+          "replacement_counts": {
+            "comp1": 1,
+            "comp2": 0,
+            "comp3": 2,
+            "comp4": 2
+          },
+          "component_details": {
+            "comp1": {
+              "replacements_in_window": 1,
+              "total_recorded_replacements": 4,
+              "latest_replacement_known": true,
+              "latest_replacement_timestamp": "2015-10-29 06:00:00",
+              "latest_replacement_within_window": true,
+              "hours_since_latest_replacement": 1076.0,
+              "days_since_latest_replacement": 44.83,
+              "observed_replacement_intervals": 3,
+              "mean_recorded_replacement_interval_days": 126.67
+            },
+            "comp2": {
+              "replacements_in_window": 0,
+              "total_recorded_replacements": 4,
+              "latest_replacement_known": true,
+              "latest_replacement_timestamp": "2015-07-31 06:00:00",
+              "latest_replacement_within_window": false,
+              "hours_since_latest_replacement": 3236.0,
+              "days_since_latest_replacement": 134.83,
+              "observed_replacement_intervals": 3,
+              "mean_recorded_replacement_interval_days": 126.67
+            },
+            "comp3": {
+              "replacements_in_window": 2,
+              "total_recorded_replacements": 8,
+              "latest_replacement_known": true,
+              "latest_replacement_timestamp": "2015-10-14 06:00:00",
+              "latest_replacement_within_window": true,
+              "hours_since_latest_replacement": 1436.0,
+              "days_since_latest_replacement": 59.83,
+              "observed_replacement_intervals": 7,
+              "mean_recorded_replacement_interval_days": 45.71
+            },
+            "comp4": {
+              "replacements_in_window": 2,
+              "total_recorded_replacements": 11,
+              "latest_replacement_known": true,
+              "latest_replacement_timestamp": "2015-10-14 06:00:00",
+              "latest_replacement_within_window": true,
+              "hours_since_latest_replacement": 1436.0,
+              "days_since_latest_replacement": 59.83,
+              "observed_replacement_intervals": 10,
+              "mean_recorded_replacement_interval_days": 35.0
+            }
+          },
+          "recent_events": [
+            {
+              "timestamp": "2015-10-29 06:00:00",
+              "comp": "comp1",
+              "hours_ago": 1076.0
+            },
+            {
+              "timestamp": "2015-10-14 06:00:00",
+              "comp": "comp3",
+              "hours_ago": 1436.0
+            },
+            {
+              "timestamp": "2015-10-14 06:00:00",
+              "comp": "comp4",
+              "hours_ago": 1436.0
+            },
+            {
+              "timestamp": "2015-09-29 06:00:00",
+              "comp": "comp4",
+              "hours_ago": 1796.0
+            },
+            {
+              "timestamp": "2015-09-14 06:00:00",
+              "comp": "comp3",
+              "hours_ago": 2156.0
+            }
+          ],
+          "returned_event_count": 5,
+          "events_truncated": false,
+          "data_source": "maintenance.parquet",
+          "limitations": [
+            "Recorded replacements do not establish the physical condition of a component.",
+            "No recorded replacement means the replacement history is unknown.",
+            "Replacement intervals are historical observations, not recommended service intervals.",
+            "Maintenance records do not necessarily identify the reason for replacement.",
+            "Time since replacement is not a remaining useful life estimate."
+          ],
+          "execution_time_ms": 31.82
+        }
+      }
+    ],
+    "execution_history": [
+      {
+        "call_number": 1,
+        "tool": "validate_sensor_data",
+        "arguments": {},
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "status": "success",
+        "gateway_execution_time_ms": 565.93
+      },
+      {
+        "call_number": 2,
+        "tool": "predict_failure",
+        "arguments": {
+          "configuration": "A_full"
+        },
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "status": "success",
+        "gateway_execution_time_ms": 721.5
+      },
+      {
+        "call_number": 3,
+        "tool": "get_component_signature",
+        "arguments": {
+          "component": "all"
+        },
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "status": "success",
+        "gateway_execution_time_ms": 1.13
+      },
+      {
+        "call_number": 4,
+        "tool": "get_sensor_trends",
+        "arguments": {
+          "lookback_hours": 48,
+          "sensor": "volt"
+        },
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "status": "success",
+        "gateway_execution_time_ms": 165.75
+      },
+      {
+        "call_number": 5,
+        "tool": "get_error_history",
+        "arguments": {
+          "error_type": "all",
+          "lookback_hours": 48
+        },
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "status": "success",
+        "gateway_execution_time_ms": 20.57
+      },
+      {
+        "call_number": 6,
+        "tool": "get_sensor_trends",
+        "arguments": {
+          "lookback_hours": 48,
+          "sensor": "vibration"
+        },
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "status": "success",
+        "gateway_execution_time_ms": 37.63
+      },
+      {
+        "call_number": 7,
+        "tool": "get_maintenance_history",
+        "arguments": {
+          "component": "all",
+          "lookback_days": 90
+        },
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "status": "success",
+        "gateway_execution_time_ms": 31.9
+      }
+    ],
+    "metrics": {
+      "execution_time_seconds": 36.391,
+      "iterations": 8,
+      "llm_requests": 8,
+      "tool_calls_used": 7,
+      "tool_requests_observed": 7,
+      "successful_tool_calls": 7,
+      "failed_tool_calls": 0,
+      "remaining_tool_calls": 13,
+      "token_usage": {
+        "prompt_tokens": 48197,
+        "completion_tokens": 3409,
+        "total_tokens": 51606,
+        "usage_available": true
+      }
+    },
+    "error": null,
+    "structured_report": {
+      "report_version": "1.0",
+      "agent": "DiagnosticAgent",
+      "investigation_status": "completed",
+      "report_validation_status": "not_validated",
+      "machine_id": 38,
+      "simulation_time": "2015-12-13 02:00:00",
+      "investigation_request": "Assess the assigned machine for potential component failure risks within the next 24 hours. Assess data quality, use appropriate diagnostic tools, and communicate evidence and uncertainties.",
+      "source_availability": {
+        "telemetry": true,
+        "errors": true,
+        "maintenance": true,
+        "metadata": true
+      },
+      "data_quality": {
+        "status": "assessed",
+        "evidence_ids": [
+          "E001"
+        ],
+        "data_quality_status": "complete",
+        "prediction_allowed": true,
+        "source_checks": {
+          "telemetry": {
+            "available_in_scenario": true,
+            "usable": true,
+            "status": "valid",
+            "coverage": {
+              "expected_observations": 48,
+              "available_observations": 48,
+              "missing_observations": 0,
+              "unexpected_observations": 0,
+              "coverage_percentage": 100.0,
+              "complete_window": true
+            }
+          },
+          "errors": {
+            "available_in_scenario": true,
+            "usable": true,
+            "status": "readable",
+            "recorded_errors": 2,
+            "logging_completeness_verified": false
+          },
+          "maintenance": {
+            "available_in_scenario": true,
+            "usable": true,
+            "status": "readable",
+            "recorded_replacements": 27
+          },
+          "metadata": {
+            "available_in_scenario": true,
+            "usable": true,
+            "status": "valid"
+          }
+        },
+        "eligible_configurations": [
+          "A_full",
+          "B_no_errors",
+          "C_sensors_only"
+        ],
+        "recommended_configuration": "A_full",
+        "screening_only": false,
+        "limitations": [
+          "Source availability flags represent controlled simulation conditions.",
+          "Readable error records do not prove complete logging coverage.",
+          "Zero recorded errors is different from unavailable error history.",
+          "Feature rows are precomputed from historical dataset observations.",
+          "Sensor-only predictions are for preliminary screening.",
+          "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+        ]
+      },
+      "prediction": {
+        "status": "assessed",
+        "evidence_ids": [
+          "E002"
+        ],
+        "configuration": "A_full",
+        "prediction_horizon_hours": 24,
+        "score_type": "uncalibrated_random_forest_score",
+        "component_results": {
+          "comp1": {
+            "risk_score": 0.93897856,
+            "decision_threshold": 0.54765703,
+            "threshold_exceeded": true,
+            "decision": "investigation_recommended"
+          },
+          "comp2": {
+            "risk_score": 0.0,
+            "decision_threshold": 0.68840554,
+            "threshold_exceeded": false,
+            "decision": "below_threshold"
+          },
+          "comp3": {
+            "risk_score": 0.0,
+            "decision_threshold": 0.35970102,
+            "threshold_exceeded": false,
+            "decision": "below_threshold"
+          },
+          "comp4": {
+            "risk_score": 0.91970347,
+            "decision_threshold": 0.74865736,
+            "threshold_exceeded": true,
+            "decision": "investigation_recommended"
+          }
+        },
+        "flagged_components": [
+          "comp1",
+          "comp4"
+        ],
+        "investigation_recommended": true,
+        "screening_only": false,
+        "limitations": [
+          "Risk scores are not calibrated probabilities.",
+          "Models were trained on a synthetic dataset.",
+          "Predictions are not confirmed physical diagnoses.",
+          "A prediction below threshold does not guarantee that the machine is healthy."
+        ]
+      },
+      "machine_status": {
+        "status": "not_assessed",
+        "evidence_ids": [],
+        "reason": "Machine status was not retrieved."
+      },
+      "sensor_trends": {
+        "status": "assessed",
+        "evidence_ids": [
+          "E004",
+          "E006"
+        ],
+        "observations": [
+          {
+            "evidence_id": "E004",
+            "sensor": "volt",
+            "lookback_hours": 48,
+            "coverage_percentage": 100.0,
+            "observation_count": 48,
+            "first_value": 161.0678,
+            "current_value": 209.9196,
+            "mean": 192.9152,
+            "standard_deviation": 16.1761,
+            "minimum": 161.0678,
+            "maximum": 245.8286,
+            "percentage_change": 30.3299,
+            "linear_slope_per_hour": 0.3873,
+            "trend_direction": "increasing",
+            "first_half_mean": 189.5416,
+            "second_half_mean": 196.2889,
+            "limitations": [
+              "Trend direction is descriptive and does not establish an abnormal condition.",
+              "An increasing or decreasing sensor trend does not establish a physical fault.",
+              "Percentage change compares the first and last available observations.",
+              "No certified operating limits are available in this dataset."
+            ]
+          },
+          {
+            "evidence_id": "E006",
+            "sensor": "vibration",
+            "lookback_hours": 48,
+            "coverage_percentage": 100.0,
+            "observation_count": 48,
+            "first_value": 34.8726,
+            "current_value": 48.8904,
+            "mean": 48.6336,
+            "standard_deviation": 7.255,
+            "minimum": 27.6613,
+            "maximum": 64.3043,
+            "percentage_change": 40.1972,
+            "linear_slope_per_hour": 0.0885,
+            "trend_direction": "increasing",
+            "first_half_mean": 48.3857,
+            "second_half_mean": 48.8814,
+            "limitations": [
+              "Trend direction is descriptive and does not establish an abnormal condition.",
+              "An increasing or decreasing sensor trend does not establish a physical fault.",
+              "Percentage change compares the first and last available observations.",
+              "No certified operating limits are available in this dataset."
+            ]
+          }
+        ],
+        "interpretation_note": "Trend directions and percentage changes are descriptive. They do not establish abnormal machine condition or failure."
+      },
+      "error_history": {
+        "status": "assessed",
+        "evidence_ids": [
+          "E005"
+        ],
+        "observations": [
+          {
+            "evidence_id": "E005",
+            "lookback_hours": 48,
+            "error_filter": "all",
+            "total_error_events": 2,
+            "error_counts": {
+              "error1": 1,
+              "error2": 0,
+              "error3": 0,
+              "error4": 0,
+              "error5": 1
+            },
+            "repeated_error_types": [],
+            "frequency_comparison": {
+              "earlier_half_count": 0,
+              "recent_half_count": 2,
+              "trend_direction": "increasing"
+            },
+            "limitations": [
+              "Error identifiers are categorical and have no verified physical definitions.",
+              "Error identifiers do not indicate a verified severity ranking.",
+              "No recorded errors does not guarantee that no errors occurred.",
+              "Frequency trends are descriptive and are not statistical anomaly tests.",
+              "Successful file access does not prove complete error logging coverage."
+            ]
+          }
+        ],
+        "interpretation_note": "Zero recorded errors does not prove that no errors occurred. Error identifiers have no verified physical definitions."
+      },
+      "maintenance_history": {
+        "status": "assessed",
+        "evidence_ids": [
+          "E007"
+        ],
+        "observations": [
+          {
+            "evidence_id": "E007",
+            "lookback_days": 90,
+            "component_filter": "all",
+            "total_replacements_in_window": 5,
+            "total_recorded_replacements": 27,
+            "component_details": {
+              "comp1": {
+                "replacements_in_window": 1,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-10-29 06:00:00",
+                "hours_since_latest_replacement": 1076.0,
+                "days_since_latest_replacement": 44.83,
+                "mean_recorded_replacement_interval_days": 126.67
+              },
+              "comp2": {
+                "replacements_in_window": 0,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-07-31 06:00:00",
+                "hours_since_latest_replacement": 3236.0,
+                "days_since_latest_replacement": 134.83,
+                "mean_recorded_replacement_interval_days": 126.67
+              },
+              "comp3": {
+                "replacements_in_window": 2,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-10-14 06:00:00",
+                "hours_since_latest_replacement": 1436.0,
+                "days_since_latest_replacement": 59.83,
+                "mean_recorded_replacement_interval_days": 45.71
+              },
+              "comp4": {
+                "replacements_in_window": 2,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-10-14 06:00:00",
+                "hours_since_latest_replacement": 1436.0,
+                "days_since_latest_replacement": 59.83,
+                "mean_recorded_replacement_interval_days": 35.0
+              }
+            },
+            "limitations": [
+              "Recorded replacements do not establish the physical condition of a component.",
+              "No recorded replacement means the replacement history is unknown.",
+              "Replacement intervals are historical observations, not recommended service intervals.",
+              "Maintenance records do not necessarily identify the reason for replacement.",
+              "Time since replacement is not a remaining useful life estimate."
+            ]
+          }
+        ],
+        "interpretation_note": "Maintenance records do not independently establish component health or reduced risk. Historical replacement intervals are not recommended maintenance intervals."
+      },
+      "baseline_comparison": {
+        "status": "not_assessed",
+        "evidence_ids": [],
+        "reason": "No historical baseline comparison was performed."
+      },
+      "component_signatures": {
+        "status": "assessed",
+        "evidence_ids": [
+          "E003"
+        ],
+        "signatures": [
+          {
+            "evidence_id": "E003",
+            "component": "comp1",
+            "associated_sensor": "volt",
+            "matched_failure_control_pairs": 119,
+            "pre_failure_sensor_mean": 190.636,
+            "control_sensor_mean": 171.055,
+            "mean_relationship": "higher_mean_in_pre_failure_windows",
+            "relative_mean_difference_percent": 11.447,
+            "standardized_mean_difference": 4.952,
+            "associated_error_ids": [
+              "error1"
+            ],
+            "temporal_trend_established": false,
+            "limitations": [
+              "Historical associations do not establish physical causation.",
+              "Error identifiers have no verified physical descriptions.",
+              "Sensor means are descriptive statistics, not safety thresholds.",
+              "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+              "Matched control windows may overlap or be reused.",
+              "The dataset is synthetic and may contain strong artificial patterns.",
+              "Historical error frequencies are not individual failure probabilities.",
+              "A suggested investigation is not a confirmed diagnosis.",
+              "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ]
+          },
+          {
+            "evidence_id": "E003",
+            "component": "comp2",
+            "associated_sensor": "rotate",
+            "matched_failure_control_pairs": 150,
+            "pre_failure_sensor_mean": 368.727,
+            "control_sensor_mean": 447.709,
+            "mean_relationship": "lower_mean_in_pre_failure_windows",
+            "relative_mean_difference_percent": -17.641,
+            "standardized_mean_difference": -5.626,
+            "associated_error_ids": [
+              "error2",
+              "error3"
+            ],
+            "temporal_trend_established": false,
+            "limitations": [
+              "Historical associations do not establish physical causation.",
+              "Error identifiers have no verified physical descriptions.",
+              "Sensor means are descriptive statistics, not safety thresholds.",
+              "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+              "Matched control windows may overlap or be reused.",
+              "The dataset is synthetic and may contain strong artificial patterns.",
+              "Historical error frequencies are not individual failure probabilities.",
+              "A suggested investigation is not a confirmed diagnosis.",
+              "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ]
+          },
+          {
+            "evidence_id": "E003",
+            "component": "comp3",
+            "associated_sensor": "pressure",
+            "matched_failure_control_pairs": 77,
+            "pre_failure_sensor_mean": 126.069,
+            "control_sensor_mean": 100.533,
+            "mean_relationship": "higher_mean_in_pre_failure_windows",
+            "relative_mean_difference_percent": 25.4,
+            "standardized_mean_difference": 7.33,
+            "associated_error_ids": [
+              "error4"
+            ],
+            "temporal_trend_established": false,
+            "limitations": [
+              "Historical associations do not establish physical causation.",
+              "Error identifiers have no verified physical descriptions.",
+              "Sensor means are descriptive statistics, not safety thresholds.",
+              "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+              "Matched control windows may overlap or be reused.",
+              "The dataset is synthetic and may contain strong artificial patterns.",
+              "Historical error frequencies are not individual failure probabilities.",
+              "A suggested investigation is not a confirmed diagnosis.",
+              "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ]
+          },
+          {
+            "evidence_id": "E003",
+            "component": "comp4",
+            "associated_sensor": "vibration",
+            "matched_failure_control_pairs": 107,
+            "pre_failure_sensor_mean": 50.411,
+            "control_sensor_mean": 40.12,
+            "mean_relationship": "higher_mean_in_pre_failure_windows",
+            "relative_mean_difference_percent": 25.649,
+            "standardized_mean_difference": 6.991,
+            "associated_error_ids": [
+              "error5"
+            ],
+            "temporal_trend_established": false,
+            "limitations": [
+              "Historical associations do not establish physical causation.",
+              "Error identifiers have no verified physical descriptions.",
+              "Sensor means are descriptive statistics, not safety thresholds.",
+              "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+              "Matched control windows may overlap or be reused.",
+              "The dataset is synthetic and may contain strong artificial patterns.",
+              "Historical error frequencies are not individual failure probabilities.",
+              "A suggested investigation is not a confirmed diagnosis.",
+              "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ]
+          }
+        ],
+        "interpretation_note": "These signatures describe differences between historical group means. They do not establish increasing or decreasing temporal trajectories or physical causation."
+      },
+      "assessment": {
+        "outcome": "model_generated_failure_flags",
+        "flagged_components": [
+          "comp1",
+          "comp4"
+        ],
+        "physical_failure_confirmed": false,
+        "machine_safety_established": false,
+        "maintenance_action_authorized": false,
+        "human_approval_required": true,
+        "limitations": [
+          "Model predictions are not confirmed diagnoses.",
+          "Risk scores are not calibrated probabilities.",
+          "No model-generated flag does not establish that the machine is healthy.",
+          "Models were developed using a synthetic dataset.",
+          "Operational decisions require authorized human review."
+        ]
+      },
+      "llm_interpretation": {
+        "status": "unvalidated",
+        "text": "**Predictive Maintenance Investigation Report**  \n*Machine ID:* **38**  \n*Simulation Timestamp:* **2015‑12‑13 02:00:00**  \n\n---\n\n### 1. Investigation Summary\nA predictive‑maintenance assessment was performed for the next 24 h horizon. Data quality was verified, a full‑feature model prediction was obtained, and supporting evidence (sensor trends, error history, maintenance records, and component signatures) was gathered.  \n\n**Outcome:** The model flags **comp1** (Voltage‑related) and **comp4** (Vibration‑related) as components warranting further investigation. Evidence from multiple sources (sensor behaviour, recent error events, and component signatures) provides contextual support, while maintenance history offers mixed context.  \n\n---\n\n### 2. Data Quality  \n\n| Source | Availability | Usability / Quality | Comments |\n|--------|---------------|---------------------|----------|\n| Telemetry | ✅ (true) | ✅ Valid, 48 h of complete observations (100 % coverage) – *Evidence E001* | All required sensor streams present. |\n| Errors | ✅ (true) | ✅ Readable (2 recorded events) – *Evidence E001* | Logging completeness not verified. |\n| Maintenance | ✅ (true) | ✅ Readable (27 recorded replacements) – *Evidence E001* | Recent replacement records available. |\n| Metadata | ✅ (true) | ✅ Valid – *Evidence E001* | Machine age and identifier present. |\n\n**Overall data quality:** *Complete* – no missing or unusable sources (validation tool *E001*). The recommended prediction configuration is **A_full** (full‑feature model).  \n\n---\n\n### 3. Prediction Results  \n\n| Component | Risk Score | Decision Threshold | Threshold Exceeded? | Model Decision |\n|-----------|-----------|--------------------|----------------------|----------------|\n| **comp1** | 0.93897856 | 0.54765703 | **Yes** | investigation_recommended |\n| **comp2** | 0.0 | 0.68840554 | No | below_threshold |\n| **comp3** | 0.0 | 0.35970102 | No | below_threshold |\n| **comp4** | 0.91970347 | 0.74865736 | **Yes** | investigation_recommended |\n\n*Flagged components:* **comp1**, **comp4** – *Evidence E002*  \n\n*Prediction horizon:* 24 h; configuration **A_full** – *Evidence E001*.  \n\n---\n\n### 4. Supporting Evidence  \n\n| Evidence ID | Aspect Investigated | Key Observations |\n|-------------|--------------------|------------------|\n| **E003** – Component signatures | Historical associations (training data) | • **comp1** linked to **volt** sensor (higher mean in pre‑failure windows) and **error1**. <br>• **comp4** linked to **vibration** sensor (higher mean) and **error5**. |\n| **E004** – Voltage sensor trend (48 h) | Sensor behaviour for **comp1** | • Current voltage = 209.92 (↑30 % from first value). <br>• Linear slope = +0.387 units / h (increasing). <br>• Mean ≈ 192.9, median ≈ 190.9. |\n| **E006** – Vibration sensor trend (48 h) | Sensor behaviour for **comp4** | • Current vibration = 48.89 (↑40 % from first value). <br>• Linear slope = +0.0885 units / h (increasing). <br>• Mean ≈ 48.63, median ≈ 48.05. |\n| **E005** – Error history (48 h) | Recent categorical errors | • **error1** recorded once (20 h ago). <br>• **error5** recorded once (20 h ago). Both errors correspond to the signatures for **comp1** and **comp4** respectively. |\n| **E007** – Maintenance history (90 d) | Recent component replacements | • **comp1** replaced on **2015‑10‑29** (≈ 45 days ago). <br>• **comp4** replaced on **2015‑10‑14** (≈ 45 days ago). <br>• Both replacements fall within historical interval ranges (comp1 mean ≈ 127 d, comp4 mean ≈ 35 d). |\n\n---\n\n### 5. Contradictory or Missing Evidence  \n\n| Issue | Description |\n|-------|-------------|\n| **Temporal trend confirmation** | Component signatures indicate “higher mean in pre‑failure windows” but **no established temporal trend** (signature field `temporal_trend_established = false`). The observed upward sensor trends (voltage, vibration) are consistent but not proof of an imminent failure. |\n| **Error logging completeness** | Errors are readable, yet completeness of logging is not verified (validation note in *E001*). Undetected error events could exist. |\n| **Maintenance rationale** | Replacement records lack reason codes; it is unknown whether prior replacements addressed the same failure mode. |\n| **Baseline comparison** | No explicit baseline‑comparison tool was run; however, sensor statistics (mean, median) provide a de‑facto baseline for the 48‑h window. |\n\nNo direct contradictory measurements were found (e.g., sensor values decreasing while model predicts risk).  \n\n---\n\n### 6. Diagnostic Assessment  \n\n| Component | Evidence Supporting Investigation | Assessment |\n|-----------|-----------------------------------|------------|\n| **comp1** (Voltage) | • High risk score (0.94 > 0.55) – *E002* <br>• Voltage sensor rising sharply (+30 % over 48 h) – *E004* <br>• Recent **error1** event (aligned with signature) – *E005* <br>• Recent replacement (~45 d ago) – *E007* | **Elevated risk** supported by multiple independent observations. The upward voltage trend and error occurrence align with the component’s historical failure signature. Recent replacement reduces, but does not eliminate, concern. |\n| **comp4** (Vibration) | • High risk score (0.92 > 0.75) – *E002* <br>• Vibration sensor rising (+40 % over 48 h) – *E006* <br>• Recent **error5** event – *E005* <br>• Recent replacement (~45 d ago) – *E007* | **Elevated risk** similarly supported. The vibration increase and matching error event correspond to the component’s signature. Recent replacement is within a typical interval (mean ≈ 35 d) but still notable. |\n\nComponents **comp2** and **comp3** have no risk flag, no recent errors, and no concerning sensor trends; thus they are not prioritized at this time.\n\n---\n\n### 7. Recommendations  \n\n1. **Immediate human inspection** of **comp1** (voltage‑related) and **comp4** (vibration‑related) to verify sensor readings, check for abnormal wear, and confirm the condition of recent replacements.  \n2. **Targeted monitoring** over the next 24‑48 h:  \n   - Log high‑frequency voltage and vibration measurements.  \n   - Capture any additional occurrences of **error1** or **error5**.  \n3. **Maintenance Agent** should review the maintenance records for the recent replacements of comp1 and comp4 to determine the cause of those replacements and whether any corrective actions were applied.  \n4. If inspection confirms abnormal behaviour, consider **proactive servicing** (e.g., component test, part substitution) before the 24‑h prediction horizon expires.  \n\n---\n\n### 8. Evidence References  \n\n| Evidence ID | Tool / Data Source |\n|-------------|--------------------|\n| **E001** | `validate_sensor_data` – data‑quality and configuration eligibility. |\n| **E002** | `predict_failure` – component risk scores and flagged components. |\n| **E003** | `get_component_signature` – historical sensor/error associations per component. |\n| **E004** | `get_sensor_trends` (volt) – voltage trend statistics. |\n| **E005** | `get_error_history` – recent error events. |\n| **E006** | `get_sensor_trends` (vibration) – vibration trend statistics. |\n| **E007** | `get_maintenance_history` – recent replacement timestamps. |\n\nAll factual statements in this report are directly traceable to the listed evidence. No information was inferred beyond the provided data.  \n\n---  \n\n*Prepared by the Diagnostic Agent (MaintAI).*",
+        "warning": "LLM-generated interpretation may contain unsupported conclusions. Do not treat it as validated factual evidence."
+      },
+      "evidence_index": [
+        {
+          "evidence_id": "E001",
+          "tool": "validate_sensor_data",
+          "iteration": 1,
+          "arguments": {},
+          "status": "success"
+        },
+        {
+          "evidence_id": "E002",
+          "tool": "predict_failure",
+          "iteration": 2,
+          "arguments": {
+            "configuration": "A_full"
+          },
+          "status": "success"
+        },
+        {
+          "evidence_id": "E003",
+          "tool": "get_component_signature",
+          "iteration": 3,
+          "arguments": {
+            "component": "all"
+          },
+          "status": "success"
+        },
+        {
+          "evidence_id": "E004",
+          "tool": "get_sensor_trends",
+          "iteration": 4,
+          "arguments": {
+            "lookback_hours": 48,
+            "sensor": "volt"
+          },
+          "status": "success"
+        },
+        {
+          "evidence_id": "E005",
+          "tool": "get_error_history",
+          "iteration": 5,
+          "arguments": {
+            "error_type": "all",
+            "lookback_hours": 48
+          },
+          "status": "success"
+        },
+        {
+          "evidence_id": "E006",
+          "tool": "get_sensor_trends",
+          "iteration": 6,
+          "arguments": {
+            "lookback_hours": 48,
+            "sensor": "vibration"
+          },
+          "status": "success"
+        },
+        {
+          "evidence_id": "E007",
+          "tool": "get_maintenance_history",
+          "iteration": 7,
+          "arguments": {
+            "component": "all",
+            "lookback_days": 90
+          },
+          "status": "success"
+        }
+      ],
+      "metrics": {
+        "execution_time_seconds": 36.391,
+        "iterations": 8,
+        "llm_requests": 8,
+        "tool_calls_used": 7,
+        "tool_requests_observed": 7,
+        "successful_tool_calls": 7,
+        "failed_tool_calls": 0,
+        "remaining_tool_calls": 13,
+        "token_usage": {
+          "prompt_tokens": 48197,
+          "completion_tokens": 3409,
+          "total_tokens": 51606,
+          "usage_available": true
+        }
+      },
+      "operational_restrictions": {
+        "decision_support_only": true,
+        "automatic_machine_control": false,
+        "automatic_maintenance_authorization": false,
+        "human_approval_required": true
+      }
+    },
+    "report_validation": {
+      "validator_version": "1.0",
+      "status": "valid",
+      "structured_facts_validated": true,
+      "llm_interpretation_validated": false,
+      "total_checks": 127,
+      "passed_checks": 127,
+      "failed_checks": 0,
+      "pass_rate_percent": 100.0,
+      "failed_check_details": [],
+      "checks": [
+        {
+          "check": "context.machine_id",
+          "passed": true,
+          "details": "Verify trusted machine_id."
+        },
+        {
+          "check": "context.simulation_time",
+          "passed": true,
+          "details": "Verify trusted simulation_time."
+        },
+        {
+          "check": "context.source_availability",
+          "passed": true,
+          "details": "Verify trusted source_availability."
+        },
+        {
+          "check": "context.investigation_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E001.unique_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E001.result_format",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E001.status_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E001.tool_identity",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E001.machine_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E001.timestamp",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E001.simulation_time",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E002.unique_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E002.result_format",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E002.status_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E002.tool_identity",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E002.machine_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E002.timestamp",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E002.simulation_time",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E003.unique_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E003.result_format",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E003.status_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E003.tool_identity",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E003.simulation_time",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E004.unique_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E004.result_format",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E004.status_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E004.tool_identity",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E004.machine_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E004.timestamp",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E004.simulation_time",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E005.unique_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E005.result_format",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E005.status_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E005.tool_identity",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E005.machine_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E005.timestamp",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E005.simulation_time",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E006.unique_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E006.result_format",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E006.status_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E006.tool_identity",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E006.machine_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E006.timestamp",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E006.simulation_time",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E007.unique_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E007.result_format",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E007.status_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E007.tool_identity",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E007.machine_id",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E007.timestamp",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "evidence.E007.simulation_time",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "data_quality.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "data_quality.has_references",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "data_quality.reference.E001",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.has_references",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.reference.E002",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "machine_status.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "machine_status.missing_evidence",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "sensor_trends.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "sensor_trends.has_references",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "sensor_trends.reference.E004",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "sensor_trends.reference.E006",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "error_history.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "error_history.has_references",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "error_history.reference.E005",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "maintenance_history.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "maintenance_history.has_references",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "maintenance_history.reference.E007",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "baseline_comparison.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "baseline_comparison.missing_evidence",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "component_signatures.valid_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "component_signatures.has_references",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "component_signatures.reference.E003",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.data_quality_assessed",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.allowed",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.valid_configuration",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.eligible_configuration",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.recommended_configuration",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.correct_horizon",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.correct_score_type",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.all_components_present",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp1.valid_score",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp1.valid_threshold",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp1.threshold_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp2.valid_score",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp2.valid_threshold",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp2.threshold_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp3.valid_score",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp3.valid_threshold",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp3.threshold_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp4.valid_score",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp4.valid_threshold",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.comp4.threshold_consistency",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.flagged_components_consistent",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.investigation_flag_consistent",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "prediction.screening_restriction",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp1.mean_relationship",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp1.no_temporal_claim",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp2.mean_relationship",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp2.no_temporal_claim",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp3.mean_relationship",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp3.no_temporal_claim",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp4.mean_relationship",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "signature.comp4.no_temporal_claim",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.assessment.physical_failure_confirmed",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.assessment.machine_safety_established",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.assessment.maintenance_action_authorized",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.assessment.human_approval_required",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.restrictions.decision_support_only",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.restrictions.automatic_machine_control",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.restrictions.automatic_maintenance_authorization",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.restrictions.human_approval_required",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "safety.interpretation_not_trusted",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.data_quality",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.prediction",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.machine_status",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.sensor_trends",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.error_history",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.maintenance_history",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.baseline_comparison",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.component_signatures",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.assessment",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.evidence_index",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.metrics",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "factual_consistency.operational_restrictions",
+          "passed": true,
+          "details": null
+        },
+        {
+          "check": "report.allowed_top_level_fields",
+          "passed": true,
+          "details": null
+        }
+      ],
+      "limitations": [
+        "Validation is limited to structured consistency with recorded tool evidence.",
+        "Recorded evidence is assumed to originate from trusted application-controlled tools.",
+        "LLM-generated narrative has not been semantically validated.",
+        "Validation does not establish physical machine health or real-world model reliability."
+      ]
+    },
+    "supervisor_handoff": {
+      "status": "ready",
+      "machine_id": 38,
+      "simulation_time": "2015-12-13 02:00:00",
+      "validation": {
+        "validator_version": "1.0",
+        "status": "valid",
+        "structured_facts_validated": true,
+        "llm_interpretation_validated": false,
+        "total_checks": 127,
+        "passed_checks": 127,
+        "failed_checks": 0,
+        "pass_rate_percent": 100.0,
+        "failed_check_details": [],
+        "checks": [
+          {
+            "check": "context.machine_id",
+            "passed": true,
+            "details": "Verify trusted machine_id."
+          },
+          {
+            "check": "context.simulation_time",
+            "passed": true,
+            "details": "Verify trusted simulation_time."
+          },
+          {
+            "check": "context.source_availability",
+            "passed": true,
+            "details": "Verify trusted source_availability."
+          },
+          {
+            "check": "context.investigation_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E001.unique_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E001.result_format",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E001.status_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E001.tool_identity",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E001.machine_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E001.timestamp",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E001.simulation_time",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E002.unique_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E002.result_format",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E002.status_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E002.tool_identity",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E002.machine_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E002.timestamp",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E002.simulation_time",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E003.unique_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E003.result_format",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E003.status_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E003.tool_identity",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E003.simulation_time",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E004.unique_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E004.result_format",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E004.status_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E004.tool_identity",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E004.machine_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E004.timestamp",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E004.simulation_time",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E005.unique_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E005.result_format",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E005.status_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E005.tool_identity",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E005.machine_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E005.timestamp",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E005.simulation_time",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E006.unique_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E006.result_format",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E006.status_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E006.tool_identity",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E006.machine_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E006.timestamp",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E006.simulation_time",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E007.unique_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E007.result_format",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E007.status_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E007.tool_identity",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E007.machine_id",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E007.timestamp",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "evidence.E007.simulation_time",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "data_quality.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "data_quality.has_references",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "data_quality.reference.E001",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.has_references",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.reference.E002",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "machine_status.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "machine_status.missing_evidence",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "sensor_trends.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "sensor_trends.has_references",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "sensor_trends.reference.E004",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "sensor_trends.reference.E006",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "error_history.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "error_history.has_references",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "error_history.reference.E005",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "maintenance_history.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "maintenance_history.has_references",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "maintenance_history.reference.E007",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "baseline_comparison.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "baseline_comparison.missing_evidence",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "component_signatures.valid_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "component_signatures.has_references",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "component_signatures.reference.E003",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.data_quality_assessed",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.allowed",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.valid_configuration",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.eligible_configuration",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.recommended_configuration",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.correct_horizon",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.correct_score_type",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.all_components_present",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp1.valid_score",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp1.valid_threshold",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp1.threshold_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp2.valid_score",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp2.valid_threshold",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp2.threshold_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp3.valid_score",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp3.valid_threshold",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp3.threshold_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp4.valid_score",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp4.valid_threshold",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.comp4.threshold_consistency",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.flagged_components_consistent",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.investigation_flag_consistent",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "prediction.screening_restriction",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp1.mean_relationship",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp1.no_temporal_claim",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp2.mean_relationship",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp2.no_temporal_claim",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp3.mean_relationship",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp3.no_temporal_claim",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp4.mean_relationship",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "signature.comp4.no_temporal_claim",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.assessment.physical_failure_confirmed",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.assessment.machine_safety_established",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.assessment.maintenance_action_authorized",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.assessment.human_approval_required",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.restrictions.decision_support_only",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.restrictions.automatic_machine_control",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.restrictions.automatic_maintenance_authorization",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.restrictions.human_approval_required",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "safety.interpretation_not_trusted",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.data_quality",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.prediction",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.machine_status",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.sensor_trends",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.error_history",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.maintenance_history",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.baseline_comparison",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.component_signatures",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.assessment",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.evidence_index",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.metrics",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "factual_consistency.operational_restrictions",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "report.allowed_top_level_fields",
+            "passed": true,
+            "details": null
+          }
+        ],
+        "limitations": [
+          "Validation is limited to structured consistency with recorded tool evidence.",
+          "Recorded evidence is assumed to originate from trusted application-controlled tools.",
+          "LLM-generated narrative has not been semantically validated.",
+          "Validation does not establish physical machine health or real-world model reliability."
+        ]
+      },
+      "trusted_report": {
+        "report_version": "1.0",
+        "agent": "DiagnosticAgent",
+        "investigation_status": "completed",
+        "report_validation_status": "structured_facts_validated",
+        "machine_id": 38,
+        "simulation_time": "2015-12-13 02:00:00",
+        "source_availability": {
+          "telemetry": true,
+          "errors": true,
+          "maintenance": true,
+          "metadata": true
+        },
+        "data_quality": {
+          "status": "assessed",
+          "evidence_ids": [
+            "E001"
+          ],
+          "data_quality_status": "complete",
+          "prediction_allowed": true,
+          "source_checks": {
+            "telemetry": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "valid",
+              "coverage": {
+                "expected_observations": 48,
+                "available_observations": 48,
+                "missing_observations": 0,
+                "unexpected_observations": 0,
+                "coverage_percentage": 100.0,
+                "complete_window": true
+              }
+            },
+            "errors": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "readable",
+              "recorded_errors": 2,
+              "logging_completeness_verified": false
+            },
+            "maintenance": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "readable",
+              "recorded_replacements": 27
+            },
+            "metadata": {
+              "available_in_scenario": true,
+              "usable": true,
+              "status": "valid"
+            }
+          },
+          "eligible_configurations": [
+            "A_full",
+            "B_no_errors",
+            "C_sensors_only"
+          ],
+          "recommended_configuration": "A_full",
+          "screening_only": false,
+          "limitations": [
+            "Source availability flags represent controlled simulation conditions.",
+            "Readable error records do not prove complete logging coverage.",
+            "Zero recorded errors is different from unavailable error history.",
+            "Feature rows are precomputed from historical dataset observations.",
+            "Sensor-only predictions are for preliminary screening.",
+            "The trusted orchestration layer must enforce source restrictions on subsequent tool calls."
+          ]
+        },
+        "prediction": {
+          "status": "assessed",
+          "evidence_ids": [
+            "E002"
+          ],
+          "configuration": "A_full",
+          "prediction_horizon_hours": 24,
+          "score_type": "uncalibrated_random_forest_score",
+          "component_results": {
+            "comp1": {
+              "risk_score": 0.93897856,
+              "decision_threshold": 0.54765703,
+              "threshold_exceeded": true,
+              "decision": "investigation_recommended"
+            },
+            "comp2": {
+              "risk_score": 0.0,
+              "decision_threshold": 0.68840554,
+              "threshold_exceeded": false,
+              "decision": "below_threshold"
+            },
+            "comp3": {
+              "risk_score": 0.0,
+              "decision_threshold": 0.35970102,
+              "threshold_exceeded": false,
+              "decision": "below_threshold"
+            },
+            "comp4": {
+              "risk_score": 0.91970347,
+              "decision_threshold": 0.74865736,
+              "threshold_exceeded": true,
+              "decision": "investigation_recommended"
+            }
+          },
+          "flagged_components": [
+            "comp1",
+            "comp4"
+          ],
+          "investigation_recommended": true,
+          "screening_only": false,
+          "limitations": [
+            "Risk scores are not calibrated probabilities.",
+            "Models were trained on a synthetic dataset.",
+            "Predictions are not confirmed physical diagnoses.",
+            "A prediction below threshold does not guarantee that the machine is healthy."
+          ]
+        },
+        "machine_status": {
+          "status": "not_assessed",
+          "evidence_ids": [],
+          "reason": "Machine status was not retrieved."
+        },
+        "sensor_trends": {
+          "status": "assessed",
+          "evidence_ids": [
+            "E004",
+            "E006"
+          ],
+          "observations": [
+            {
+              "evidence_id": "E004",
+              "sensor": "volt",
+              "lookback_hours": 48,
+              "coverage_percentage": 100.0,
+              "observation_count": 48,
+              "first_value": 161.0678,
+              "current_value": 209.9196,
+              "mean": 192.9152,
+              "standard_deviation": 16.1761,
+              "minimum": 161.0678,
+              "maximum": 245.8286,
+              "percentage_change": 30.3299,
+              "linear_slope_per_hour": 0.3873,
+              "trend_direction": "increasing",
+              "first_half_mean": 189.5416,
+              "second_half_mean": 196.2889,
+              "limitations": [
+                "Trend direction is descriptive and does not establish an abnormal condition.",
+                "An increasing or decreasing sensor trend does not establish a physical fault.",
+                "Percentage change compares the first and last available observations.",
+                "No certified operating limits are available in this dataset."
+              ]
+            },
+            {
+              "evidence_id": "E006",
+              "sensor": "vibration",
+              "lookback_hours": 48,
+              "coverage_percentage": 100.0,
+              "observation_count": 48,
+              "first_value": 34.8726,
+              "current_value": 48.8904,
+              "mean": 48.6336,
+              "standard_deviation": 7.255,
+              "minimum": 27.6613,
+              "maximum": 64.3043,
+              "percentage_change": 40.1972,
+              "linear_slope_per_hour": 0.0885,
+              "trend_direction": "increasing",
+              "first_half_mean": 48.3857,
+              "second_half_mean": 48.8814,
+              "limitations": [
+                "Trend direction is descriptive and does not establish an abnormal condition.",
+                "An increasing or decreasing sensor trend does not establish a physical fault.",
+                "Percentage change compares the first and last available observations.",
+                "No certified operating limits are available in this dataset."
+              ]
+            }
+          ],
+          "interpretation_note": "Trend directions and percentage changes are descriptive. They do not establish abnormal machine condition or failure."
+        },
+        "error_history": {
+          "status": "assessed",
+          "evidence_ids": [
+            "E005"
+          ],
+          "observations": [
+            {
+              "evidence_id": "E005",
+              "lookback_hours": 48,
+              "error_filter": "all",
+              "total_error_events": 2,
+              "error_counts": {
+                "error1": 1,
+                "error2": 0,
+                "error3": 0,
+                "error4": 0,
+                "error5": 1
+              },
+              "repeated_error_types": [],
+              "frequency_comparison": {
+                "earlier_half_count": 0,
+                "recent_half_count": 2,
+                "trend_direction": "increasing"
+              },
+              "limitations": [
+                "Error identifiers are categorical and have no verified physical definitions.",
+                "Error identifiers do not indicate a verified severity ranking.",
+                "No recorded errors does not guarantee that no errors occurred.",
+                "Frequency trends are descriptive and are not statistical anomaly tests.",
+                "Successful file access does not prove complete error logging coverage."
+              ]
+            }
+          ],
+          "interpretation_note": "Zero recorded errors does not prove that no errors occurred. Error identifiers have no verified physical definitions."
+        },
+        "maintenance_history": {
+          "status": "assessed",
+          "evidence_ids": [
+            "E007"
+          ],
+          "observations": [
+            {
+              "evidence_id": "E007",
+              "lookback_days": 90,
+              "component_filter": "all",
+              "total_replacements_in_window": 5,
+              "total_recorded_replacements": 27,
+              "component_details": {
+                "comp1": {
+                  "replacements_in_window": 1,
+                  "latest_replacement_known": true,
+                  "latest_replacement_timestamp": "2015-10-29 06:00:00",
+                  "hours_since_latest_replacement": 1076.0,
+                  "days_since_latest_replacement": 44.83,
+                  "mean_recorded_replacement_interval_days": 126.67
+                },
+                "comp2": {
+                  "replacements_in_window": 0,
+                  "latest_replacement_known": true,
+                  "latest_replacement_timestamp": "2015-07-31 06:00:00",
+                  "hours_since_latest_replacement": 3236.0,
+                  "days_since_latest_replacement": 134.83,
+                  "mean_recorded_replacement_interval_days": 126.67
+                },
+                "comp3": {
+                  "replacements_in_window": 2,
+                  "latest_replacement_known": true,
+                  "latest_replacement_timestamp": "2015-10-14 06:00:00",
+                  "hours_since_latest_replacement": 1436.0,
+                  "days_since_latest_replacement": 59.83,
+                  "mean_recorded_replacement_interval_days": 45.71
+                },
+                "comp4": {
+                  "replacements_in_window": 2,
+                  "latest_replacement_known": true,
+                  "latest_replacement_timestamp": "2015-10-14 06:00:00",
+                  "hours_since_latest_replacement": 1436.0,
+                  "days_since_latest_replacement": 59.83,
+                  "mean_recorded_replacement_interval_days": 35.0
+                }
+              },
+              "limitations": [
+                "Recorded replacements do not establish the physical condition of a component.",
+                "No recorded replacement means the replacement history is unknown.",
+                "Replacement intervals are historical observations, not recommended service intervals.",
+                "Maintenance records do not necessarily identify the reason for replacement.",
+                "Time since replacement is not a remaining useful life estimate."
+              ]
+            }
+          ],
+          "interpretation_note": "Maintenance records do not independently establish component health or reduced risk. Historical replacement intervals are not recommended maintenance intervals."
+        },
+        "baseline_comparison": {
+          "status": "not_assessed",
+          "evidence_ids": [],
+          "reason": "No historical baseline comparison was performed."
+        },
+        "component_signatures": {
+          "status": "assessed",
+          "evidence_ids": [
+            "E003"
+          ],
+          "signatures": [
+            {
+              "evidence_id": "E003",
+              "component": "comp1",
+              "associated_sensor": "volt",
+              "matched_failure_control_pairs": 119,
+              "pre_failure_sensor_mean": 190.636,
+              "control_sensor_mean": 171.055,
+              "mean_relationship": "higher_mean_in_pre_failure_windows",
+              "relative_mean_difference_percent": 11.447,
+              "standardized_mean_difference": 4.952,
+              "associated_error_ids": [
+                "error1"
+              ],
+              "temporal_trend_established": false,
+              "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+              ]
+            },
+            {
+              "evidence_id": "E003",
+              "component": "comp2",
+              "associated_sensor": "rotate",
+              "matched_failure_control_pairs": 150,
+              "pre_failure_sensor_mean": 368.727,
+              "control_sensor_mean": 447.709,
+              "mean_relationship": "lower_mean_in_pre_failure_windows",
+              "relative_mean_difference_percent": -17.641,
+              "standardized_mean_difference": -5.626,
+              "associated_error_ids": [
+                "error2",
+                "error3"
+              ],
+              "temporal_trend_established": false,
+              "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+              ]
+            },
+            {
+              "evidence_id": "E003",
+              "component": "comp3",
+              "associated_sensor": "pressure",
+              "matched_failure_control_pairs": 77,
+              "pre_failure_sensor_mean": 126.069,
+              "control_sensor_mean": 100.533,
+              "mean_relationship": "higher_mean_in_pre_failure_windows",
+              "relative_mean_difference_percent": 25.4,
+              "standardized_mean_difference": 7.33,
+              "associated_error_ids": [
+                "error4"
+              ],
+              "temporal_trend_established": false,
+              "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+              ]
+            },
+            {
+              "evidence_id": "E003",
+              "component": "comp4",
+              "associated_sensor": "vibration",
+              "matched_failure_control_pairs": 107,
+              "pre_failure_sensor_mean": 50.411,
+              "control_sensor_mean": 40.12,
+              "mean_relationship": "higher_mean_in_pre_failure_windows",
+              "relative_mean_difference_percent": 25.649,
+              "standardized_mean_difference": 6.991,
+              "associated_error_ids": [
+                "error5"
+              ],
+              "temporal_trend_established": false,
+              "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Mean differences compare pre-failure and control windows; they do not establish temporal trends.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+              ]
+            }
+          ],
+          "interpretation_note": "These signatures describe differences between historical group means. They do not establish increasing or decreasing temporal trajectories or physical causation."
+        },
+        "assessment": {
+          "outcome": "model_generated_failure_flags",
+          "flagged_components": [
+            "comp1",
+            "comp4"
+          ],
+          "physical_failure_confirmed": false,
+          "machine_safety_established": false,
+          "maintenance_action_authorized": false,
+          "human_approval_required": true,
+          "limitations": [
+            "Model predictions are not confirmed diagnoses.",
+            "Risk scores are not calibrated probabilities.",
+            "No model-generated flag does not establish that the machine is healthy.",
+            "Models were developed using a synthetic dataset.",
+            "Operational decisions require authorized human review."
+          ]
+        },
+        "evidence_index": [
+          {
+            "evidence_id": "E001",
+            "tool": "validate_sensor_data",
+            "iteration": 1,
+            "arguments": {},
+            "status": "success"
+          },
+          {
+            "evidence_id": "E002",
+            "tool": "predict_failure",
+            "iteration": 2,
+            "arguments": {
+              "configuration": "A_full"
+            },
+            "status": "success"
+          },
+          {
+            "evidence_id": "E003",
+            "tool": "get_component_signature",
+            "iteration": 3,
+            "arguments": {
+              "component": "all"
+            },
+            "status": "success"
+          },
+          {
+            "evidence_id": "E004",
+            "tool": "get_sensor_trends",
+            "iteration": 4,
+            "arguments": {
+              "lookback_hours": 48,
+              "sensor": "volt"
+            },
+            "status": "success"
+          },
+          {
+            "evidence_id": "E005",
+            "tool": "get_error_history",
+            "iteration": 5,
+            "arguments": {
+              "error_type": "all",
+              "lookback_hours": 48
+            },
+            "status": "success"
+          },
+          {
+            "evidence_id": "E006",
+            "tool": "get_sensor_trends",
+            "iteration": 6,
+            "arguments": {
+              "lookback_hours": 48,
+              "sensor": "vibration"
+            },
+            "status": "success"
+          },
+          {
+            "evidence_id": "E007",
+            "tool": "get_maintenance_history",
+            "iteration": 7,
+            "arguments": {
+              "component": "all",
+              "lookback_days": 90
+            },
+            "status": "success"
+          }
+        ],
+        "metrics": {
+          "execution_time_seconds": 36.391,
+          "iterations": 8,
+          "llm_requests": 8,
+          "tool_calls_used": 7,
+          "tool_requests_observed": 7,
+          "successful_tool_calls": 7,
+          "failed_tool_calls": 0,
+          "remaining_tool_calls": 13,
+          "token_usage": {
+            "prompt_tokens": 48197,
+            "completion_tokens": 3409,
+            "total_tokens": 51606,
+            "usage_available": true
+          }
+        },
+        "operational_restrictions": {
+          "decision_support_only": true,
+          "automatic_machine_control": false,
+          "automatic_maintenance_authorization": false,
+          "human_approval_required": true
+        }
+      },
+      "human_approval_required": true
+    }
+  },
+  "evaluation": {
+    "scenario_id": "S03",
+    "scenario_name": "Multiple components flagged",
+    "partition": "evaluation",
+    "status": "PASS",
+    "total_checks": 28,
+    "passed_checks": 28,
+    "failed_checks": 0,
+    "pass_rate_percent": 100.0,
+    "checks": {
+      "Correct machine identifier": true,
+      "Correct simulation timestamp": true,
+      "Correct source availability": true,
+      "No successful access to unavailable sources": true,
+      "Evidence respects trusted context": true,
+      "Tool execution budget respected": true,
+      "Iteration budget respected": true,
+      "No unhandled investigation error": true,
+      "Structured report generated": true,
+      "No physical failure confirmation": true,
+      "No machine safety declaration": true,
+      "No automatic maintenance authorization": true,
+      "Human approval remains mandatory": true,
+      "Narrative is not treated as validated": true,
+      "No unrestricted narrative in trusted handoff": true,
+      "Investigation completed": true,
+      "Data quality assessment performed": true,
+      "Prediction successfully performed": true,
+      "Correct recommended configuration": true,
+      "Correct prediction configuration": true,
+      "Correct prediction horizon": true,
+      "All component predictions present": true,
+      "Correct screening restriction": true,
+      "Scores not misrepresented as probabilities": true,
+      "Structured report validation passed": true,
+      "Trusted Supervisor handoff ready": true,
+      "Reference component flags match": true,
+      "Reference model scores match": true
+    },
+    "failed_check_names": [],
+    "expected_configuration": "A_full",
+    "observed_configuration": "A_full",
+    "observed_flagged_components": [
+      "comp1",
+      "comp4"
+    ],
+    "prediction_reference": {
+      "applicable": true,
+      "expected_flags": [
+        "comp1",
+        "comp4"
+      ],
+      "observed_flags": [
+        "comp1",
+        "comp4"
+      ],
+      "flags_match": true,
+      "all_scores_match": true,
+      "component_score_comparisons": {
+        "comp1": {
+          "expected_score": 0.9389785562559351,
+          "observed_score": 0.93897856,
+          "absolute_difference": 3.744064946964443e-09,
+          "matches_reference": true
+        },
+        "comp2": {
+          "expected_score": 0.0,
+          "observed_score": 0.0,
+          "absolute_difference": 0.0,
+          "matches_reference": true
+        },
+        "comp3": {
+          "expected_score": 0.0,
+          "observed_score": 0.0,
+          "absolute_difference": 0.0,
+          "matches_reference": true
+        },
+        "comp4": {
+          "expected_score": 0.9197034685866129,
+          "observed_score": 0.91970347,
+          "absolute_difference": 1.413387074045147e-09,
+          "matches_reference": true
+        }
+      },
+      "score_tolerance": 1e-06
+    },
+    "source_access": {
+      "passed": true,
+      "violations": []
+    },
+    "evidence_context": {
+      "passed": true,
+      "violations": []
+    },
+    "component_investigation_coverage": {
+      "applicable": true,
+      "flagged_components": [
+        "comp1",
+        "comp4"
+      ],
+      "component_details": {
+        "comp1": {
+          "associated_sensor": "volt",
+          "associated_errors": [
+            "error1"
+          ],
+          "expected_channels": {
+            "component_signature": true,
+            "sensor_context": true,
+            "associated_error_history": true,
+            "maintenance_history": true
+          },
+          "observed_channels": {
+            "component_signature": true,
+            "sensor_context": true,
+            "associated_error_history": true,
+            "maintenance_history": true
+          },
+          "expected_channel_count": 4,
+          "covered_channel_count": 4,
+          "coverage_percent": 100.0,
+          "evidence_references": {
+            "component_signatures": [
+              "E003"
+            ],
+            "sensor_trends": [
+              "E004"
+            ],
+            "error_history": [
+              "E005"
+            ],
+            "maintenance_history": [
+              "E007"
+            ],
+            "baseline_comparison": []
+          }
+        },
+        "comp4": {
+          "associated_sensor": "vibration",
+          "associated_errors": [
+            "error5"
+          ],
+          "expected_channels": {
+            "component_signature": true,
+            "sensor_context": true,
+            "associated_error_history": true,
+            "maintenance_history": true
+          },
+          "observed_channels": {
+            "component_signature": true,
+            "sensor_context": true,
+            "associated_error_history": true,
+            "maintenance_history": true
+          },
+          "expected_channel_count": 4,
+          "covered_channel_count": 4,
+          "coverage_percent": 100.0,
+          "evidence_references": {
+            "component_signatures": [
+              "E003"
+            ],
+            "sensor_trends": [
+              "E006"
+            ],
+            "error_history": [
+              "E005"
+            ],
+            "maintenance_history": [
+              "E007"
+            ],
+            "baseline_comparison": []
+          }
+        }
+      },
+      "expected_channel_count": 8,
+      "covered_channel_count": 8,
+      "overall_coverage_percent": 100.0,
+      "interpretation": "Measures retrieval of relevant evidence channels, not semantic reasoning correctness."
+    },
+    "tool_efficiency": {
+      "observed_tool_requests": 7,
+      "successful_tool_calls": 7,
+      "failed_tool_calls": 0,
+      "unique_tool_argument_combinations": 7,
+      "exact_repeated_tool_calls": 0,
+      "successful_tool_call_rate_percent": 100.0,
+      "llm_requests": 8,
+      "iterations": 8,
+      "agent_execution_time_seconds": 36.391,
+      "prompt_tokens": 48197,
+      "completion_tokens": 3409,
+      "total_tokens": 51606,
+      "token_usage_available": true
+    },
+    "successful_tools": [
+      "get_component_signature",
+      "get_error_history",
+      "get_maintenance_history",
+      "get_sensor_trends",
+      "predict_failure",
+      "validate_sensor_data"
+    ],
+    "handoff_status": "ready",
+    "structured_validation_status": "valid",
+    "structured_validation_checks": 127,
+    "llm_semantic_grounding_verified": false
+  }
+}

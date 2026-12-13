@@ -1,0 +1,340 @@
+{
+    "status": "PASSED",
+    "machine_id": 25,
+    "timestamp": "2015-11-15 10:00:00",
+    "total_tests": 16,
+    "passed_tests": 16,
+    "checks": {
+        "Error history retrieval": true,
+        "Error-specific retrieval": true,
+        "Maintenance history retrieval": true,
+        "Component-specific retrieval": true,
+        "Future error history guard": true,
+        "Future maintenance guard": true,
+        "Invalid machine guard": true,
+        "Invalid error guard": true,
+        "Invalid component guard": true,
+        "Invalid error lookback guard": true,
+        "Invalid maintenance lookback guard": true,
+        "Error count consistency": true,
+        "Error filter consistency": true,
+        "Maintenance count consistency": true,
+        "Component filter consistency": true,
+        "Historical timestamp consistency": true
+    },
+    "error_history": {
+        "status": "success",
+        "tool": "get_error_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "window_start_exclusive": "2015-11-08 10:00:00",
+        "window_end_inclusive": "2015-11-15 10:00:00",
+        "lookback_hours": 168,
+        "error_filter": "all",
+        "total_error_events": 0,
+        "error_counts": {
+            "error1": 0,
+            "error2": 0,
+            "error3": 0,
+            "error4": 0,
+            "error5": 0
+        },
+        "error_details": {
+            "error1": {
+                "count": 0,
+                "repeated_in_window": false,
+                "latest_error_timestamp": null,
+                "hours_since_latest_error": null
+            },
+            "error2": {
+                "count": 0,
+                "repeated_in_window": false,
+                "latest_error_timestamp": null,
+                "hours_since_latest_error": null
+            },
+            "error3": {
+                "count": 0,
+                "repeated_in_window": false,
+                "latest_error_timestamp": null,
+                "hours_since_latest_error": null
+            },
+            "error4": {
+                "count": 0,
+                "repeated_in_window": false,
+                "latest_error_timestamp": null,
+                "hours_since_latest_error": null
+            },
+            "error5": {
+                "count": 0,
+                "repeated_in_window": false,
+                "latest_error_timestamp": null,
+                "hours_since_latest_error": null
+            }
+        },
+        "repeated_error_types": [],
+        "frequency_comparison": {
+            "earlier_half_count": 0,
+            "recent_half_count": 0,
+            "trend_direction": "unchanged"
+        },
+        "recent_events": [],
+        "returned_event_count": 0,
+        "events_truncated": false,
+        "data_source": "errors.parquet",
+        "limitations": [
+            "Error identifiers are categorical and have no verified physical definitions.",
+            "Error identifiers do not indicate a verified severity ranking.",
+            "No recorded errors does not guarantee that no errors occurred.",
+            "Frequency trends are descriptive and are not statistical anomaly tests.",
+            "Successful file access does not prove complete error logging coverage."
+        ],
+        "execution_time_ms": 66.42
+    },
+    "error5_history": {
+        "status": "success",
+        "tool": "get_error_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "window_start_exclusive": "2015-11-08 10:00:00",
+        "window_end_inclusive": "2015-11-15 10:00:00",
+        "lookback_hours": 168,
+        "error_filter": "error5",
+        "total_error_events": 0,
+        "error_counts": {
+            "error5": 0
+        },
+        "error_details": {
+            "error5": {
+                "count": 0,
+                "repeated_in_window": false,
+                "latest_error_timestamp": null,
+                "hours_since_latest_error": null
+            }
+        },
+        "repeated_error_types": [],
+        "frequency_comparison": {
+            "earlier_half_count": 0,
+            "recent_half_count": 0,
+            "trend_direction": "unchanged"
+        },
+        "recent_events": [],
+        "returned_event_count": 0,
+        "events_truncated": false,
+        "data_source": "errors.parquet",
+        "limitations": [
+            "Error identifiers are categorical and have no verified physical definitions.",
+            "Error identifiers do not indicate a verified severity ranking.",
+            "No recorded errors does not guarantee that no errors occurred.",
+            "Frequency trends are descriptive and are not statistical anomaly tests.",
+            "Successful file access does not prove complete error logging coverage."
+        ],
+        "execution_time_ms": 4.14
+    },
+    "maintenance_history": {
+        "status": "success",
+        "tool": "get_maintenance_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "window_start_exclusive": "2015-08-17 10:00:00",
+        "window_end_inclusive": "2015-11-15 10:00:00",
+        "lookback_days": 90,
+        "component_filter": "all",
+        "total_replacements_in_window": 6,
+        "total_recorded_replacements": 26,
+        "replacement_counts": {
+            "comp1": 2,
+            "comp2": 1,
+            "comp3": 3,
+            "comp4": 0
+        },
+        "component_details": {
+            "comp1": {
+                "replacements_in_window": 2,
+                "total_recorded_replacements": 9,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-10-01 06:00:00",
+                "latest_replacement_within_window": true,
+                "hours_since_latest_replacement": 1084.0,
+                "days_since_latest_replacement": 45.17,
+                "observed_replacement_intervals": 8,
+                "mean_recorded_replacement_interval_days": 45.88
+            },
+            "comp2": {
+                "replacements_in_window": 1,
+                "total_recorded_replacements": 6,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-10-31 06:00:00",
+                "latest_replacement_within_window": true,
+                "hours_since_latest_replacement": 364.0,
+                "days_since_latest_replacement": 15.17,
+                "observed_replacement_intervals": 5,
+                "mean_recorded_replacement_interval_days": 67.4
+            },
+            "comp3": {
+                "replacements_in_window": 3,
+                "total_recorded_replacements": 8,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-10-31 06:00:00",
+                "latest_replacement_within_window": true,
+                "hours_since_latest_replacement": 364.0,
+                "days_since_latest_replacement": 15.17,
+                "observed_replacement_intervals": 7,
+                "mean_recorded_replacement_interval_days": 71.71
+            },
+            "comp4": {
+                "replacements_in_window": 0,
+                "total_recorded_replacements": 3,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-08-17 06:00:00",
+                "latest_replacement_within_window": false,
+                "hours_since_latest_replacement": 2164.0,
+                "days_since_latest_replacement": 90.17,
+                "observed_replacement_intervals": 2,
+                "mean_recorded_replacement_interval_days": 161.0
+            }
+        },
+        "recent_events": [
+            {
+                "timestamp": "2015-10-31 06:00:00",
+                "comp": "comp2",
+                "hours_ago": 364.0
+            },
+            {
+                "timestamp": "2015-10-31 06:00:00",
+                "comp": "comp3",
+                "hours_ago": 364.0
+            },
+            {
+                "timestamp": "2015-10-01 06:00:00",
+                "comp": "comp1",
+                "hours_ago": 1084.0
+            },
+            {
+                "timestamp": "2015-09-16 06:00:00",
+                "comp": "comp1",
+                "hours_ago": 1444.0
+            },
+            {
+                "timestamp": "2015-09-16 06:00:00",
+                "comp": "comp3",
+                "hours_ago": 1444.0
+            },
+            {
+                "timestamp": "2015-09-01 06:00:00",
+                "comp": "comp3",
+                "hours_ago": 1804.0
+            }
+        ],
+        "returned_event_count": 6,
+        "events_truncated": false,
+        "data_source": "maintenance.parquet",
+        "limitations": [
+            "Recorded replacements do not establish the physical condition of a component.",
+            "No recorded replacement means the replacement history is unknown.",
+            "Replacement intervals are historical observations, not recommended service intervals.",
+            "Maintenance records do not necessarily identify the reason for replacement.",
+            "Time since replacement is not a remaining useful life estimate."
+        ],
+        "execution_time_ms": 39.81
+    },
+    "comp4_history": {
+        "status": "success",
+        "tool": "get_maintenance_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "simulation_time": "2015-11-15 10:00:00",
+        "window_start_exclusive": "2015-08-17 10:00:00",
+        "window_end_inclusive": "2015-11-15 10:00:00",
+        "lookback_days": 90,
+        "component_filter": "comp4",
+        "total_replacements_in_window": 0,
+        "total_recorded_replacements": 3,
+        "replacement_counts": {
+            "comp4": 0
+        },
+        "component_details": {
+            "comp4": {
+                "replacements_in_window": 0,
+                "total_recorded_replacements": 3,
+                "latest_replacement_known": true,
+                "latest_replacement_timestamp": "2015-08-17 06:00:00",
+                "latest_replacement_within_window": false,
+                "hours_since_latest_replacement": 2164.0,
+                "days_since_latest_replacement": 90.17,
+                "observed_replacement_intervals": 2,
+                "mean_recorded_replacement_interval_days": 161.0
+            }
+        },
+        "recent_events": [],
+        "returned_event_count": 0,
+        "events_truncated": false,
+        "data_source": "maintenance.parquet",
+        "limitations": [
+            "Recorded replacements do not establish the physical condition of a component.",
+            "No recorded replacement means the replacement history is unknown.",
+            "Replacement intervals are historical observations, not recommended service intervals.",
+            "Maintenance records do not necessarily identify the reason for replacement.",
+            "Time since replacement is not a remaining useful life estimate."
+        ],
+        "execution_time_ms": 6.19
+    },
+    "future_error_test": {
+        "status": "error",
+        "tool": "get_error_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 11:00:00",
+        "error_type": "ValueError",
+        "message": "Future data requests are not allowed."
+    },
+    "future_maintenance_test": {
+        "status": "error",
+        "tool": "get_maintenance_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 11:00:00",
+        "error_type": "ValueError",
+        "message": "Future data requests are not allowed."
+    },
+    "invalid_machine_test": {
+        "status": "error",
+        "tool": "get_error_history",
+        "machine_id": 999,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "Machine 999 does not exist."
+    },
+    "invalid_error_test": {
+        "status": "error",
+        "tool": "get_error_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "error_type must be all or error1 through error5."
+    },
+    "invalid_component_test": {
+        "status": "error",
+        "tool": "get_maintenance_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "component must be all or comp1 through comp4."
+    },
+    "invalid_lookback_test": {
+        "status": "error",
+        "tool": "get_error_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "lookback_hours must be an integer between 1 and 720."
+    },
+    "invalid_maintenance_lookback_test": {
+        "status": "error",
+        "tool": "get_maintenance_history",
+        "machine_id": 25,
+        "timestamp": "2015-11-15 10:00:00",
+        "error_type": "ValueError",
+        "message": "lookback_days must be an integer between 1 and 365."
+    }
+}

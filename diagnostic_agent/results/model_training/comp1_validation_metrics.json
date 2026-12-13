@@ -1,0 +1,20 @@
+{
+    "threshold": 0.547657030786977,
+    "accuracy": 0.9999247685185185,
+    "precision": 0.9847328244274809,
+    "recall": 0.9953703703703703,
+    "f1": 0.990023023791251,
+    "average_precision": 0.9960948249088314,
+    "roc_auc": 0.9999867598344042,
+    "true_negatives": 172142,
+    "false_positives": 10,
+    "false_negatives": 3,
+    "true_positives": 645,
+    "false_positive_rate": 5.8088201124587576e-05,
+    "false_positive_hours_per_1000": 0.05787037037037037,
+    "positive_prevalence": 0.00375,
+    "component": "comp1",
+    "training_seconds": 21.03141030000006,
+    "validation_inference_seconds": 0.14081230000010692,
+    "default_threshold_f1": 0.9877675840978594
+}

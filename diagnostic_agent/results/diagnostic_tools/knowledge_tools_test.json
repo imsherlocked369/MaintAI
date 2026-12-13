@@ -1,0 +1,492 @@
+{
+    "status": "PASSED",
+    "timestamp": "2015-11-15 10:00:00",
+    "total_tests": 12,
+    "passed_tests": 12,
+    "checks": {
+        "All component signatures": true,
+        "Component 1 retrieval": true,
+        "Component 2 retrieval": true,
+        "Component 3 retrieval": true,
+        "Component 4 retrieval": true,
+        "Invalid component guard": true,
+        "Training knowledge timestamp guard": true,
+        "Invalid timestamp guard": true,
+        "Signature consistency": true,
+        "Matched pair count consistency": true,
+        "Error frequency validity": true,
+        "Sensor association consistency": true
+    },
+    "all_signatures": {
+        "status": "success",
+        "tool": "get_component_signature",
+        "component_filter": "all",
+        "simulation_time": "2015-11-15 10:00:00",
+        "knowledge_source": {
+            "dataset": "Microsoft Azure Predictive Maintenance",
+            "analysis": "Matched failure-control analysis",
+            "knowledge_representation": "Fixed training-period statistical snapshot",
+            "training_end_exclusive": "2015-08-08 06:00:00",
+            "sensor_analysis_window_hours": 48,
+            "error_analysis_window_hours": 24,
+            "total_matched_pairs": 453,
+            "validation_data_used": false,
+            "test_data_used": false,
+            "source_reports": [
+                "sensor_failure_associations.csv",
+                "error_failure_associations.csv",
+                "component_pattern_summary.csv"
+            ]
+        },
+        "component_signatures": {
+            "comp1": {
+                "associated_sensor": "volt",
+                "sensor_name": "Voltage",
+                "observed_pre_failure_direction": "increasing",
+                "matched_failure_control_pairs": 119,
+                "pre_failure_sensor_mean": 190.636,
+                "control_sensor_mean": 171.055,
+                "relative_mean_difference_percent": 11.447,
+                "standardized_mean_difference": 4.952,
+                "associated_errors": [
+                    {
+                        "error_id": "error1",
+                        "failure_windows_with_error": 119,
+                        "control_windows_with_error": 0,
+                        "failure_window_frequency_percent": 100.0,
+                        "control_window_frequency_percent": 0.0
+                    }
+                ],
+                "associated_error_ids": [
+                    "error1"
+                ],
+                "suggested_investigation": {
+                    "sensor_to_investigate": "volt",
+                    "sensor_lookback_hours": 48,
+                    "error_types_to_investigate": [
+                        "error1"
+                    ],
+                    "error_lookback_hours": 24,
+                    "check_maintenance_history": true,
+                    "compare_historical_baseline": true
+                }
+            },
+            "comp2": {
+                "associated_sensor": "rotate",
+                "sensor_name": "Rotation",
+                "observed_pre_failure_direction": "decreasing",
+                "matched_failure_control_pairs": 150,
+                "pre_failure_sensor_mean": 368.727,
+                "control_sensor_mean": 447.709,
+                "relative_mean_difference_percent": -17.641,
+                "standardized_mean_difference": -5.626,
+                "associated_errors": [
+                    {
+                        "error_id": "error2",
+                        "failure_windows_with_error": 150,
+                        "control_windows_with_error": 1,
+                        "failure_window_frequency_percent": 100.0,
+                        "control_window_frequency_percent": 0.67
+                    },
+                    {
+                        "error_id": "error3",
+                        "failure_windows_with_error": 150,
+                        "control_windows_with_error": 4,
+                        "failure_window_frequency_percent": 100.0,
+                        "control_window_frequency_percent": 2.67
+                    }
+                ],
+                "associated_error_ids": [
+                    "error2",
+                    "error3"
+                ],
+                "suggested_investigation": {
+                    "sensor_to_investigate": "rotate",
+                    "sensor_lookback_hours": 48,
+                    "error_types_to_investigate": [
+                        "error2",
+                        "error3"
+                    ],
+                    "error_lookback_hours": 24,
+                    "check_maintenance_history": true,
+                    "compare_historical_baseline": true
+                }
+            },
+            "comp3": {
+                "associated_sensor": "pressure",
+                "sensor_name": "Pressure",
+                "observed_pre_failure_direction": "increasing",
+                "matched_failure_control_pairs": 77,
+                "pre_failure_sensor_mean": 126.069,
+                "control_sensor_mean": 100.533,
+                "relative_mean_difference_percent": 25.4,
+                "standardized_mean_difference": 7.33,
+                "associated_errors": [
+                    {
+                        "error_id": "error4",
+                        "failure_windows_with_error": 77,
+                        "control_windows_with_error": 1,
+                        "failure_window_frequency_percent": 100.0,
+                        "control_window_frequency_percent": 1.3
+                    }
+                ],
+                "associated_error_ids": [
+                    "error4"
+                ],
+                "suggested_investigation": {
+                    "sensor_to_investigate": "pressure",
+                    "sensor_lookback_hours": 48,
+                    "error_types_to_investigate": [
+                        "error4"
+                    ],
+                    "error_lookback_hours": 24,
+                    "check_maintenance_history": true,
+                    "compare_historical_baseline": true
+                }
+            },
+            "comp4": {
+                "associated_sensor": "vibration",
+                "sensor_name": "Vibration",
+                "observed_pre_failure_direction": "increasing",
+                "matched_failure_control_pairs": 107,
+                "pre_failure_sensor_mean": 50.411,
+                "control_sensor_mean": 40.12,
+                "relative_mean_difference_percent": 25.649,
+                "standardized_mean_difference": 6.991,
+                "associated_errors": [
+                    {
+                        "error_id": "error5",
+                        "failure_windows_with_error": 107,
+                        "control_windows_with_error": 0,
+                        "failure_window_frequency_percent": 100.0,
+                        "control_window_frequency_percent": 0.0
+                    }
+                ],
+                "associated_error_ids": [
+                    "error5"
+                ],
+                "suggested_investigation": {
+                    "sensor_to_investigate": "vibration",
+                    "sensor_lookback_hours": 48,
+                    "error_types_to_investigate": [
+                        "error5"
+                    ],
+                    "error_lookback_hours": 24,
+                    "check_maintenance_history": true,
+                    "compare_historical_baseline": true
+                }
+            }
+        },
+        "limitations": [
+            "Historical associations do not establish physical causation.",
+            "Error identifiers have no verified physical descriptions.",
+            "Sensor means are descriptive statistics, not safety thresholds.",
+            "Matched control windows may overlap or be reused.",
+            "The dataset is synthetic and may contain strong artificial patterns.",
+            "Historical error frequencies are not individual failure probabilities.",
+            "A suggested investigation is not a confirmed diagnosis.",
+            "The knowledge snapshot must be updated if the training dataset or analysis changes."
+        ],
+        "execution_time_ms": 14.61
+    },
+    "individual_results": {
+        "comp1": {
+            "status": "success",
+            "tool": "get_component_signature",
+            "component_filter": "comp1",
+            "simulation_time": "2015-11-15 10:00:00",
+            "knowledge_source": {
+                "dataset": "Microsoft Azure Predictive Maintenance",
+                "analysis": "Matched failure-control analysis",
+                "knowledge_representation": "Fixed training-period statistical snapshot",
+                "training_end_exclusive": "2015-08-08 06:00:00",
+                "sensor_analysis_window_hours": 48,
+                "error_analysis_window_hours": 24,
+                "total_matched_pairs": 453,
+                "validation_data_used": false,
+                "test_data_used": false,
+                "source_reports": [
+                    "sensor_failure_associations.csv",
+                    "error_failure_associations.csv",
+                    "component_pattern_summary.csv"
+                ]
+            },
+            "component_signatures": {
+                "comp1": {
+                    "associated_sensor": "volt",
+                    "sensor_name": "Voltage",
+                    "observed_pre_failure_direction": "increasing",
+                    "matched_failure_control_pairs": 119,
+                    "pre_failure_sensor_mean": 190.636,
+                    "control_sensor_mean": 171.055,
+                    "relative_mean_difference_percent": 11.447,
+                    "standardized_mean_difference": 4.952,
+                    "associated_errors": [
+                        {
+                            "error_id": "error1",
+                            "failure_windows_with_error": 119,
+                            "control_windows_with_error": 0,
+                            "failure_window_frequency_percent": 100.0,
+                            "control_window_frequency_percent": 0.0
+                        }
+                    ],
+                    "associated_error_ids": [
+                        "error1"
+                    ],
+                    "suggested_investigation": {
+                        "sensor_to_investigate": "volt",
+                        "sensor_lookback_hours": 48,
+                        "error_types_to_investigate": [
+                            "error1"
+                        ],
+                        "error_lookback_hours": 24,
+                        "check_maintenance_history": true,
+                        "compare_historical_baseline": true
+                    }
+                }
+            },
+            "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ],
+            "execution_time_ms": 0.67
+        },
+        "comp2": {
+            "status": "success",
+            "tool": "get_component_signature",
+            "component_filter": "comp2",
+            "simulation_time": "2015-11-15 10:00:00",
+            "knowledge_source": {
+                "dataset": "Microsoft Azure Predictive Maintenance",
+                "analysis": "Matched failure-control analysis",
+                "knowledge_representation": "Fixed training-period statistical snapshot",
+                "training_end_exclusive": "2015-08-08 06:00:00",
+                "sensor_analysis_window_hours": 48,
+                "error_analysis_window_hours": 24,
+                "total_matched_pairs": 453,
+                "validation_data_used": false,
+                "test_data_used": false,
+                "source_reports": [
+                    "sensor_failure_associations.csv",
+                    "error_failure_associations.csv",
+                    "component_pattern_summary.csv"
+                ]
+            },
+            "component_signatures": {
+                "comp2": {
+                    "associated_sensor": "rotate",
+                    "sensor_name": "Rotation",
+                    "observed_pre_failure_direction": "decreasing",
+                    "matched_failure_control_pairs": 150,
+                    "pre_failure_sensor_mean": 368.727,
+                    "control_sensor_mean": 447.709,
+                    "relative_mean_difference_percent": -17.641,
+                    "standardized_mean_difference": -5.626,
+                    "associated_errors": [
+                        {
+                            "error_id": "error2",
+                            "failure_windows_with_error": 150,
+                            "control_windows_with_error": 1,
+                            "failure_window_frequency_percent": 100.0,
+                            "control_window_frequency_percent": 0.67
+                        },
+                        {
+                            "error_id": "error3",
+                            "failure_windows_with_error": 150,
+                            "control_windows_with_error": 4,
+                            "failure_window_frequency_percent": 100.0,
+                            "control_window_frequency_percent": 2.67
+                        }
+                    ],
+                    "associated_error_ids": [
+                        "error2",
+                        "error3"
+                    ],
+                    "suggested_investigation": {
+                        "sensor_to_investigate": "rotate",
+                        "sensor_lookback_hours": 48,
+                        "error_types_to_investigate": [
+                            "error2",
+                            "error3"
+                        ],
+                        "error_lookback_hours": 24,
+                        "check_maintenance_history": true,
+                        "compare_historical_baseline": true
+                    }
+                }
+            },
+            "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ],
+            "execution_time_ms": 0.76
+        },
+        "comp3": {
+            "status": "success",
+            "tool": "get_component_signature",
+            "component_filter": "comp3",
+            "simulation_time": "2015-11-15 10:00:00",
+            "knowledge_source": {
+                "dataset": "Microsoft Azure Predictive Maintenance",
+                "analysis": "Matched failure-control analysis",
+                "knowledge_representation": "Fixed training-period statistical snapshot",
+                "training_end_exclusive": "2015-08-08 06:00:00",
+                "sensor_analysis_window_hours": 48,
+                "error_analysis_window_hours": 24,
+                "total_matched_pairs": 453,
+                "validation_data_used": false,
+                "test_data_used": false,
+                "source_reports": [
+                    "sensor_failure_associations.csv",
+                    "error_failure_associations.csv",
+                    "component_pattern_summary.csv"
+                ]
+            },
+            "component_signatures": {
+                "comp3": {
+                    "associated_sensor": "pressure",
+                    "sensor_name": "Pressure",
+                    "observed_pre_failure_direction": "increasing",
+                    "matched_failure_control_pairs": 77,
+                    "pre_failure_sensor_mean": 126.069,
+                    "control_sensor_mean": 100.533,
+                    "relative_mean_difference_percent": 25.4,
+                    "standardized_mean_difference": 7.33,
+                    "associated_errors": [
+                        {
+                            "error_id": "error4",
+                            "failure_windows_with_error": 77,
+                            "control_windows_with_error": 1,
+                            "failure_window_frequency_percent": 100.0,
+                            "control_window_frequency_percent": 1.3
+                        }
+                    ],
+                    "associated_error_ids": [
+                        "error4"
+                    ],
+                    "suggested_investigation": {
+                        "sensor_to_investigate": "pressure",
+                        "sensor_lookback_hours": 48,
+                        "error_types_to_investigate": [
+                            "error4"
+                        ],
+                        "error_lookback_hours": 24,
+                        "check_maintenance_history": true,
+                        "compare_historical_baseline": true
+                    }
+                }
+            },
+            "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ],
+            "execution_time_ms": 0.44
+        },
+        "comp4": {
+            "status": "success",
+            "tool": "get_component_signature",
+            "component_filter": "comp4",
+            "simulation_time": "2015-11-15 10:00:00",
+            "knowledge_source": {
+                "dataset": "Microsoft Azure Predictive Maintenance",
+                "analysis": "Matched failure-control analysis",
+                "knowledge_representation": "Fixed training-period statistical snapshot",
+                "training_end_exclusive": "2015-08-08 06:00:00",
+                "sensor_analysis_window_hours": 48,
+                "error_analysis_window_hours": 24,
+                "total_matched_pairs": 453,
+                "validation_data_used": false,
+                "test_data_used": false,
+                "source_reports": [
+                    "sensor_failure_associations.csv",
+                    "error_failure_associations.csv",
+                    "component_pattern_summary.csv"
+                ]
+            },
+            "component_signatures": {
+                "comp4": {
+                    "associated_sensor": "vibration",
+                    "sensor_name": "Vibration",
+                    "observed_pre_failure_direction": "increasing",
+                    "matched_failure_control_pairs": 107,
+                    "pre_failure_sensor_mean": 50.411,
+                    "control_sensor_mean": 40.12,
+                    "relative_mean_difference_percent": 25.649,
+                    "standardized_mean_difference": 6.991,
+                    "associated_errors": [
+                        {
+                            "error_id": "error5",
+                            "failure_windows_with_error": 107,
+                            "control_windows_with_error": 0,
+                            "failure_window_frequency_percent": 100.0,
+                            "control_window_frequency_percent": 0.0
+                        }
+                    ],
+                    "associated_error_ids": [
+                        "error5"
+                    ],
+                    "suggested_investigation": {
+                        "sensor_to_investigate": "vibration",
+                        "sensor_lookback_hours": 48,
+                        "error_types_to_investigate": [
+                            "error5"
+                        ],
+                        "error_lookback_hours": 24,
+                        "check_maintenance_history": true,
+                        "compare_historical_baseline": true
+                    }
+                }
+            },
+            "limitations": [
+                "Historical associations do not establish physical causation.",
+                "Error identifiers have no verified physical descriptions.",
+                "Sensor means are descriptive statistics, not safety thresholds.",
+                "Matched control windows may overlap or be reused.",
+                "The dataset is synthetic and may contain strong artificial patterns.",
+                "Historical error frequencies are not individual failure probabilities.",
+                "A suggested investigation is not a confirmed diagnosis.",
+                "The knowledge snapshot must be updated if the training dataset or analysis changes."
+            ],
+            "execution_time_ms": 0.63
+        }
+    },
+    "invalid_component_test": {
+        "status": "error",
+        "tool": "get_component_signature",
+        "component_filter": "comp99",
+        "error_type": "ValueError",
+        "message": "component must be all or comp1 through comp4."
+    },
+    "early_timestamp_test": {
+        "status": "error",
+        "tool": "get_component_signature",
+        "component_filter": "comp1",
+        "error_type": "ValueError",
+        "message": "Training-period knowledge is not available at this simulation time."
+    },
+    "invalid_timestamp_test": {
+        "status": "error",
+        "tool": "get_component_signature",
+        "component_filter": "comp1",
+        "error_type": "DateParseError",
+        "message": "Unknown datetime string format, unable to parse: not-a-timestamp"
+    }
+}

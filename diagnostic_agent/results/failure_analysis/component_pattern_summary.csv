@@ -1,0 +1,5 @@
+component,strongest_sensor_signal,sensor_direction,standardized_difference,sensor_percentage_change,strongest_positive_error_association,error_rate_difference_pp
+comp1,volt,Higher,4.952468309316809,11.446990615801196,error1,100.0
+comp2,rotate,Lower,-5.625871595006266,-17.641377518146257,error2,99.33333333333333
+comp3,pressure,Higher,7.329670291121342,25.40038980173128,error4,98.7012987012987
+comp4,vibration,Higher,6.991468824625045,25.64935035274399,error5,100.0

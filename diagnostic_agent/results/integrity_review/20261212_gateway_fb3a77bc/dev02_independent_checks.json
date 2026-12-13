@@ -1,0 +1,24 @@
+{
+  "scenario_result": "results/agent_evaluation/scenario_runs/20261212_193601_190913/DEV02_repeat_01.json",
+  "checks": {
+    "scenario_completed": true,
+    "scenario_all_checks_passed": true,
+    "trusted_context": true,
+    "validation_first": true,
+    "all_eight_tools_successful": true,
+    "evidence_ids_unique": true,
+    "evidence_history_preserved": true,
+    "history_context_trusted": true,
+    "budget_respected": true,
+    "independent_report_validation_valid": true,
+    "independent_handoff_ready": true,
+    "rebuild_preserves_raw_investigation": true,
+    "reproduced_report_matches_saved_report": true,
+    "no_unvalidated_narrative_in_trusted_handoff": true
+  },
+  "total_checks": 14,
+  "passed_checks": 14,
+  "validation_status": "valid",
+  "supervisor_handoff_status": "ready",
+  "raw_investigation_sha256": "03c5a975913c5aaf801fa4c03371ec7076644b836c628f0be880544552f34412"
+}

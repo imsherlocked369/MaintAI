@@ -1,0 +1,106 @@
+{
+  "eligible_files_scanned": 256,
+  "eligible_text_files_scanned": 189,
+  "secret_findings": [],
+  "fresh_log_secret_findings": [],
+  "ignore_checks": {
+    ".env": true,
+    ".env.local": true,
+    ".env.example": false,
+    "__pycache__/example.pyc": true,
+    ".venv/example": true,
+    "venv/example": true,
+    "env/example": true,
+    "suro/example": true,
+    ".maintai_verify.tmp": true
+  },
+  "model_count": 12,
+  "models_upload_eligible": true,
+  "dataset_file_count": 15,
+  "all_dataset_files_ignored": true,
+  "temporary_upload_candidates": [],
+  "dependencies": [
+    {
+      "package": "numpy",
+      "pinned": "2.4.6",
+      "installed": "2.4.6",
+      "matches": true
+    },
+    {
+      "package": "pandas",
+      "pinned": "3.1.1",
+      "installed": "3.1.1",
+      "matches": true
+    },
+    {
+      "package": "pyarrow",
+      "pinned": "26.0.1",
+      "installed": "26.0.1",
+      "matches": true
+    },
+    {
+      "package": "scikit-learn",
+      "pinned": "1.9.1",
+      "installed": "1.9.1",
+      "matches": true
+    },
+    {
+      "package": "scipy",
+      "pinned": "1.17.1",
+      "installed": "1.17.1",
+      "matches": true
+    },
+    {
+      "package": "joblib",
+      "pinned": "1.6.0",
+      "installed": "1.6.0",
+      "matches": true
+    },
+    {
+      "package": "threadpoolctl",
+      "pinned": "3.8.0",
+      "installed": "3.8.0",
+      "matches": true
+    },
+    {
+      "package": "matplotlib",
+      "pinned": "3.11.2",
+      "installed": "3.11.2",
+      "matches": true
+    },
+    {
+      "package": "seaborn",
+      "pinned": "0.13.2",
+      "installed": "0.13.2",
+      "matches": true
+    },
+    {
+      "package": "openai",
+      "pinned": "3.65.0",
+      "installed": "3.65.0",
+      "matches": true
+    },
+    {
+      "package": "python-dotenv",
+      "pinned": "1.2.4",
+      "installed": "1.2.4",
+      "matches": true
+    },
+    {
+      "package": "pytest",
+      "pinned": "9.2.0",
+      "installed": "9.2.0",
+      "matches": true
+    }
+  ],
+  "tracked_file_count": 0,
+  "internal_checkpoint_refs": [
+    "refs/agents/7c9278fe-8318-487e-ae24-dead7df98efd/checkpoints/turn/0",
+    "refs/agents/7c9278fe-8318-487e-ae24-dead7df98efd/checkpoints/turn/1",
+    "refs/codex/turn-diffs/captures/1797096576358/7ef69ebb-e2c7-4f1d-970a-2c089ab43c55/base",
+    "refs/codex/turn-diffs/checkpoints/6d93faca80825cb35a51895c47f7b2f8/fa85cd22a1b32746d61ae88b24d94320/1797074032335/fa68ce8f-9d53-420e-912d-9049edd24bc9"
+  ],
+  "environment_files_in_checkpoint_refs": [],
+  "raw_dataset_objects_in_internal_checkpoints": true,
+  "final_report_included": true
+}

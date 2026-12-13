@@ -1,0 +1,17 @@
+{
+    "status": "COMPLETED",
+    "models_evaluated": 12,
+    "experiments": [
+        "A_full",
+        "B_no_errors",
+        "C_sensors_only"
+    ],
+    "evaluation_dataset": "test",
+    "prediction_horizon_hours": 24,
+    "models_retrained": false,
+    "thresholds_modified": false,
+    "score_calibration": false,
+    "event_detection_definition": "At least one positive prediction during a fully observed 24-hour pre-failure window.",
+    "warning_lead_time_definition": "Hours from earliest positive prediction within the 24-hour pre-failure window to the recorded failure.",
+    "alert_episode_definition": "Consecutive hourly positive predictions for the same machine and component."
+}

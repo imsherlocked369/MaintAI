@@ -1,0 +1,25 @@
+
+# MaintAI - Predictive Maintenance Multi-Agent System
+# Development environment: Python 3.11.18
+
+# Data processing
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+
+# Machine learning and model loading
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+
+# Data visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# LLM communication
+openai==3.65.0
+python-dotenv==1.2.4
+
+# Testing
+pytest==9.2.0

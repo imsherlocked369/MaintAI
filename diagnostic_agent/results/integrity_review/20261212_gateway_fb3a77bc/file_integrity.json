@@ -1,0 +1,12 @@
+{
+  "baseline_file_count": 266,
+  "changed_files": [
+    "tools/tool_gateway.py"
+  ],
+  "missing_files": [],
+  "credentials_models_datasets_historical_results_unchanged": true,
+  "model_count": 12,
+  "dataset_file_count": 15,
+  "historical_result_file_count": 206,
+  "original_gateway_snapshot_matches": true
+}

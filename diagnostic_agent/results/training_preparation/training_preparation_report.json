@@ -1,0 +1,180 @@
+{
+    "status": "PASSED",
+    "input_feature_count": 97,
+    "target_count": 4,
+    "prediction_horizon_hours": 24,
+    "boundary_rows_removed": 7200,
+    "verified_target_examples": 240,
+    "temporal_split": {
+        "dataset_start": "2015-01-01 06:00:00",
+        "training_end_exclusive": "2015-08-08 06:00:00",
+        "validation_end_exclusive": "2015-10-20 06:00:00",
+        "dataset_end": "2016-01-01 06:00:00",
+        "prediction_horizon_hours": 24
+    },
+    "datasets": [
+        {
+            "split": "train",
+            "rows": 518500,
+            "columns": 103,
+            "start": "2015-01-03 05:00:00",
+            "end": "2015-08-07 05:00:00",
+            "file_size_mb": 133.709
+        },
+        {
+            "split": "validation",
+            "rows": 172800,
+            "columns": 103,
+            "start": "2015-08-08 06:00:00",
+            "end": "2015-10-19 05:00:00",
+            "file_size_mb": 51.328
+        },
+        {
+            "split": "test",
+            "rows": 172900,
+            "columns": 103,
+            "start": "2015-10-20 06:00:00",
+            "end": "2015-12-31 06:00:00",
+            "file_size_mb": 52.061
+        }
+    ],
+    "class_distribution": [
+        {
+            "split": "train",
+            "component": "comp1",
+            "total_rows": 518500,
+            "positive_rows": 2856,
+            "negative_rows": 515644,
+            "positive_percentage": 0.5508196721311476,
+            "negative_positive_ratio": 180.54761904761904
+        },
+        {
+            "split": "train",
+            "component": "comp2",
+            "total_rows": 518500,
+            "positive_rows": 3600,
+            "negative_rows": 514900,
+            "positive_percentage": 0.6943105110896818,
+            "negative_positive_ratio": 143.02777777777777
+        },
+        {
+            "split": "train",
+            "component": "comp3",
+            "total_rows": 518500,
+            "positive_rows": 1848,
+            "negative_rows": 516652,
+            "positive_percentage": 0.35641272902603666,
+            "negative_positive_ratio": 279.5735930735931
+        },
+        {
+            "split": "train",
+            "component": "comp4",
+            "total_rows": 518500,
+            "positive_rows": 2568,
+            "negative_rows": 515932,
+            "positive_percentage": 0.49527483124397303,
+            "negative_positive_ratio": 200.90809968847353
+        },
+        {
+            "split": "validation",
+            "component": "comp1",
+            "total_rows": 172800,
+            "positive_rows": 648,
+            "negative_rows": 172152,
+            "positive_percentage": 0.375,
+            "negative_positive_ratio": 265.6666666666667
+        },
+        {
+            "split": "validation",
+            "component": "comp2",
+            "total_rows": 172800,
+            "positive_rows": 1296,
+            "negative_rows": 171504,
+            "positive_percentage": 0.75,
+            "negative_positive_ratio": 132.33333333333334
+        },
+        {
+            "split": "validation",
+            "component": "comp3",
+            "total_rows": 172800,
+            "positive_rows": 624,
+            "negative_rows": 172176,
+            "positive_percentage": 0.3611111111111111,
+            "negative_positive_ratio": 275.9230769230769
+        },
+        {
+            "split": "validation",
+            "component": "comp4",
+            "total_rows": 172800,
+            "positive_rows": 888,
+            "negative_rows": 171912,
+            "positive_percentage": 0.513888888888889,
+            "negative_positive_ratio": 193.59459459459458
+        },
+        {
+            "split": "test",
+            "component": "comp1",
+            "total_rows": 172900,
+            "positive_rows": 816,
+            "negative_rows": 172084,
+            "positive_percentage": 0.47194910352805086,
+            "negative_positive_ratio": 210.88725490196077
+        },
+        {
+            "split": "test",
+            "component": "comp2",
+            "total_rows": 172900,
+            "positive_rows": 1224,
+            "negative_rows": 171676,
+            "positive_percentage": 0.7079236552920763,
+            "negative_positive_ratio": 140.25816993464053
+        },
+        {
+            "split": "test",
+            "component": "comp3",
+            "total_rows": 172900,
+            "positive_rows": 552,
+            "negative_rows": 172348,
+            "positive_percentage": 0.3192596876807403,
+            "negative_positive_ratio": 312.22463768115944
+        },
+        {
+            "split": "test",
+            "component": "comp4",
+            "total_rows": 172900,
+            "positive_rows": 768,
+            "negative_rows": 172132,
+            "positive_percentage": 0.44418739155581255,
+            "negative_positive_ratio": 224.13020833333334
+        }
+    ],
+    "multiple_targets": [
+        {
+            "split": "train",
+            "no_upcoming_failure": 508204,
+            "one_component": 9720,
+            "two_components": 576,
+            "three_components": 0,
+            "four_components": 0,
+            "multiple_components": 576
+        },
+        {
+            "split": "validation",
+            "no_upcoming_failure": 169536,
+            "one_component": 3072,
+            "two_components": 192,
+            "three_components": 0,
+            "four_components": 0,
+            "multiple_components": 192
+        },
+        {
+            "split": "test",
+            "no_upcoming_failure": 169756,
+            "one_component": 2928,
+            "two_components": 216,
+            "three_components": 0,
+            "four_components": 0,
+            "multiple_components": 216
+        }
+    ]
+}

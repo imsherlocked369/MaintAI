@@ -1,0 +1,18 @@
+{
+    "status": "COMPLETED",
+    "experiments": 3,
+    "components": [
+        "comp1",
+        "comp2",
+        "comp3",
+        "comp4"
+    ],
+    "models_evaluated": 12,
+    "new_models_trained": 8,
+    "evaluation_dataset": "validation",
+    "prediction_horizon_hours": 24,
+    "test_dataset_evaluated": false,
+    "threshold_selection": "Maximum validation F1",
+    "score_calibration": false,
+    "random_seed": 42
+}

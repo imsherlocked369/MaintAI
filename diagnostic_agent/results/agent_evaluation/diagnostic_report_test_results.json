@@ -1,0 +1,505 @@
+{
+  "project": "MaintAI",
+  "module": "Diagnostic Report Reliability",
+  "total_tests": 77,
+  "passed_tests": 77,
+  "failed_tests": 0,
+  "pass_rate_percent": 100.0,
+  "execution_time_seconds": 0.204,
+  "overall_status": "PASS",
+  "test_results": [
+    {
+      "test_name": "Original structured report is valid",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "All original validation checks passed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Structured facts are validated",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "LLM narrative remains unvalidated",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct machine ID",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct simulation timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp1 risk score is correct",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp1 threshold is preserved",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp1 is correctly not flagged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp2 risk score is correct",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp2 threshold is preserved",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp2 is correctly not flagged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp3 risk score is correct",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp3 threshold is preserved",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp3 is correctly not flagged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp4 risk score is correct",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp4 threshold is preserved",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "comp4 is correctly not flagged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct volt reading",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct rotate reading",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct pressure reading",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct vibration reading",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct volt percentage change",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct rotate percentage change",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct pressure percentage change",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct vibration percentage change",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct total maintenance replacements",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Correct recorded error count",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "No model-generated failure flags",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Missing baseline comparison is identified",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject manipulated machine ID",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject manipulated simulation time",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject manipulated availability",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject manipulated risk score",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 4
+      }
+    },
+    {
+      "test_name": "Reject manipulated decision threshold",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject invalid score above one",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject Boolean risk score",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject fabricated flagged component",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject manipulated model configuration",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 3
+      }
+    },
+    {
+      "test_name": "Reject manipulated prediction horizon",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject probability misrepresentation",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject manipulated screening status",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject fabricated evidence reference",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject reference to incorrect tool",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject manipulated voltage reading",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject fabricated measurement units",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject manipulated sensor trend",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject fabricated error events",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject manipulated maintenance count",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject incorrect historical mean relationship",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject unsupported temporal signature",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject confirmed physical failure claim",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject machine safety declaration",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject unauthorized maintenance",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject removal of human approval",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject automatic machine control",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 2
+      }
+    },
+    {
+      "test_name": "Reject unauthorized narrative validation",
+      "passed": true,
+      "details": {
+        "validation_status": "invalid",
+        "handoff_status": "blocked",
+        "failed_checks": 1
+      }
+    },
+    {
+      "test_name": "Reject missing prediction section",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject unauthorized report field",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject missing component prediction",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject invalid section format",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject empty report",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject non-dictionary report",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject duplicate evidence IDs",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject evidence from another machine",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject incorrect evidence timestamp",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject inconsistent evidence status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Reject inconsistent tool identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Valid report is ready for Supervisor",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Unvalidated LLM narrative excluded",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Original request excluded from trusted report",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Trusted report marked as validated",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Human approval remains mandatory",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Block incomplete investigation handoff",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Block interrupted investigation handoff",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Unsafe narrative is not passed as trusted evidence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "test_name": "Original report remains unmodified",
+      "passed": true,
+      "details": null
+    }
+  ]
+}

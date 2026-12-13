@@ -1,3 +1,84 @@
+
+# API credentials and secrets
 .env
-.venv/
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python cache
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+suro/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Large datasets
+/diagnostic_agent/data/raw/
+/diagnostic_agent/data/processed/
+*.parquet
+
+# Required runtime model schema
+!/diagnostic_agent/data/processed/
+/diagnostic_agent/data/processed/*
+!/diagnostic_agent/data/processed/training/
+/diagnostic_agent/data/processed/training/*
+!/diagnostic_agent/data/processed/training/model_schema.json
+
+# Stored final evaluation predictions
+!/diagnostic_agent/results/final_evaluation/*_predictions.parquet
+
+# Model artifacts
+*.joblib
+*.pkl
+*.pickle
+
+# Include MaintAI trained Random Forest models
+!/diagnostic_agent/models/trained/*.joblib
+!/diagnostic_agent/models/ablation/*.joblib
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.log
+
+# Private development reviews (preserved locally)
+/diagnostic_agent/docs/llm_configuration_review.md
+/diagnostic_agent/docs/project_integrity_recovery_review.md
+/diagnostic_agent/docs/project_cleanup_review.md
+
+# Private evidence metadata containing machine-specific paths
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_163124_337537/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_163124_337537/scenario_run_summary.csv
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165231_966152/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165231_966152/scenario_run_summary.csv
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165710_510759/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165710_510759/scenario_run_summary.csv
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261212_193601_190913/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261212_193601_190913/scenario_run_summary.csv
+/diagnostic_agent/results/integrity_review/20261212_gateway_fb3a77bc/recovery_provenance.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local restructuring verification artifacts
+/diagnostic_agent/results/restructuring_verification/
