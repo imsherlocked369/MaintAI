@@ -1,0 +1,5 @@
+engineer,start,end,on_call
+E1,06:00,14:00,no
+E2,14:00,22:00,no
+E3,22:00,06:00,no
+E4,00:00,24:00,yes
