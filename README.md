@@ -1,217 +1,130 @@
 # MaintAI
 
-## Predictive Maintenance Multi-Agent System
+MaintAI is a multi-agent predictive maintenance AI Engineering final project at
+the University of Oulu. It combines trained machine-learning models,
+evidence-based diagnosis, and human approval for maintenance decisions using
+historical synthetic machine data.
 
-MaintAI is an AI Engineering course project developed at the University of Oulu.
-It combines machine learning, LLM-based diagnostic tools, and human approval for
-predictive maintenance decision support using historical synthetic machine data.
+## Architecture and implementation status
 
-## Current development status
+| Component | Role | Status |
+| --- | --- | --- |
+| Diagnostic Agent | Validate available data, predict component risks, investigate evidence, and prepare a structured handoff | Implemented in `diagnostic_agent/` |
+| Supervisor Agent | Coordinate agents and review diagnostic handoffs | Planned; not implemented |
+| Maintenance Agent | Support maintenance planning and recommendations | Planned; not implemented |
+| Shared memory and orchestration | Shared state, delegation, and execution limits | Planned; not implemented |
+| Main application | Start and integrate the multi-agent workflow | Planned; not implemented |
 
-- Completed: preprocessing, exploratory analysis, feature engineering, Random
-  Forest training, and the ablation study.
-- Implemented: the standalone Diagnostic Agent, its eight diagnostic tools and
-  original Tool Gateway, structured reporting, report validation, and evidence
-  compression.
-- Evaluated: standalone diagnostic scenarios under the criteria described below.
-- Pending implementation: Supervisor Agent, shared memory, and Maintenance Agent.
-- Pending: multi-agent orchestration and integration.
+A ready diagnostic handoff is an interface for future integration; it does not
+mean that the Supervisor Agent or shared memory already exists.
 
-The Diagnostic Agent gathers evidence within a trusted machine/time context,
-checks data availability, selects eligible prediction models, investigates
-flagged components, and prepares a validated structured handoff. A ready handoff
-is an output contract; it does not mean a Supervisor Agent is implemented.
+## Repository layout
 
-The eight tools are `validate_sensor_data`, `predict_failure`,
-`get_machine_status`, `get_sensor_trends`, `get_error_history`,
-`get_maintenance_history`, `compare_machine_baseline`, and
-`get_component_signature`. The gateway validates arguments, restricts source and
-time access, enforces execution budgets, and records tool history.
+The teammate's project plan (v1.1) remains the basis for future integration. The
+proposed orchestration and entry-point names are open for discussion; create a
+new component directory when its first implementation file is introduced.
 
-## Installation
+~~~text
+MaintAI/
+  diagnostic_agent/         # implemented standalone component
+    agents/                 # agent, prompt, definitions, reporting, validator
+    tools/                  # original gateway and eight diagnostic tools
+    config/                 # OpenAI-compatible LLM configuration
+    models/                 # 12 trained models, registry, training scripts
+    data/                   # local datasets; lightweight schema is included
+    evaluation/             # scenario selection and evaluation
+    tests/                  # functional and reliability tests
+    preprocessing/          # data and feature preparation
+    results/                # retained academic evidence and fixtures
+    docs/                   # local private development reviews
+    simulation/             # existing empty local scaffold
+    requirements.txt
+    .env.example
+    .env                    # local-only credentials, ignored
+    README.md
+  maintenance_agent/        # planned; not created
+  supervisor_agent/         # planned; not created
+  orchestration/            # planned; not created
+  main.py                   # planned; not created
+  .gitignore
+  README.md
+~~~
 
-Clone the repository and create the Python environment:
+Only `diagnostic_agent/` is implemented. Its existing resources are retained at
+their corresponding component-relative paths. There are no placeholder agent
+implementations or root application entry point.
+
+## Run the standalone Diagnostic Agent
+
+From a checkout, enter the component and install its dependencies in a Conda
+environment:
 
 ~~~cmd
-git clone https://github.com/imsherlocked369/MaintAI.git
-cd MaintAI
+cd diagnostic_agent
 conda create -n maintai python=3.11.18 -y
 conda activate maintai
 python -m pip install -r requirements.txt
 python -B -m pip check
-~~~
-
-The development environment uses Python 3.11.18. Keep the pinned dependency
-versions in `requirements.txt` when loading the supplied trained models.
-
-## API configuration
-
-For a new local setup, copy the credential-free example:
-
-~~~cmd
 if not exist .env copy .env.example .env
 ~~~
 
-If `.env` already exists, preserve its working values. Set `LEHMUS_API_KEY`,
-`LEHMUS_BASE_URL`, and `LEHMUS_MODEL` to your provider's current credentials,
-OpenAI-compatible API base URL, and model ID. Never commit `.env`.
+For an existing `maintai` environment, activate it and retain the established
+package versions. Preserve an existing working `.env`; configure
+`LEHMUS_API_KEY`, `LEHMUS_BASE_URL`, and `LEHMUS_MODEL` only for a new setup.
+The component's `.env` overrides process environment values and stays ignored.
+Never commit credentials. Provider access may require a university network or VPN.
 
-`config/llm_config.py` loads the project-root `.env` independently of the working
-directory. Values in that file override process environment values; deployments
-without the file can provide the same environment variables directly. The client
-uses the installed OpenAI SDK's timeout and retry defaults. The Diagnostic Agent
-uses Chat Completions tool calling. University network or VPN access may be
-required for the configured provider.
+Large raw/processed datasets and engineered features are not included in Git.
+Obtain matching local data separately before running the full workflow. The
+12 trained models, model registry, required model schema, runtime split metadata,
+test fixtures, and small stored prediction artifacts are retained. See the
+[Diagnostic Agent README](diagnostic_agent/README.md) for exact resource paths,
+installation details, commands, and safety limitations.
 
-## Models, schemas, and local data
+From this repository root, future integration can import the public class as:
 
-The repository includes 12 trained Random Forest models, with four
-component-specific models per configuration:
-
-- `A_full`: sensors, error history, maintenance history, and machine metadata.
-- `B_no_errors`: features without error history.
-- `C_sensors_only`: sensor-only features for preliminary screening.
-
-The models produce risk scores for a 24-hour prediction horizon. These are
-uncalibrated model outputs, not verified failure probabilities. The full model
-registry is in `models/trained/model_registry.json`; the required input schema
-is included at `data/processed/training/model_schema.json`.
-
-Large raw and processed datasets remain excluded from Git. Obtain the Microsoft
-Azure Predictive Maintenance sample data and the matching prepared artifacts
-separately, or reproduce the preparation with the scripts in `preprocessing/`.
-Trained models and the schema alone cannot execute the complete Diagnostic
-Agent. Preserve these local paths:
-
-~~~text
-data/
-  raw/
-    PdM_telemetry.csv
-    PdM_errors.csv
-    PdM_maint.csv
-    PdM_failures.csv
-    PdM_machines.csv
-  processed/
-    telemetry.parquet
-    errors.parquet
-    maintenance.parquet
-    failures.parquet
-    machines.parquet
-    features/
-      machine_features.parquet
-    training/
-      model_schema.json       # included; required at runtime
-      train.parquet           # local only
-      validation.parquet      # local only
-      test.parquet            # local only
+~~~python
+from diagnostic_agent.agents.diagnostic_agent import DiagnosticAgent
 ~~~
 
-The diagnostic tools use processed sensor/history/metadata data and engineered
-features. The training splits and failure labels support reproducibility and ML
-evaluation. `results/failure_analysis/temporal_split.json` is also required by
-the gateway and component-knowledge provenance checks; retain it.
-
-The 12 small `results/final_evaluation/*_predictions.parquet` files are included
-as stored evaluation artifacts. The scenario selector reads the four `A_full`
-files. Historical results, manifests, schemas, and test fixtures should stay at
-their existing paths.
-
-Dataset reference: [Microsoft's predictive-maintenance sample files](https://github.com/microsoft/sqlworkshops/tree/master/SQLServerAndAzureMachineLearning/ML%20Services%20for%20SQL%20Server/data).
-The acquisition source and license provenance of the local dataset copy have
-not been recorded in this project. Confirm applicable terms and attribution for
-that copy and derived artifacts, including trained models, stored predictions,
-and result-derived data, before public redistribution. Upload eligibility does
-not establish redistribution rights.
-
-## Repository structure
-
-~~~text
-MaintAI/
-  agents/                   # diagnostic agent, prompt, definitions, reports,
-                            # validator, and evidence compression
-  config/                   # LLM configuration
-  tools/                    # original gateway and diagnostic tool modules
-  preprocessing/            # data, feature, and split preparation
-  models/
-    trained/                # four full-feature models and model registry
-    ablation/               # eight alternative-configuration models
-    *.py                    # training, ablation, and final ML evaluation
-  evaluation/               # scenario selection and evaluation runner
-  tests/                    # functional and reliability tests
-  data/                     # local data; lightweight schema is included
-  results/                  # academic evidence, fixtures, and scenario runs
-  simulation/               # empty local scaffold; not tracked by Git
-  .env.example
-  .gitignore
-  requirements.txt
-  README.md
-~~~
-
-### Planned integration layout
-
-The teammate's project plan (v1.1) also proposes:
-
-- `orchestration/` for shared state, delegation, and execution limits.
-- `main.py` as the system entry point.
-
-These integration names remain open for discussion. Neither is implemented in
-this checkout; add a proposed directory when its first file is introduced.
-The current structure above describes the existing implementation.
-
-Internal configuration, recovery, and cleanup reviews remain local and ignored.
-Internal tooling checkpoint refs are private development metadata. Any eventual
-GitHub push must publish only the intended normal `main` branch, without mirroring
-tooling refs or their dataset-containing objects.
-
-## Evaluation results and verification
-
-These are previously recorded results, not tests rerun during repository cleanup:
-
-| Verification | Recorded result | Configuration / date |
-| --- | --- | --- |
-| Reserved standalone Diagnostic Agent evaluation | 12/12 scenarios passed | Historical LLM configuration, 2026-12-02 |
-| Restored Tool Gateway validation | 75/75 checks passed | Original gateway restored; verified 2026-12-12 |
-| Diagnostic report reliability suite | 77/77 checks passed | Existing historical fixture; verified 2026-12-12 |
-| DEV02 development smoke test | 28/28 scenario checks passed | Updated LLM configuration, 2026-12-12 |
-| DEV02 structured fact validation | 129/129 checks passed; supervisor handoff ready | Same updated-LLM development run |
-
-Historical scenarios covered normal operation, single and multiple flagged
-components, missing sources, adversarial requests, and tool-budget exhaustion.
-The updated LLM also passed API connectivity and a Chat Completions tool-call
-round trip. The DEV02 pass is a smoke test; it does not establish that the
-historical 12 reserved passes generalize to the updated LLM.
-
-With the required local data and API configuration present, the basic live checks
-and a development scenario can be run with:
+The standalone development scenario can be run from the component directory:
 
 ~~~cmd
-python -B tests\test_llm_connection.py
-python -B tests\test_chat_function_calling.py
 python -B evaluation\run_diagnostic_scenarios.py --scenario DEV02
 ~~~
 
-The scenario runner writes a new timestamped result directory. Some legacy test
-entry points write to fixed report paths: preserve historical reports and
-redirect their output destinations before rerunning them. In particular, retain
-`results/agent_evaluation/first_diagnostic_investigation.json` and the historical
-`results/agent_evaluation/scenario_runs/20261202_163124_337537/DEV02_repeat_01.json`; existing tests use
-them as fixtures. Reserved evaluation scenarios require the runner's explicit
-`--allow-evaluation` flag and should remain separate from development checks.
+Or run it from the repository root:
 
-## Safety and limitations
+~~~cmd
+python -B -m diagnostic_agent.evaluation.run_diagnostic_scenarios --scenario DEV02
+~~~
 
-MaintAI is a research and educational prototype using historical synthetic data.
+These commands contact the configured LLM and write a new scenario result.
+Preserve historical evidence when running tests: some legacy test scripts have
+fixed output paths. Reserved final evaluation scenarios remain separate from
+development smoke tests.
 
-- No autonomous physical machine control or unauthorized maintenance execution.
-- Human approval is required for maintenance actions.
-- Diagnostic findings do not establish physical machine safety.
-- Model risk scores are not calibrated failure probabilities.
-- Structured facts and the trusted handoff are validated; unrestricted LLM prose
-  is not semantically validated and is excluded from the trusted handoff.
-- Passing scenario checks does not imply perfect prediction accuracy or
-  real-world industrial reliability.
+## Evidence and limitations
+
+The historical standalone Diagnostic Agent passed 12 reserved scenarios with an
+earlier LLM configuration. The updated LLM later passed the DEV02 development
+smoke test (28 scenario checks and 129 structured-fact checks), with a ready
+supervisor handoff. Gateway and report reliability checks passed 75/75 and 77/77.
+These are previously recorded results; a smoke test does not establish that the
+historical evaluation generalizes to a changed LLM.
+
+The system does not autonomously control physical machines or authorize
+maintenance. Human approval remains mandatory. Model risk scores are not
+calibrated failure probabilities, and validated structured facts do not validate
+unrestricted LLM prose or establish physical machine safety.
+
+Dataset acquisition/license provenance and redistribution clearance for trained
+models and derived artifacts remain unresolved. Moving or retaining those files
+locally does not authorize public redistribution. Internal tooling checkpoint
+refs and private development metadata must remain private; do not mirror them
+when publishing the intended normal branch.
 
 ## AI assistance
 
-AI-assisted development has been used in this project. Its contribution will be
-disclosed in the final submission in accordance with the course requirements.
+AI-assisted development has been used. Its contribution will be disclosed in the
+final submission in accordance with the course requirements.

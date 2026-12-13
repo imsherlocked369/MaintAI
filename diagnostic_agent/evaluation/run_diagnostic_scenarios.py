@@ -27,9 +27,10 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-sys.path.insert(0, str(PROJECT_ROOT))
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from agents.diagnostic_agent import DiagnosticAgent
+from diagnostic_agent.agents.diagnostic_agent import DiagnosticAgent
 
 
 RESULTS_DIR = (

@@ -9,13 +9,17 @@ import pandas as pd
 # Support execution both from the tools folder
 # and as an imported project module.
 
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 if __package__:
     from .sensor_tools import (
         validate_request,
         get_machine_metadata
     )
 else:
-    from sensor_tools import (
+    from diagnostic_agent.tools.sensor_tools import (
         validate_request,
         get_machine_metadata
     )

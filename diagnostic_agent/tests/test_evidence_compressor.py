@@ -12,9 +12,10 @@ import sys
 import json
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from agents.evidence_compressor import (
+from diagnostic_agent.agents.evidence_compressor import (
     compress_tool_result,
     build_compact_evidence_payload,
     measure_investigation_compression,

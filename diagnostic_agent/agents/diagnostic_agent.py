@@ -18,25 +18,25 @@ import time
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from config.llm_config import (
+from diagnostic_agent.config.llm_config import (
     get_llm_client,
     get_model_id
 )
 
-from agents.diagnostic_prompt import (
+from diagnostic_agent.agents.diagnostic_prompt import (
     get_diagnostic_system_prompt
 )
 
-from agents.diagnostic_tool_definitions import (
+from diagnostic_agent.agents.diagnostic_tool_definitions import (
     get_diagnostic_tool_definitions
 )
 
-from tools.tool_gateway import ToolGateway
-from agents.diagnostic_report import build_diagnostic_report
-from agents.diagnostic_validator import prepare_supervisor_handoff
+from diagnostic_agent.tools.tool_gateway import ToolGateway
+from diagnostic_agent.agents.diagnostic_report import build_diagnostic_report
+from diagnostic_agent.agents.diagnostic_validator import prepare_supervisor_handoff
 
 
 # ============================================================

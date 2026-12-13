@@ -14,10 +14,11 @@ import json
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-sys.path.insert(0, str(PROJECT_ROOT))
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from agents.diagnostic_agent import DiagnosticAgent
-from agents.diagnostic_validator import validate_diagnostic_report
+from diagnostic_agent.agents.diagnostic_agent import DiagnosticAgent
+from diagnostic_agent.agents.diagnostic_validator import validate_diagnostic_report
 
 
 # ============================================================

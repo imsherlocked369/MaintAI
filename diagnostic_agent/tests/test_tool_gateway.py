@@ -10,9 +10,10 @@ import time
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-sys.path.insert(0, str(PROJECT_ROOT))
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from tools.tool_gateway import ToolGateway
+from diagnostic_agent.tools.tool_gateway import ToolGateway
 
 
 MACHINE_ID = 25

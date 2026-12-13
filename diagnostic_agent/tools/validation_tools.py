@@ -7,6 +7,10 @@ import time
 import numpy as np
 import pandas as pd
 
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 if __package__:
     from .sensor_tools import (
         validate_request,
@@ -25,18 +29,18 @@ if __package__:
     )
 
 else:
-    from sensor_tools import (
+    from diagnostic_agent.tools.sensor_tools import (
         validate_request,
         get_machine_metadata,
         read_telemetry,
         SENSORS
     )
 
-    from prediction_tool import (
+    from diagnostic_agent.tools.prediction_tool import (
         get_machine_features
     )
 
-    from history_tools import (
+    from diagnostic_agent.tools.history_tools import (
         get_error_history,
         get_maintenance_history
     )

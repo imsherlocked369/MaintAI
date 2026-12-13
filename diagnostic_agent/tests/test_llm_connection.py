@@ -5,9 +5,10 @@ import time
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-sys.path.insert(0, str(PROJECT_ROOT))
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from config.llm_config import (
+from diagnostic_agent.config.llm_config import (
     get_llm_client,
     get_model_id
 )

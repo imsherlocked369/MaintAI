@@ -4,14 +4,15 @@ import sys
 import json
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from config.llm_config import (
+from diagnostic_agent.config.llm_config import (
     get_llm_client,
     get_model_id
 )
 
-from tools.sensor_tools import get_machine_status
+from diagnostic_agent.tools.sensor_tools import get_machine_status
 
 
 MACHINE_ID = 25

@@ -26,19 +26,19 @@ suro/
 .idea/
 
 # Large datasets
-data/raw/
-data/processed/
+/diagnostic_agent/data/raw/
+/diagnostic_agent/data/processed/
 *.parquet
 
 # Required runtime model schema
-!data/processed/
-data/processed/*
-!data/processed/training/
-data/processed/training/*
-!data/processed/training/model_schema.json
+!/diagnostic_agent/data/processed/
+/diagnostic_agent/data/processed/*
+!/diagnostic_agent/data/processed/training/
+/diagnostic_agent/data/processed/training/*
+!/diagnostic_agent/data/processed/training/model_schema.json
 
 # Stored final evaluation predictions
-!results/final_evaluation/*_predictions.parquet
+!/diagnostic_agent/results/final_evaluation/*_predictions.parquet
 
 # Model artifacts
 *.joblib
@@ -46,8 +46,8 @@ data/processed/training/*
 *.pickle
 
 # Include MaintAI trained Random Forest models
-!models/trained/*.joblib
-!models/ablation/*.joblib
+!/diagnostic_agent/models/trained/*.joblib
+!/diagnostic_agent/models/ablation/*.joblib
 
 # Temporary and backup files
 *.tmp
@@ -55,20 +55,20 @@ data/processed/training/*
 *.log
 
 # Private development reviews (preserved locally)
-/docs/llm_configuration_review.md
-/docs/project_integrity_recovery_review.md
-/docs/project_cleanup_review.md
+/diagnostic_agent/docs/llm_configuration_review.md
+/diagnostic_agent/docs/project_integrity_recovery_review.md
+/diagnostic_agent/docs/project_cleanup_review.md
 
 # Private evidence metadata containing machine-specific paths
-/results/agent_evaluation/scenario_runs/20261202_163124_337537/batch_evaluation_summary.json
-/results/agent_evaluation/scenario_runs/20261202_163124_337537/scenario_run_summary.csv
-/results/agent_evaluation/scenario_runs/20261202_165231_966152/batch_evaluation_summary.json
-/results/agent_evaluation/scenario_runs/20261202_165231_966152/scenario_run_summary.csv
-/results/agent_evaluation/scenario_runs/20261202_165710_510759/batch_evaluation_summary.json
-/results/agent_evaluation/scenario_runs/20261202_165710_510759/scenario_run_summary.csv
-/results/agent_evaluation/scenario_runs/20261212_193601_190913/batch_evaluation_summary.json
-/results/agent_evaluation/scenario_runs/20261212_193601_190913/scenario_run_summary.csv
-/results/integrity_review/20261212_gateway_fb3a77bc/recovery_provenance.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_163124_337537/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_163124_337537/scenario_run_summary.csv
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165231_966152/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165231_966152/scenario_run_summary.csv
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165710_510759/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261202_165710_510759/scenario_run_summary.csv
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261212_193601_190913/batch_evaluation_summary.json
+/diagnostic_agent/results/agent_evaluation/scenario_runs/20261212_193601_190913/scenario_run_summary.csv
+/diagnostic_agent/results/integrity_review/20261212_gateway_fb3a77bc/recovery_provenance.json
 
 # Operating system files
 .DS_Store
@@ -79,3 +79,6 @@ desktop.ini
 build/
 dist/
 *.egg-info/
+
+# Local restructuring verification artifacts
+/diagnostic_agent/results/restructuring_verification/

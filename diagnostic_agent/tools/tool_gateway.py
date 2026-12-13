@@ -6,25 +6,25 @@ import time
 
 import pandas as pd
 
-from tools.prediction_tool import predict_failure
+from diagnostic_agent.tools.prediction_tool import predict_failure
 
-from tools.sensor_tools import (
+from diagnostic_agent.tools.sensor_tools import (
     get_machine_status,
     get_sensor_trends,
     validate_request
 )
 
-from tools.history_tools import (
+from diagnostic_agent.tools.history_tools import (
     get_error_history,
     get_maintenance_history
 )
 
-from tools.validation_tools import (
+from diagnostic_agent.tools.validation_tools import (
     validate_sensor_data,
     compare_machine_baseline
 )
 
-from tools.knowledge_tools import get_component_signature
+from diagnostic_agent.tools.knowledge_tools import get_component_signature
 
 
 # ============================================================

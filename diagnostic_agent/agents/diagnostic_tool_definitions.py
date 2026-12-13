@@ -8,7 +8,7 @@ Tool parameter schemas are generated from the
 approved ToolGateway registry.
 """
 
-from tools.tool_gateway import TOOL_REGISTRY
+from diagnostic_agent.tools.tool_gateway import TOOL_REGISTRY
 
 
 # ============================================================

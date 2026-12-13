@@ -11,7 +11,7 @@ This module does not use an LLM.
 from copy import deepcopy
 import math
 
-from agents.diagnostic_report import (
+from diagnostic_agent.agents.diagnostic_report import (
     build_diagnostic_report
 )
 
