@@ -1,0 +1,137 @@
+{
+ "investigation_id": "082ea618-e0b4-43d4-aad5-60d6ef26b231",
+ "diagnostic_task_id": "4734fc2f-3d46-47e4-b4b9-3a007e09f050",
+ "machine_id": 11,
+ "simulation_time": "2015-12-15 14:00:00",
+ "guard": false,
+ "summary": "Machine 11. Now: 2015-12-15 14:00. Deadline: 2015-12-16 14:00.\nFlagged parts: comp3. Not flagged: comp1, comp2, comp4.\nRecent error codes (last 24 hours): error4 x1, rising.",
+ "tool_calls": [
+  {
+   "tool": "get_inspection_procedure",
+   "input": {
+    "error_codes": [
+     "error4"
+    ]
+   },
+   "result": {
+    "likely_parts": [
+     "comp3"
+    ],
+    "unknown_codes": [],
+    "inspect": {
+     "hours": 1,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Check the part for wear and damage",
+      "Record what was found"
+     ]
+    },
+    "replace": {
+     "hours": 2,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Replace the part",
+      "Test run the machine",
+      "Record the replacement"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "get_maintenance_history",
+   "input": {},
+   "result": {
+    "comp1": "replaced 14 days ago",
+    "comp2": "replaced 89 days ago",
+    "comp3": "replaced 74 days ago",
+    "comp4": "replaced 29 days ago"
+   }
+  },
+  {
+   "tool": "get_existing_work_orders",
+   "input": {},
+   "result": []
+  },
+  {
+   "tool": "get_available_engineers",
+   "input": {},
+   "result": {
+    "now": "2015-12-15 14:00",
+    "deadline": "2015-12-16 14:00",
+    "engineers": [
+     {
+      "engineer": "E1",
+      "on_call": false,
+      "free": []
+     },
+     {
+      "engineer": "E2",
+      "on_call": false,
+      "free": []
+     },
+     {
+      "engineer": "E3",
+      "on_call": false,
+      "free": []
+     },
+     {
+      "engineer": "E4",
+      "on_call": true,
+      "free": []
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "status": "escalate",
+    "reason": "No engineers are available before the deadline, including the on-call engineer.",
+    "draft_id": null,
+    "alt_action": null,
+    "alt_parts": null,
+    "alt_engineer": null,
+    "alt_start": null,
+    "alt_reason": null,
+    "message": ""
+   },
+   "result": "answer received"
+  }
+ ],
+ "model": "jwwqblcgkizlhxjjbkcp",
+ "answer": {
+  "status": "escalate",
+  "reason": "No engineers are available before the deadline, including the on-call engineer.",
+  "draft_id": null,
+  "alt_action": null,
+  "alt_parts": null,
+  "alt_engineer": null,
+  "alt_start": null,
+  "alt_reason": null,
+  "message": ""
+ },
+ "checked": {
+  "status": "escalate",
+  "reason": "No engineers are available before the deadline, including the on-call engineer.",
+  "message": "",
+  "notes": []
+ },
+ "proposal": {
+  "actions": [
+   {
+    "action_id": "A001",
+    "component": "machine",
+    "action": "review",
+    "priority": "high",
+    "evidence_refs": [
+     {
+      "investigation_id": "082ea618-e0b4-43d4-aad5-60d6ef26b231",
+      "diagnostic_task_id": "4734fc2f-3d46-47e4-b4b9-3a007e09f050",
+      "evidence_id": "E002"
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 73.8
+}

@@ -1,0 +1,25 @@
+{
+ "investigation_id": "e107c111-e3cf-48de-a5c0-fc7122335793",
+ "diagnostic_task_id": "e3f70058-448d-4067-b20e-01d83a53470c",
+ "machine_id": 52,
+ "simulation_time": "2015-11-11 21:00:00",
+ "guard": true,
+ "proposal": {
+  "actions": [
+   {
+    "action_id": "A001",
+    "component": "machine",
+    "action": "monitor",
+    "priority": "low",
+    "evidence_refs": [
+     {
+      "investigation_id": "e107c111-e3cf-48de-a5c0-fc7122335793",
+      "diagnostic_task_id": "e3f70058-448d-4067-b20e-01d83a53470c",
+      "evidence_id": "E002"
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 0.0
+}

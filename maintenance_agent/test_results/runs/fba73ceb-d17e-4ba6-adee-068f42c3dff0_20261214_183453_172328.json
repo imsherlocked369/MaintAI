@@ -1,0 +1,240 @@
+{
+ "investigation_id": "fba73ceb-d17e-4ba6-adee-068f42c3dff0",
+ "diagnostic_task_id": "f505b68b-3cfd-4ff8-b762-4eb3d8474b33",
+ "machine_id": 11,
+ "simulation_time": "2015-12-15 14:00:00",
+ "guard": false,
+ "summary": "Machine 11. Now: 2015-12-15 14:00. Deadline: 2015-12-16 14:00.\nFlagged parts: comp1. Not flagged: comp2, comp3, comp4.\nRecent error codes (last 24 hours): error1 x1, rising.",
+ "tool_calls": [
+  {
+   "tool": "get_inspection_procedure",
+   "input": {
+    "error_codes": [
+     "error1"
+    ]
+   },
+   "result": {
+    "likely_parts": [
+     "comp1"
+    ],
+    "unknown_codes": [],
+    "inspect": {
+     "hours": 1,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Check the part for wear and damage",
+      "Record what was found"
+     ]
+    },
+    "replace": {
+     "hours": 2,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Replace the part",
+      "Test run the machine",
+      "Record the replacement"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "get_maintenance_history",
+   "input": {},
+   "result": {
+    "comp1": "replaced 14 days ago",
+    "comp2": "replaced 89 days ago",
+    "comp3": "replaced 74 days ago",
+    "comp4": "replaced 29 days ago"
+   }
+  },
+  {
+   "tool": "get_existing_work_orders",
+   "input": {},
+   "result": []
+  },
+  {
+   "tool": "get_available_engineers",
+   "input": {},
+   "result": {
+    "now": "2015-12-15 14:00",
+    "deadline": "2015-12-16 14:00",
+    "engineers": [
+     {
+      "engineer": "E1",
+      "on_call": false,
+      "free": [
+       "2015-12-16 06:00 to 2015-12-16 14:00"
+      ]
+     },
+     {
+      "engineer": "E2",
+      "on_call": false,
+      "free": [
+       "2015-12-15 14:00 to 2015-12-15 22:00"
+      ]
+     },
+     {
+      "engineer": "E3",
+      "on_call": false,
+      "free": [
+       "2015-12-15 22:00 to 2015-12-16 06:00"
+      ]
+     },
+     {
+      "engineer": "E4",
+      "on_call": true,
+      "free": [
+       "2015-12-15 14:00 to 2015-12-16 14:00"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "check_schedule",
+   "input": {
+    "action": "inspect",
+    "parts": [
+     "comp1"
+    ],
+    "engineer": "E2",
+    "start": "2015-12-15 14:00"
+   },
+   "result": {
+    "ok": true,
+    "end": "2015-12-15 15:00",
+    "problems": [],
+    "warnings": []
+   }
+  },
+  {
+   "tool": "create_work_order_draft",
+   "input": {
+    "action": "inspect",
+    "parts": [
+     "comp1"
+    ],
+    "engineer": "E2",
+    "start": "2015-12-15 14:00",
+    "reason": "The flagged part comp1 was replaced 14 days ago, so it is unlikely to fail. An inspection is safer than a replacement."
+   },
+   "result": {
+    "ok": true,
+    "draft_id": 1,
+    "priority": "low",
+    "end": "2015-12-15 15:00",
+    "warnings": []
+   }
+  },
+  {
+   "tool": "check_schedule",
+   "input": {
+    "action": "replace",
+    "parts": [
+     "comp1"
+    ],
+    "engineer": "E2",
+    "start": "2015-12-15 14:00"
+   },
+   "result": {
+    "ok": true,
+    "end": "2015-12-15 16:00",
+    "problems": [],
+    "warnings": [
+     "comp1 was replaced only 14 days ago, consider inspecting first"
+    ]
+   }
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "status": "plan",
+    "reason": "comp1 was replaced 14 days ago, making failure unlikely, so inspection is preferred over replacement.",
+    "draft_id": 1,
+    "alt_action": "replace",
+    "alt_parts": [
+     "comp1"
+    ],
+    "alt_engineer": "E2",
+    "alt_start": "2015-12-15 14:00",
+    "alt_reason": "Replacement instead of inspection.",
+    "message": ""
+   },
+   "result": "answer received"
+  }
+ ],
+ "model": "jwwqblcgkizlhxjjbkcp",
+ "answer": {
+  "status": "plan",
+  "reason": "comp1 was replaced 14 days ago, making failure unlikely, so inspection is preferred over replacement.",
+  "draft_id": 1,
+  "alt_action": "replace",
+  "alt_parts": [
+   "comp1"
+  ],
+  "alt_engineer": "E2",
+  "alt_start": "2015-12-15 14:00",
+  "alt_reason": "Replacement instead of inspection.",
+  "message": ""
+ },
+ "checked": {
+  "status": "plan",
+  "reason": "comp1 was replaced 14 days ago, making failure unlikely, so inspection is preferred over replacement.",
+  "message": "",
+  "notes": [],
+  "recommended": {
+   "draft_id": 1,
+   "action": "inspect",
+   "parts": [
+    "comp1"
+   ],
+   "engineer": "E2",
+   "start": "2015-12-15 14:00",
+   "end": "2015-12-15 15:00",
+   "priority": "low",
+   "warnings": []
+  },
+  "alternative": {
+   "action": "replace",
+   "parts": [
+    "comp1"
+   ],
+   "engineer": "E2",
+   "start": "2015-12-15 14:00",
+   "end": "2015-12-15 16:00",
+   "reason": "Replacement instead of inspection.",
+   "priority": "medium",
+   "warnings": [
+    "comp1 was replaced only 14 days ago, consider inspecting first"
+   ]
+  }
+ },
+ "proposal": {
+  "actions": [
+   {
+    "action_id": "A001",
+    "component": "comp1",
+    "action": "inspect",
+    "priority": "low",
+    "evidence_refs": [
+     {
+      "investigation_id": "fba73ceb-d17e-4ba6-adee-068f42c3dff0",
+      "diagnostic_task_id": "f505b68b-3cfd-4ff8-b762-4eb3d8474b33",
+      "evidence_id": "E002"
+     },
+     {
+      "investigation_id": "fba73ceb-d17e-4ba6-adee-068f42c3dff0",
+      "diagnostic_task_id": "f505b68b-3cfd-4ff8-b762-4eb3d8474b33",
+      "evidence_id": "E006"
+     },
+     {
+      "investigation_id": "fba73ceb-d17e-4ba6-adee-068f42c3dff0",
+      "diagnostic_task_id": "f505b68b-3cfd-4ff8-b762-4eb3d8474b33",
+      "evidence_id": "E008"
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 17.6
+}

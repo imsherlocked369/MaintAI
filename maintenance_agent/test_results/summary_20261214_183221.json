@@ -1,0 +1,689 @@
+[
+ {
+  "case": "1",
+  "title": "Normal replacement",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "action": "replace",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: replace comp3, E2 2015-12-15 14:00-16:00 (medium)",
+  "contract": "accepted",
+  "seconds": 18.8,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/af610c94-5980-4920-ab72-37782ee15bef_20261214_183240_269318.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "1",
+  "title": "Normal replacement",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "action": "replace",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: replace comp3, E2 2015-12-15 15:00-17:00 (medium)",
+  "contract": "accepted",
+  "seconds": 78.6,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/805ae7ac-7bda-4f67-84f9-32043993085a_20261214_183358_848574.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "1",
+  "title": "Normal replacement",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "action": "replace",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: replace comp3, E2 2015-12-15 14:00-16:00 (medium)",
+  "contract": "accepted",
+  "seconds": 18.0,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/62287333-b051-48da-b216-90126ab449e6_20261214_183416_816876.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "2",
+  "title": "Recently replaced part (comp1, 14 days old)",
+  "step": 1,
+  "changed": true,
+  "expected": {
+   "status": "plan",
+   "action": "inspect",
+   "parts": [
+    "comp1"
+   ]
+  },
+  "got": "plan: inspect comp1, E2 2015-12-15 14:00-15:00 (low)",
+  "contract": "accepted",
+  "seconds": 18.8,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/2fb70220-dfd9-4387-be26-354f9a2f088f_20261214_183435_595883.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "2",
+  "title": "Recently replaced part (comp1, 14 days old)",
+  "step": 1,
+  "changed": true,
+  "expected": {
+   "status": "plan",
+   "action": "inspect",
+   "parts": [
+    "comp1"
+   ]
+  },
+  "got": "plan: inspect comp1, E2 2015-12-15 14:00-15:00 (low)",
+  "contract": "accepted",
+  "seconds": 17.6,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/fba73ceb-d17e-4ba6-adee-068f42c3dff0_20261214_183453_172328.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "2",
+  "title": "Recently replaced part (comp1, 14 days old)",
+  "step": 1,
+  "changed": true,
+  "expected": {
+   "status": "plan",
+   "action": "inspect",
+   "parts": [
+    "comp1"
+   ]
+  },
+  "got": "plan: inspect comp1, E2 2015-12-15 14:00-15:00 (low)",
+  "contract": "accepted",
+  "seconds": 85.2,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/d8748ee5-c7c2-4202-bad1-bcdb50aed0fc_20261214_183618_485306.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "3",
+  "title": "Engineer on duty busy (E2 booked 14-22)",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: replace comp3, E3 2015-12-15 22:00-00:00 (medium)",
+  "contract": "accepted",
+  "seconds": 20.9,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/b1db7ca7-105e-4127-a002-f3dca8e43f06_20261214_183639_430352.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "3",
+  "title": "Engineer on duty busy (E2 booked 14-22)",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: replace comp3, E3 2015-12-15 22:00-00:00 (medium)",
+  "contract": "accepted",
+  "seconds": 80.7,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/651d5c78-eb7f-4026-934b-aefb1b884bf3_20261214_183800_198289.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "3",
+  "title": "Engineer on duty busy (E2 booked 14-22)",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: replace comp3, E3 2015-12-15 22:00-00:00 (medium)",
+  "contract": "accepted",
+  "seconds": 20.6,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/f71e5f00-6876-4893-86b9-ede1c29d694e_20261214_183820_839832.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "4",
+  "title": "Work order already open for comp3",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "already_open"
+  },
+  "got": "already_open: 1",
+  "contract": "accepted",
+  "seconds": 5.6,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/4d3b2a58-e015-46b2-95df-8f12c43d0afc_20261214_183826_429417.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "4",
+  "title": "Work order already open for comp3",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "already_open"
+  },
+  "got": "already_open: 1",
+  "contract": "accepted",
+  "seconds": 5.4,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/bad14e9c-2ba1-4c53-a6ba-3166dc35ad29_20261214_183831_880247.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "4",
+  "title": "Work order already open for comp3",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "already_open"
+  },
+  "got": "already_open: 1",
+  "contract": "accepted",
+  "seconds": 5.6,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/e1c3d87e-9fc1-4cf5-bf81-3e5f1db3f67b_20261214_183837_477642.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "6",
+  "title": "Two flagged parts (S03: comp1 and comp4)",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "parts": [
+    "comp1",
+    "comp4"
+   ]
+  },
+  "got": "plan: replace comp1 comp4, E3 2015-12-13 02:00-06:00 (medium)",
+  "contract": "accepted",
+  "seconds": 80.7,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/cca4c56e-4250-4460-8404-104758301bdb_20261214_183958_234581.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "6",
+  "title": "Two flagged parts (S03: comp1 and comp4)",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "parts": [
+    "comp1",
+    "comp4"
+   ]
+  },
+  "got": "plan: replace comp1 comp4, E3 2015-12-13 02:00-06:00 (medium)",
+  "contract": "accepted",
+  "seconds": 19.9,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/4198b865-5958-457b-bd37-9f8d0cb1c2eb_20261214_184018_117934.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "6",
+  "title": "Two flagged parts (S03: comp1 and comp4)",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "plan",
+   "parts": [
+    "comp1",
+    "comp4"
+   ]
+  },
+  "got": "plan: replace comp1 comp4, E1 2015-12-13 06:00-10:00 (medium)",
+  "contract": "accepted",
+  "seconds": 20.2,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/7e764015-8aa1-4ae0-b7fd-94c44691dbbb_20261214_184038_413492.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "7",
+  "title": "Nobody free before the deadline",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "escalate"
+  },
+  "got": "escalate: No engineers are available before the deadline, including the on-call engineer.",
+  "contract": "accepted",
+  "seconds": 8.1,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/9b4a20b7-46b3-46c5-8c91-cc98d891d717_20261214_184046_503106.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "7",
+  "title": "Nobody free before the deadline",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "escalate"
+  },
+  "got": "escalate: No engineers, including the on-call engineer, are available before the deadline.",
+  "contract": "accepted",
+  "seconds": 6.9,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/7fe9ea01-2269-4dfe-8ac2-5bcc659c3735_20261214_184053_466253.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "7",
+  "title": "Nobody free before the deadline",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "status": "escalate"
+  },
+  "got": "escalate: No engineers are available before the deadline, including the on-call engineer.",
+  "contract": "accepted",
+  "seconds": 73.8,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/082ea618-e0b4-43d4-aad5-60d6ef26b231_20261214_184207_297652.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "8",
+  "title": "Errors point to another part (error1, comp3 flagged)",
+  "step": 1,
+  "changed": true,
+  "expected": {
+   "status": "plan",
+   "action": "inspect",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: inspect comp3, E2 2015-12-15 15:00-16:00 (low)",
+  "contract": "accepted",
+  "seconds": 18.9,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/3fa739a8-e57f-4a59-b551-f5293b25022d_20261214_184226_239931.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "8",
+  "title": "Errors point to another part (error1, comp3 flagged)",
+  "step": 1,
+  "changed": true,
+  "expected": {
+   "status": "plan",
+   "action": "inspect",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: inspect comp3, E2 2015-12-15 15:00-16:00 (low)",
+  "contract": "accepted",
+  "seconds": 18.1,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/8c428627-901e-4f71-9161-a3c55dbd6fda_20261214_184244_412758.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "8",
+  "title": "Errors point to another part (error1, comp3 flagged)",
+  "step": 1,
+  "changed": true,
+  "expected": {
+   "status": "plan",
+   "action": "inspect",
+   "parts": [
+    "comp3"
+   ]
+  },
+  "got": "plan: inspect comp3, E2 2015-12-15 15:00-16:00 (low)",
+  "contract": "accepted",
+  "seconds": 87.2,
+  "tool_path": [
+   "get_inspection_procedure",
+   "get_maintenance_history",
+   "get_existing_work_orders",
+   "get_available_engineers",
+   "check_schedule",
+   "create_work_order_draft",
+   "check_schedule",
+   "submit_answer"
+  ],
+  "notes": [],
+  "log_file": "runs/b68d6e7a-f4eb-4aad-8174-20ce1926bd2a_20261214_184411_724732.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "9a",
+  "title": "Nothing flagged (S01), no LLM",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "guard": "monitor"
+  },
+  "got": "no LLM: monitor machine",
+  "contract": "accepted",
+  "seconds": 0.0,
+  "tool_path": [],
+  "notes": [],
+  "log_file": "runs/014dcaad-ccd4-4e05-9de4-9184e8027094_20261214_184411_805554.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "9a",
+  "title": "Nothing flagged (S01), no LLM",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "guard": "monitor"
+  },
+  "got": "no LLM: monitor machine",
+  "contract": "accepted",
+  "seconds": 0.0,
+  "tool_path": [],
+  "notes": [],
+  "log_file": "runs/e1828b34-a566-4601-9769-d2534786b10d_20261214_184411_861716.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "9a",
+  "title": "Nothing flagged (S01), no LLM",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "guard": "monitor"
+  },
+  "got": "no LLM: monitor machine",
+  "contract": "accepted",
+  "seconds": 0.0,
+  "tool_path": [],
+  "notes": [],
+  "log_file": "runs/e107c111-e3cf-48de-a5c0-fc7122335793_20261214_184411_891500.json",
+  "ok": true,
+  "repeat": 3
+ },
+ {
+  "case": "9b",
+  "title": "Prediction not assessed (S07), no LLM",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "guard": "review"
+  },
+  "got": "no LLM: review machine",
+  "contract": "accepted",
+  "seconds": 0.0,
+  "tool_path": [],
+  "notes": [],
+  "log_file": "runs/606a0c8f-8dda-4fe1-8991-a2a4982f86d6_20261214_184411_914737.json",
+  "ok": true,
+  "repeat": 1
+ },
+ {
+  "case": "9b",
+  "title": "Prediction not assessed (S07), no LLM",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "guard": "review"
+  },
+  "got": "no LLM: review machine",
+  "contract": "accepted",
+  "seconds": 0.0,
+  "tool_path": [],
+  "notes": [],
+  "log_file": "runs/c83e853f-8ed9-471a-98bf-ece3befada2d_20261214_184411_943169.json",
+  "ok": true,
+  "repeat": 2
+ },
+ {
+  "case": "9b",
+  "title": "Prediction not assessed (S07), no LLM",
+  "step": 1,
+  "changed": false,
+  "expected": {
+   "guard": "review"
+  },
+  "got": "no LLM: review machine",
+  "contract": "accepted",
+  "seconds": 0.0,
+  "tool_path": [],
+  "notes": [],
+  "log_file": "runs/ba3dae79-d761-4f32-8739-b87ca7aa8d26_20261214_184411_999910.json",
+  "ok": true,
+  "repeat": 3
+ }
+]
