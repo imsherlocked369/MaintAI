@@ -1,0 +1,7 @@
+# Native framework Diagnostic Agent and compatibility tools.
+# Install alongside diagnostic_agent/requirements.txt in an isolated environment.
+agent-framework-core==1.27.0
+agent-framework-openai==1.18.2
+openai==3.65.0
+python-dotenv==1.2.4
+pytest==9.2.0

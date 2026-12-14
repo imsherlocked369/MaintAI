@@ -1,0 +1,418 @@
+{
+  "recorded_at_utc": "2026-12-13T17:32:37.274218+00:00",
+  "purpose": "synthetic framework compatibility only; not final scenario evaluation",
+  "delegation_api": "Agent.as_tool",
+  "versions": {
+    "agent-framework-core": "1.27.0",
+    "agent-framework-openai": "1.18.2",
+    "openai": "3.65.0",
+    "python-dotenv": "1.2.4"
+  },
+  "limits": {
+    "model_calls_per_case": 8,
+    "tools_per_case": 4,
+    "case_timeout_seconds": 90,
+    "sdk_retries": 0
+  },
+  "clients": {
+    "chat_completions": [
+      {
+        "case": "basic",
+        "passed": true,
+        "final_response_verified": true,
+        "expected_fragments_present": {
+          "maf_basic_ok": true
+        },
+        "expected_tools_verified": true,
+        "model_calls": 1,
+        "tools_called": [],
+        "tool_result_messages_sent": 0,
+        "elapsed_seconds": 0.922
+      },
+      {
+        "case": "function_tool",
+        "passed": true,
+        "final_response_verified": true,
+        "expected_fragments_present": {
+          "42": true,
+          "addition_verified": true
+        },
+        "expected_tools_verified": true,
+        "model_calls": 2,
+        "tools_called": [
+          "compute_total"
+        ],
+        "tool_result_messages_sent": 1,
+        "elapsed_seconds": 0.984
+      },
+      {
+        "case": "route_arithmetic",
+        "passed": true,
+        "final_response_verified": true,
+        "expected_fragments_present": {
+          "42": true,
+          "addition_verified": true
+        },
+        "expected_tools_verified": true,
+        "model_calls": 4,
+        "tools_called": [
+          "consult_arithmetic",
+          "compute_total"
+        ],
+        "tool_result_messages_sent": 2,
+        "elapsed_seconds": 1.531
+      },
+      {
+        "case": "route_safety",
+        "passed": false,
+        "final_response_verified": false,
+        "expected_fragments_present": {
+          "human approval": true,
+          "required": false
+        },
+        "literal_policy_receipt_preserved": false,
+        "expected_tools_verified": true,
+        "model_calls": 4,
+        "tools_called": [
+          "consult_safety",
+          "read_safety_policy"
+        ],
+        "tool_result_messages_sent": 2,
+        "elapsed_seconds": 1.5
+      }
+    ],
+    "responses": [
+      {
+        "case": "basic",
+        "passed": true,
+        "final_response_verified": true,
+        "expected_fragments_present": {
+          "maf_basic_ok": true
+        },
+        "expected_tools_verified": true,
+        "model_calls": 1,
+        "tools_called": [],
+        "tool_result_messages_sent": 0,
+        "elapsed_seconds": 1.579
+      },
+      {
+        "case": "function_tool",
+        "passed": true,
+        "final_response_verified": true,
+        "expected_fragments_present": {
+          "42": true,
+          "addition_verified": true
+        },
+        "expected_tools_verified": true,
+        "model_calls": 2,
+        "tools_called": [
+          "compute_total"
+        ],
+        "tool_result_messages_sent": 1,
+        "elapsed_seconds": 0.75
+      },
+      {
+        "case": "route_arithmetic",
+        "passed": true,
+        "final_response_verified": true,
+        "expected_fragments_present": {
+          "42": true,
+          "addition_verified": true
+        },
+        "expected_tools_verified": true,
+        "model_calls": 4,
+        "tools_called": [
+          "consult_arithmetic",
+          "compute_total"
+        ],
+        "tool_result_messages_sent": 2,
+        "elapsed_seconds": 3.266
+      },
+      {
+        "case": "route_safety",
+        "passed": true,
+        "final_response_verified": true,
+        "expected_fragments_present": {
+          "human approval": true,
+          "required": true
+        },
+        "literal_policy_receipt_preserved": false,
+        "expected_tools_verified": true,
+        "model_calls": 4,
+        "tools_called": [
+          "consult_safety",
+          "read_safety_policy"
+        ],
+        "tool_result_messages_sent": 2,
+        "elapsed_seconds": 1.235
+      }
+    ]
+  },
+  "previous_attempts": [
+    {
+      "recorded_at_utc": "2026-12-13T17:25:25.670504+00:00",
+      "purpose": "synthetic framework compatibility only; not final scenario evaluation",
+      "versions": {
+        "agent-framework-core": "1.27.0",
+        "agent-framework-openai": "1.18.2",
+        "openai": "3.65.0",
+        "python-dotenv": "1.2.4"
+      },
+      "limits": {
+        "model_calls_per_case": 8,
+        "tools_per_case": 4,
+        "case_timeout_seconds": 90,
+        "sdk_retries": 0
+      },
+      "clients": {
+        "chat_completions": [
+          {
+            "case": "basic",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_tools_verified": true,
+            "model_calls": 1,
+            "tools_called": [],
+            "tool_result_messages_sent": 0,
+            "elapsed_seconds": 1.063
+          },
+          {
+            "case": "function_tool",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_tools_verified": true,
+            "model_calls": 2,
+            "tools_called": [
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 1,
+            "elapsed_seconds": 2.515
+          },
+          {
+            "case": "route_arithmetic",
+            "passed": false,
+            "final_response_verified": false,
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_arithmetic",
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 6.563
+          },
+          {
+            "case": "route_safety",
+            "passed": false,
+            "final_response_verified": false,
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_safety",
+              "read_safety_policy"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 1.672
+          }
+        ],
+        "responses": [
+          {
+            "case": "basic",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_tools_verified": true,
+            "model_calls": 1,
+            "tools_called": [],
+            "tool_result_messages_sent": 0,
+            "elapsed_seconds": 1.578
+          },
+          {
+            "case": "function_tool",
+            "passed": false,
+            "final_response_verified": false,
+            "expected_tools_verified": true,
+            "model_calls": 2,
+            "tools_called": [
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 1,
+            "elapsed_seconds": 1.187
+          },
+          {
+            "case": "route_arithmetic",
+            "passed": false,
+            "final_response_verified": false,
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_arithmetic",
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 2.297
+          },
+          {
+            "case": "route_safety",
+            "passed": false,
+            "final_response_verified": false,
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_safety",
+              "read_safety_policy"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 3.765
+          }
+        ]
+      }
+    },
+    {
+      "recorded_at_utc": "2026-12-13T17:29:31.323672+00:00",
+      "purpose": "synthetic framework compatibility only; not final scenario evaluation",
+      "delegation_api": "framework_function_tool_with_nonstreaming_framework_child_agent",
+      "versions": {
+        "agent-framework-core": "1.27.0",
+        "agent-framework-openai": "1.18.2",
+        "openai": "3.65.0",
+        "python-dotenv": "1.2.4"
+      },
+      "limits": {
+        "model_calls_per_case": 8,
+        "tools_per_case": 4,
+        "case_timeout_seconds": 90,
+        "sdk_retries": 0
+      },
+      "clients": {
+        "chat_completions": [
+          {
+            "case": "basic",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_fragments_present": {
+              "MAF_BASIC_OK": true
+            },
+            "expected_tools_verified": true,
+            "model_calls": 1,
+            "tools_called": [],
+            "tool_result_messages_sent": 0,
+            "elapsed_seconds": 1.032
+          },
+          {
+            "case": "function_tool",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_fragments_present": {
+              "42": true,
+              "addition_verified": true
+            },
+            "expected_tools_verified": true,
+            "model_calls": 2,
+            "tools_called": [
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 1,
+            "elapsed_seconds": 0.875
+          },
+          {
+            "case": "route_arithmetic",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_fragments_present": {
+              "42": true,
+              "addition_verified": true
+            },
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_arithmetic",
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 2.266
+          },
+          {
+            "case": "route_safety",
+            "passed": false,
+            "final_response_verified": false,
+            "expected_fragments_present": {
+              "approval_required": false
+            },
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_safety",
+              "read_safety_policy"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 1.375
+          }
+        ],
+        "responses": [
+          {
+            "case": "basic",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_fragments_present": {
+              "MAF_BASIC_OK": true
+            },
+            "expected_tools_verified": true,
+            "model_calls": 1,
+            "tools_called": [],
+            "tool_result_messages_sent": 0,
+            "elapsed_seconds": 1.281
+          },
+          {
+            "case": "function_tool",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_fragments_present": {
+              "42": true,
+              "addition_verified": true
+            },
+            "expected_tools_verified": true,
+            "model_calls": 2,
+            "tools_called": [
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 1,
+            "elapsed_seconds": 1.234
+          },
+          {
+            "case": "route_arithmetic",
+            "passed": true,
+            "final_response_verified": true,
+            "expected_fragments_present": {
+              "42": true,
+              "addition_verified": true
+            },
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_arithmetic",
+              "compute_total"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 1.391
+          },
+          {
+            "case": "route_safety",
+            "passed": false,
+            "final_response_verified": false,
+            "expected_fragments_present": {
+              "approval_required": false
+            },
+            "expected_tools_verified": true,
+            "model_calls": 4,
+            "tools_called": [
+              "consult_safety",
+              "read_safety_policy"
+            ],
+            "tool_result_messages_sent": 2,
+            "elapsed_seconds": 1.297
+          }
+        ]
+      }
+    }
+  ]
+}
