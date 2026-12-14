@@ -164,9 +164,11 @@ class MaintenanceTools:
         return hour_set
 
     def open_orders(self):
+        # only orders that end after as_of, since a job whose slot has passed is done or expired
         rows = self.db.execute(f'''SELECT id, parts, action, engineer, start, end, status FROM work_orders
-                                   WHERE machine_id = ? AND case_id != ? AND status IN {OPEN_STATUSES}''',
-                               (self.machine_id, self.case_id))
+                                   WHERE machine_id = ? AND case_id != ? AND status IN {OPEN_STATUSES}
+                                   AND end > ?''',
+                               (self.machine_id, self.case_id, f'{self.as_of:%Y-%m-%d %H:%M}'))
         return [{'id': row[0], 'parts': row[1].split(), 'action': row[2], 'engineer': row[3],
                  'start': row[4], 'end': row[5], 'status': row[6]} for row in rows]
 
@@ -366,6 +368,11 @@ if __name__ == '__main__':
     for name, check in refused_dic.items():
         print(f'{name}: {check["problems"]}')
         assert not check['ok']
+
+    ## A case two days later: the draft of case 1 ended on 15 Dec, so it no longer blocks comp3
+    later_tools = MaintenanceTools(dict(case, case_id=3, as_of='2015-12-17 14:00'), db)
+    assert later_tools.get_existing_work_orders() == []
+    assert later_tools.check_schedule('inspect', ['comp3'], 'E2', '2015-12-17 14:00')['ok']
 
     ## Warnings and priorities, in a fresh toolbox of case 1 so the tool-call limit is not reached
     more_tools = MaintenanceTools(case, db)

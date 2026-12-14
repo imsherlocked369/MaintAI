@@ -182,7 +182,7 @@ However, three runs per case are few, and the cases are small. Moreover, the age
 
 - The engineers and the steps of the procedures are made up, and spare parts are left out. Hence, the plans show how the agent works, not how a real factory would plan its maintenance.
 - The agent has been run with the Supervisor only once, on DEV02 with the Diagnostic agent's stored result, so a run of all three agents is still missing.
-- Approving or rejecting a plan in Shared Memory does not change the status of its work order. Therefore, the draft of a rejected plan still blocks the engineer and the part in later cases.
+- Approving or rejecting a plan in Shared Memory does not change the status of its work order. Therefore, the draft of a rejected plan still blocks the engineer and the part until its time slot has passed.
 - After a rejection, the agent does not get the human's reason, since the decision has no field for it, so a new plan cannot take it into account.
 - Jobs start on the hour, like the times in the dataset, and take a fixed time per part.
 - The tests cover 9 cases with three runs each, and only Gemma 4 31B was used. Another model may follow the instructions differently.
