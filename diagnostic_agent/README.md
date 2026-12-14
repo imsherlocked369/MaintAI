@@ -10,12 +10,16 @@ predictive maintenance decision support using historical synthetic machine data.
 
 - Completed: preprocessing, exploratory analysis, feature engineering, Random
   Forest training, and the ablation study.
-- Implemented: the standalone Diagnostic Agent, its eight diagnostic tools and
-  original Tool Gateway, structured reporting, report validation, and evidence
-  compression.
+- Primary implementation: native Microsoft Agent Framework Diagnostic Agent
+  using the Responses API and autonomous framework-managed function tools.
+- Retained baseline: original standalone custom Chat Completions/ReAct agent and
+  its legacy framework adapter.
+- Implemented: eight diagnostic tools, original Tool Gateway, structured reporting,
+  report validation, evidence compression, and root-level Shared Memory/contracts.
 - Evaluated: standalone diagnostic scenarios under the criteria described below.
-- Pending implementation: Supervisor Agent, shared memory, and Maintenance Agent.
-- Pending: multi-agent orchestration and integration.
+- Verified: framework compatibility and native validated delegation boundary.
+- Pending implementation: production Supervisor Agent and Maintenance Agent.
+- Pending: complete hierarchical multi-agent orchestration and application.
 
 The Diagnostic Agent gathers evidence within a trusted machine/time context,
 checks data availability, selects eligible prediction models, investigates
@@ -30,38 +34,53 @@ time access, enforces execution budgets, and records tool history.
 
 ## Installation
 
-Clone the repository and create the Python environment:
+Clone the repository and create an isolated Python 3.11 environment from its root:
 
-~~~cmd
+~~~powershell
 git clone https://github.com/imsherlocked369/MaintAI.git
 cd MaintAI
-cd diagnostic_agent
-conda create -n maintai python=3.11.18 -y
-conda activate maintai
-python -m pip install -r requirements.txt
-python -B -m pip check
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r diagnostic_agent/requirements.txt -r requirements-framework.txt
+.\.venv\Scripts\python.exe -B -m pip check
 ~~~
 
 The development environment uses Python 3.11.18. Keep the pinned dependency
-versions in `requirements.txt` when loading the supplied trained models.
+versions in this component's `requirements.txt` when loading the supplied trained
+models. The verified framework pins in root `requirements-framework.txt` are
+`agent-framework-core==1.27.0`, `agent-framework-openai==1.18.2` and
+`openai==3.65.0`. Preserve an existing `maintai` Conda environment; framework
+development uses the separate ignored `.venv`.
 
-Run the commands below from this `diagnostic_agent/` directory. Its datasets,
-models, configuration, fixtures, and results remain relative to this component.
+Unless stated otherwise, run the new framework commands from the MaintAI root.
+Datasets, models, configuration, fixtures and results remain relative to this component.
 The local `.env` belongs here, not at the MaintAI repository root.
 
 ## Integration from the repository root
 
-Use the canonical package name for future Supervisor integration:
+Use these canonical package imports for future Supervisor integration:
 
 ~~~python
-from diagnostic_agent.agents.diagnostic_agent import DiagnosticAgent
+from diagnostic_agent.agents.framework_agent import FrameworkDiagnosticAgent
+from orchestration import SharedMemory
+from orchestration.native_diagnostic import build_native_diagnostic_tool
 ~~~
 
-From the MaintAI root, the development runner can also be executed as a module:
+`FrameworkDiagnosticAgent.investigate()` is asynchronous and returns the compatible
+investigation envelope. The no-argument native delegation tool binds trusted
+context, builds and validates the report, updates authoritative Shared Memory and
+returns only curated structured findings. See the
+[native milestone report](../docs/native_diagnostic_agent.md) and
+[communication contract](../docs/agent_communication_contract.md).
 
-~~~cmd
-python -B -m diagnostic_agent.evaluation.run_diagnostic_scenarios --scenario DEV02
+Run the three offline suites from the repository root:
+
+~~~powershell
+.\.venv\Scripts\python.exe -B -m pytest tests/test_shared_memory.py tests/test_framework_integration.py tests/test_native_diagnostic_agent.py -v
 ~~~
+
+The standalone baseline remains available through
+`from diagnostic_agent.agents.diagnostic_agent import DiagnosticAgent`, with
+`orchestration.framework_diagnostic.build_diagnostic_tool` as its fallback adapter.
 
 The component uses Python namespace packages, so no additional package install
 or import alias is required when running from the repository root. Direct test
@@ -73,20 +92,26 @@ top-level `agents`, `tools`, or `config` modules.
 
 For a new local setup, copy the credential-free example:
 
-~~~cmd
-if not exist .env copy .env.example .env
+~~~powershell
+# From the MaintAI repository root; preserve an existing .env.
+if (-not (Test-Path diagnostic_agent/.env)) {
+    Copy-Item diagnostic_agent/.env.example diagnostic_agent/.env
+}
 ~~~
 
 If `.env` already exists, preserve its working values. Set `LEHMUS_API_KEY`,
 `LEHMUS_BASE_URL`, and `LEHMUS_MODEL` to your provider's current credentials,
 OpenAI-compatible API base URL, and model ID. Never commit `.env`.
 
-`config/llm_config.py` loads the project-root `.env` independently of the working
-directory. Values in that file override process environment values; deployments
+The native implementation and baseline `config/llm_config.py` load this
+component's `.env` independently of the working directory. Values in that file
+override process environment values; deployments
 without the file can provide the same environment variables directly. The client
-uses the installed OpenAI SDK's timeout and retry defaults. The Diagnostic Agent
-uses Chat Completions tool calling. University network or VPN access may be
-required for the configured provider.
+uses the installed OpenAI SDK's timeout and retry defaults for the baseline.
+The native implementation uses Responses, zero SDK retries, a request timeout of
+at most 30 seconds and a default 180-second investigation deadline. It disables
+parallel diagnostic tool execution and enforces model/tool budgets. University
+network or VPN access may be required for the configured provider.
 
 ## Models, schemas, and local data
 
@@ -142,17 +167,22 @@ files. Historical results, manifests, schemas, and test fixtures should stay at
 their existing paths.
 
 Dataset reference: [Microsoft's predictive-maintenance sample files](https://github.com/microsoft/sqlworkshops/tree/master/SQLServerAndAzureMachineLearning/ML%20Services%20for%20SQL%20Server/data).
-The acquisition source and license provenance of the local dataset copy have
-not been recorded in this project. Confirm applicable terms and attribution for
+The upstream repository's [MIT license](https://github.com/microsoft/sqlworkshops/blob/master/LICENSE)
+does not establish the acquisition source or applicable terms for this local copy.
+Its acquisition source and license provenance have not been recorded in this
+project. Confirm applicable terms and attribution for
 that copy and derived artifacts, including trained models, stored predictions,
 and result-derived data, before public redistribution. Upload eligibility does
-not establish redistribution rights.
+not establish redistribution rights. These are previously published artifacts;
+this implementation update adds no datasets, model binaries, stored predictions
+or raw development evidence.
 
 ## Repository structure
 
 ~~~text
 MaintAI/diagnostic_agent/
-  agents/                   # diagnostic agent, prompt, definitions, reports,
+  agents/                   # native framework agent, standalone baseline,
+                            # prompt, definitions, reports,
                             # validator, and evidence compression
   config/                   # LLM configuration
   tools/                    # original gateway and diagnostic tool modules
@@ -172,17 +202,18 @@ MaintAI/diagnostic_agent/
   README.md
 ~~~
 
-### Planned integration layout
+### Root integration layout
 
 The teammate's project plan (v1.1) also proposes:
 
 - `orchestration/` for shared state, delegation, and execution limits.
 - `main.py` as the system entry point.
 
-These integration names remain open for discussion at the MaintAI repository
-root, alongside the planned `supervisor_agent/` and `maintenance_agent/`
-components. None is implemented in this checkout; add a proposed directory when
-its first file is introduced. The structure above describes this component.
+The root `orchestration/` now contains Shared Memory, explicit communication
+contracts and native/legacy Diagnostic adapters. It is the authoritative state
+service, not a second LLM memory store. `main.py`, `supervisor_agent/` and
+`maintenance_agent/` remain planned; no production implementation exists yet.
+The structure above describes the Diagnostic component.
 
 Internal configuration, recovery, and cleanup reviews remain local and ignored.
 Internal tooling checkpoint refs are private development metadata. Any eventual
@@ -191,7 +222,22 @@ tooling refs or their dataset-containing objects.
 
 ## Evaluation results and verification
 
-These are previously recorded results, not tests rerun during repository cleanup:
+Recorded native/framework results (2026-12-13):
+
+| Verification | Recorded result |
+| --- | --- |
+| Offline Shared Memory/framework/native regression suite | 132 passed, 0 failed, 0 skipped |
+| Framework Responses compatibility | 4/4 probes passed, including both delegation routes |
+| Native DEV01 no-flag development case | completed; 4 successful tools; 97 validation checks passed; ready handoff |
+| Native DEV02 single-flag development case | completed; comp3 flagged; 8 successful tools; 129 validation checks passed; ready handoff |
+| Native trusted context / independent deterministic predictions | Passed for both cases; Shared Memory accepted both |
+
+The native agent selected different tool sequences for the two findings. Raw
+results are preserved locally under ignored `results/native_framework_development/`.
+Two development cases do not establish general reliability. See the milestone
+report for exact sequences, validation and cancellation limitations.
+
+Historical standalone baseline results, separate from native verification:
 
 | Verification | Recorded result | Configuration / date |
 | --- | --- | --- |
@@ -207,8 +253,9 @@ The updated LLM also passed API connectivity and a Chat Completions tool-call
 round trip. The DEV02 pass is a smoke test; it does not establish that the
 historical 12 reserved passes generalize to the updated LLM.
 
-With the required local data and API configuration present, the basic live checks
-and a development scenario can be run with:
+The following legacy commands require local data/API configuration and run from
+this `diagnostic_agent/` directory. They contact the LLM; they are not part of
+the offline regression command above:
 
 ~~~cmd
 python -B tests\test_llm_connection.py

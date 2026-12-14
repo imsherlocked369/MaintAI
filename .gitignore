@@ -82,3 +82,6 @@ dist/
 
 # Local restructuring verification artifacts
 /diagnostic_agent/results/restructuring_verification/
+
+# Private native-framework development evidence (separate from historical runs)
+/diagnostic_agent/results/native_framework_development/
