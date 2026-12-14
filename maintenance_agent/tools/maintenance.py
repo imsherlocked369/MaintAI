@@ -296,7 +296,7 @@ class MaintenanceTools:
     # always allowed, also past the tool-call limit, so the agent can still finish
     def submit_answer(
             self,
-            status: Annotated[Literal['plan', 'need_info', 'already_open', 'escalate'],
+            status: Annotated[Literal['plan', 'already_open', 'escalate'],
                               Field(description='plan when the recommended plan was saved as a work order')],
             reason: Annotated[str, Field(description='why this answer, in one or two sentences, '
                                                      'including why any warning is acceptable')],
@@ -307,8 +307,8 @@ class MaintenanceTools:
             alt_engineer: Annotated[str | None, Field(description='the engineer of the alternative')] = None,
             alt_start: Annotated[str | None, Field(description='the start of the alternative, on the hour')] = None,
             alt_reason: Annotated[str | None, Field(description='why the alternative, in one sentence')] = None,
-            message: Annotated[str, Field(description='the question for need_info, the work order id for '
-                                                      'already_open, or the reason for escalate')] = '') -> str:
+            message: Annotated[str, Field(description='the work order id for already_open, '
+                                                      'or the reason for escalate')] = '') -> str:
         """Submits your final answer. Call it once, at the end."""
         self.answer = {'status': status, 'reason': reason, 'draft_id': draft_id, 'alt_action': alt_action,
                        'alt_parts': alt_parts, 'alt_engineer': alt_engineer, 'alt_start': alt_start,

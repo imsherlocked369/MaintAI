@@ -48,11 +48,11 @@ Guidelines:
 - Replace a flagged part when it is older than 30 days and the errors point to the same part.
 - Inspect when the errors point to a different part or there are no errors, because the flag is then less certain. Say so in the reason.
 - When there is no time for a replacement, inspect now and recommend a replacement later.
-- A part replaced less than 30 days ago rarely fails, so the alert may be wrong. If no new diagnosis has been requested yet, submit need_info and ask for one. Otherwise inspect.
+- A part replaced less than 30 days ago rarely fails, so the alert may be wrong. Inspect it rather than replace it, and say so in the reason.
 - When the engineer on duty is busy, wait for the next shift if it still starts in time. Call in the on-call engineer only when waiting would be too late, because a call-out is expensive.
 - When a work order is already open for a flagged part, do not plan a second one. Submit already_open with the work order's id in the message.
 - When no engineer is free before the deadline, the on-call engineer included, submit escalate and explain why in the message.
-- When guidelines conflict, choose the option that needs less certainty: ask for a new diagnosis or inspect rather than replace, and escalate rather than guess.
+- When guidelines conflict, choose the option that needs less certainty: inspect rather than replace, and escalate rather than guess.
 
 Rules:
 - Take every fact from your tools or the case. Never guess a number, time or engineer, because the engineer acts on your proposal.
@@ -99,16 +99,7 @@ def guard(view):
     return None
 
 
-def diagnosis_requested(investigation_id):
-    """True when an earlier run for this investigation asked for a new diagnosis, so it is asked only once."""
-    for path in RUNS_DIR.glob(f'{investigation_id}_*.json'):
-        with open(path) as file:
-            if (json.load(file).get('answer') or {}).get('status') == 'need_info':
-                return True
-    return False
-
-
-def summarize_view(view, new_diagnosis_requested):
+def summarize_view(view):
     """The case for the toolbox, a short summary for the prompt and the evidence references."""
     findings = view['validated_findings']
     prediction = findings.get('prediction', {})
@@ -135,8 +126,7 @@ def summarize_view(view, new_diagnosis_requested):
         f'Machine {case["machine_id"]}. Now: {case["as_of"]}. '
         f'Deadline: {as_of + timedelta(hours=HORIZON_HOURS):%Y-%m-%d %H:%M}.',
         f'Flagged parts: {", ".join(flagged_list)}. Not flagged: {", ".join(other_list) or "none"}.',
-        error_line,
-        f'New diagnosis already requested for this case: {"yes" if new_diagnosis_requested else "no"}.'])
+        error_line])
     ref_dic = {name: evidence_refs(findings.get(name, {}))
                for name in ('data_quality', 'prediction', 'error_history', 'maintenance_history')}
     return case, summary, ref_dic
@@ -148,8 +138,9 @@ def make_client():
     missing_list = [name for name in ('LEHMUS_API_KEY', 'LEHMUS_BASE_URL', 'LEHMUS_MODEL') if not os.getenv(name)]
     if missing_list:
         raise RuntimeError(f'missing in maintenance_agent/.env: {", ".join(missing_list)}')
+    # one retry, since about 1 in 8 requests stalled in the tests and a retry usually worked
     sdk = AsyncOpenAI(api_key=os.environ['LEHMUS_API_KEY'], base_url=os.environ['LEHMUS_BASE_URL'],
-                      timeout=REQUEST_TIMEOUT, max_retries=0)
+                      timeout=REQUEST_TIMEOUT, max_retries=1)
     client = OpenAIChatClient(async_client=sdk, model=os.environ['LEHMUS_MODEL'])
     # one tool at a time, in the model's order, since the tools share one SQLite connection
     client.function_invocation_configuration['allow_concurrent_invocation'] = False
@@ -228,9 +219,6 @@ def to_proposal(checked, case, ref_dic):
         plan_refs = base_list + ref_dic['error_history'] + ref_dic['maintenance_history']
         for part in checked['recommended']['parts']:
             add(part, checked['recommended']['action'], checked['recommended']['priority'], plan_refs)
-    elif checked['status'] == 'need_info':
-        for part in case['flagged_parts']:
-            add(part, 'collect_data', 'medium', base_list + ref_dic['error_history'])
     elif checked['status'] == 'already_open':
         for part in case['flagged_parts']:
             add(part, 'monitor', 'low', base_list)
@@ -239,6 +227,15 @@ def to_proposal(checked, case, ref_dic):
     return {'actions': action_list}
 
 ################ Entry point ################
+
+def error_types(error):
+    """The types of an error and its causes, e.g. 'ChatClientException < APITimeoutError'; no messages, so no key."""
+    type_list = []
+    while error is not None and len(type_list) < 6:
+        type_list.append(type(error).__name__)
+        error = error.__cause__ or error.__context__
+    return ' < '.join(type_list)
+
 
 def save_log(log_dic):
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
@@ -257,7 +254,7 @@ async def run_case(view, db_path=DB_PATH):
         proposal = guard(view)
         log_dic['guard'] = proposal is not None
         if proposal is None:
-            case, summary, ref_dic = summarize_view(view, diagnosis_requested(view['investigation_id']))
+            case, summary, ref_dic = summarize_view(view)
             if db_path != ':memory:':
                 Path(db_path).parent.mkdir(parents=True, exist_ok=True)
             tools = MaintenanceTools(case, open_db(db_path))
@@ -273,7 +270,7 @@ async def run_case(view, db_path=DB_PATH):
         log_dic['proposal'] = proposal
         return proposal, log_dic
     except Exception as error:
-        log_dic['error'] = type(error).__name__  # only the type, so no key or message reaches the log
+        log_dic['error'] = error_types(error)
         raise
     finally:
         log_dic['seconds'] = round(time.perf_counter() - start_time, 1)
