@@ -12,7 +12,6 @@ from pathlib import Path
 
 HORIZON_HOURS = 24  # the prediction looks one day ahead, so a job has to finish by as_of + 24 h
 NEW_PART_DAYS = 30  # only 13 of 761 failures came within 30 days of a replacement
-HIGH_RISK = 0.9  # shortcut: placeholder, to be set once the prediction model exists
 TIME_FORMAT = '%Y-%m-%d %H:%M'
 OPEN_STATUSES = ('draft', 'approved')  # these block the engineer's time and the part
 DATA_DIR = Path(__file__).resolve().parent.parent / 'data'
@@ -67,11 +66,12 @@ def insert_work_order(db, order):
 
 ################ Priority ################
 
-def get_priority(risk, action, on_call, part_is_new, errors_unclear):
+def get_priority(action, on_call, part_is_new, errors_mismatch):
     """High, medium or low, by the rule in the plan, so the same facts always give the same priority."""
-    if risk >= HIGH_RISK or on_call:
+    # no risk score here, since the model's scores are not calibrated and each part has its own threshold
+    if on_call:
         return 'high'
-    if action == 'inspect' and (part_is_new or errors_unclear):
+    if action == 'inspect' and (part_is_new or errors_mismatch):
         return 'low'
     return 'medium'
 
@@ -256,9 +256,9 @@ class MaintenanceTools:
 
         age_dic = self.part_age_dic()
         part_is_new = any(age_dic[part] is not None and age_dic[part] < NEW_PART_DAYS for part in parts)
-        errors_unclear = not self.likely_parts([error['code'] for error in self.case['errors']])[0]
-        priority = get_priority(self.case['risk'], action, self.engineer_dic[engineer]['on_call'],
-                                part_is_new, errors_unclear)
+        # a mismatch when none of the recent error codes points to a part of this job
+        errors_mismatch = not set(self.likely_parts(list(self.case['error_counts']))[0]) & set(parts)
+        priority = get_priority(action, self.engineer_dic[engineer]['on_call'], part_is_new, errors_mismatch)
         draft_id = insert_work_order(self.db, {'case_id': self.case['case_id'], 'machine_id': self.machine_id,
                                                'parts': parts, 'action': action, 'engineer': engineer,
                                                'start': start, 'end': check['end'], 'priority': priority,
@@ -273,62 +273,65 @@ if __name__ == '__main__':
     print('>>>>>>>> Self-check of the Maintenance tools <<<<<<<<')
     db = open_db(':memory:')  # a fresh table that disappears afterwards
 
-    ## Case 1: machine 41, error1 at 06:00, comp1 failed on 2015-02-01 06:00
-    case = {'case_id': 1, 'machine_id': 41, 'as_of': '2015-01-31 07:00', 'risk': 0.82,
-            'errors': [{'time': '2015-01-31 06:00', 'code': 'error1'}]}
+    ## Case 1: the Diagnostic agent's run DEV02, machine 11 with comp3 flagged and error4 once in 48 hours
+    case = {'case_id': 1, 'machine_id': 11, 'as_of': '2015-12-15 14:00',
+            'flagged_parts': ['comp3'], 'error_counts': {'error4': 1}}
     tools = MaintenanceTools(case, db)
 
     history_dic = tools.get_maintenance_history()
     print(f'history: {history_dic}')
-    assert tools.part_age_dic()['comp1'] >= NEW_PART_DAYS
+    assert tools.part_age_dic()['comp3'] == 74  # the handoff says 74.33 days
 
-    # at the moment of the failure the replacement is in the file, but must not be counted yet
-    failure_tools = MaintenanceTools(dict(case, as_of='2015-02-01 06:00'), db)
+    # machine 41: at the moment of a failure the replacement is in the file, but must not be counted yet
+    failure_tools = MaintenanceTools({'case_id': 0, 'machine_id': 41, 'as_of': '2015-02-01 06:00',
+                                      'flagged_parts': ['comp1'], 'error_counts': {'error1': 1}}, db)
     assert failure_tools.part_age_dic()['comp1'] > 0
 
-    procedure_dic = tools.get_inspection_procedure(['error2', 'error3'])
-    assert procedure_dic['likely_parts'] == ['comp2'] and procedure_dic['unknown_codes'] == []
+    procedure_dic = tools.get_inspection_procedure(['error4'])
+    assert procedure_dic['likely_parts'] == ['comp3'] and procedure_dic['unknown_codes'] == []
+    assert tools.get_inspection_procedure(['error2', 'error3'])['likely_parts'] == ['comp2']
     assert tools.get_inspection_procedure(['error9'])['unknown_codes'] == ['error9']
 
     engineer_dic = {e['engineer']: e for e in tools.get_available_engineers()['engineers']}
-    print(f'E1 free: {engineer_dic["E1"]["free"]}')
-    assert engineer_dic['E1']['free'][0] == '2015-01-31 07:00 to 2015-01-31 14:00'
+    print(f'E2 free: {engineer_dic["E2"]["free"]}')
+    assert engineer_dic['E2']['free'] == ['2015-12-15 14:00 to 2015-12-15 22:00']
+    assert engineer_dic['E1']['free'] == ['2015-12-16 06:00 to 2015-12-16 14:00']  # E1 is off until the next morning
     assert engineer_dic['E4']['on_call']
 
     ## A good plan, then the plans that must be refused
-    assert tools.check_schedule('replace', ['comp1'], 'E1', '2015-01-31 08:00')['ok']
-    draft = tools.create_work_order_draft('replace', ['comp1'], 'E1', '2015-01-31 08:00', 'error1 points to comp1')
+    assert tools.check_schedule('replace', ['comp3'], 'E2', '2015-12-15 15:00')['ok']
+    draft = tools.create_work_order_draft('replace', ['comp3'], 'E2', '2015-12-15 15:00', 'comp3 flagged, error4 agrees')
     print(f'draft: {draft}')
     assert draft['ok'] and draft['priority'] == 'medium'
 
     refused_dic = {
-        'duplicate': tools.check_schedule('inspect', ['comp1'], 'E1', '2015-01-31 11:00'),
-        'overlap': tools.check_schedule('inspect', ['comp2'], 'E1', '2015-01-31 09:00'),
-        'past deadline': tools.check_schedule('replace', ['comp2'], 'E3', '2015-02-01 06:00'),
-        'outside shift': tools.check_schedule('inspect', ['comp2'], 'E1', '2015-01-31 15:00'),
-        'not on the hour': tools.check_schedule('inspect', ['comp2'], 'E1', '2015-01-31 12:30'),
-        'unknown engineer': tools.check_schedule('inspect', ['comp2'], 'E9', '2015-01-31 12:00'),
+        'duplicate': tools.check_schedule('inspect', ['comp3'], 'E2', '2015-12-15 18:00'),
+        'overlap': tools.check_schedule('inspect', ['comp2'], 'E2', '2015-12-15 16:00'),
+        'past deadline': tools.check_schedule('replace', ['comp2'], 'E1', '2015-12-16 13:00'),
+        'outside shift': tools.check_schedule('inspect', ['comp2'], 'E1', '2015-12-15 15:00'),
+        'not on the hour': tools.check_schedule('inspect', ['comp2'], 'E2', '2015-12-15 18:30'),
+        'unknown engineer': tools.check_schedule('inspect', ['comp2'], 'E9', '2015-12-15 18:00'),
     }
     for name, check in refused_dic.items():
         print(f'{name}: {check["problems"]}')
         assert not check['ok']
 
-    on_call = tools.check_schedule('inspect', ['comp2'], 'E4', '2015-01-31 20:00')
+    on_call = tools.check_schedule('inspect', ['comp2'], 'E4', '2015-12-15 23:00')
     assert on_call['ok'] and 'on call' in on_call['warnings'][0]
+    new_part = tools.check_schedule('replace', ['comp1'], 'E2', '2015-12-15 18:00')
+    assert 'replaced only 14 days' in new_part['warnings'][0]  # comp1 of machine 11 is 14 days old
 
-    ## Case 2: machine 39, comp3 replaced on 2015-01-31, so 12 days old
-    new_part_tools = MaintenanceTools({'case_id': 2, 'machine_id': 39, 'as_of': '2015-02-12 07:00', 'risk': 0.8,
-                                       'errors': [{'time': '2015-02-12 06:00', 'code': 'error4'}]}, db)
-    assert new_part_tools.part_age_dic()['comp3'] == 12
-    assert 'replaced only 12 days' in new_part_tools.check_schedule('replace', ['comp3'], 'E1', '2015-02-12 08:00')['warnings'][0]
-    low = new_part_tools.create_work_order_draft('inspect', ['comp3'], 'E1', '2015-02-12 08:00', 'new part, check first')
-    assert low['priority'] == 'low'
+    ## Priority of saved drafts: a call-out is high, an inspection of a part the errors do not point to is low
+    call_out = tools.create_work_order_draft('inspect', ['comp2'], 'E4', '2015-12-15 23:00', 'E2 is booked')
+    mismatch = tools.create_work_order_draft('inspect', ['comp4'], 'E3', '2015-12-16 01:00', 'no error points to comp4')
+    print(f'call-out: {call_out["priority"]}, mismatch: {mismatch["priority"]}')
+    assert call_out['priority'] == 'high' and mismatch['priority'] == 'low'
 
     ## The priority rule on its own
-    assert get_priority(0.95, 'replace', False, False, False) == 'high'
-    assert get_priority(0.5, 'replace', True, False, False) == 'high'
-    assert get_priority(0.5, 'inspect', False, False, True) == 'low'
-    assert get_priority(0.5, 'replace', False, True, False) == 'medium'
+    assert get_priority('replace', True, False, False) == 'high'
+    assert get_priority('inspect', False, True, False) == 'low'
+    assert get_priority('inspect', False, False, True) == 'low'
+    assert get_priority('replace', False, True, False) == 'medium'
 
     print(f'tool calls recorded: {len(tools.call_list)}')
     print('self-check passed')

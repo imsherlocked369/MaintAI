@@ -19,9 +19,9 @@ from maintenance_agent.tools.maintenance import MaintenanceTools, open_db
 
 ################ Parameters ################
 
-# case 1 of the plan: machine 41, error1 at 06:00, comp1 last replaced 124 days before as_of
-CASE = {'case_id': 1, 'machine_id': 41, 'as_of': '2015-01-31 07:00', 'risk': 0.82,
-        'errors': [{'time': '2015-01-31 06:00', 'code': 'error1'}]}
+# machine 41 the day before its comp1 failure; comp1 was last replaced 124 days before as_of
+CASE = {'case_id': 1, 'machine_id': 41, 'as_of': '2015-01-31 07:00',
+        'flagged_parts': ['comp1'], 'error_counts': {'error1': 1}}
 EXPECTED_DAYS = '124'
 INSTRUCTION = 'You help to plan machine maintenance. Answer only from your tool results and do not guess.'
 QUESTION = 'How long ago was each part of the machine replaced? Use your tool and give one line per part.'
