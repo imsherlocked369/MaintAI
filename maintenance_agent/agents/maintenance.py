@@ -223,11 +223,11 @@ def to_proposal(checked, case, ref_dic):
         action_list.append(make_action(len(action_list) + 1, component, action, priority, unique_refs(ref_list)))
 
     if checked['status'] == 'plan':
+        # only the recommended plan, since the contract cannot mark an action as an alternative and the human
+        # approves a set of actions together; the alternative stays in the run log
         plan_refs = base_list + ref_dic['error_history'] + ref_dic['maintenance_history']
-        for option in ('recommended', 'alternative'):  # A001 is the recommended plan, the next ones the alternative
-            if option in checked:
-                for part in checked[option]['parts']:
-                    add(part, checked[option]['action'], checked[option]['priority'], plan_refs)
+        for part in checked['recommended']['parts']:
+            add(part, checked['recommended']['action'], checked['recommended']['priority'], plan_refs)
     elif checked['status'] == 'need_info':
         for part in case['flagged_parts']:
             add(part, 'collect_data', 'medium', base_list + ref_dic['error_history'])
