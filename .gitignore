@@ -85,3 +85,6 @@ dist/
 
 # Private native-framework development evidence (separate from historical runs)
 /diagnostic_agent/results/native_framework_development/
+
+# Private Supervisor development runs and framework transcripts
+/supervisor_agent/results/development/

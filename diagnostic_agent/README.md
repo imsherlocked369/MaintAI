@@ -18,8 +18,9 @@ predictive maintenance decision support using historical synthetic machine data.
   report validation, evidence compression, and root-level Shared Memory/contracts.
 - Evaluated: standalone diagnostic scenarios under the criteria described below.
 - Verified: framework compatibility and native validated delegation boundary.
-- Pending implementation: production Supervisor Agent and Maintenance Agent.
-- Pending: complete hierarchical multi-agent orchestration and application.
+- Implemented: root-level native Supervisor Agent with bounded dynamic delegation
+  and a trusted human-review pause/resume interface.
+- Pending: actual Maintenance Agent, complete three-agent integration and application.
 
 The Diagnostic Agent gathers evidence within a trusted machine/time context,
 checks data availability, selects eligible prediction models, investigates
@@ -72,10 +73,10 @@ returns only curated structured findings. See the
 [native milestone report](../docs/native_diagnostic_agent.md) and
 [communication contract](../docs/agent_communication_contract.md).
 
-Run the three offline suites from the repository root:
+Run the four offline suites from the repository root:
 
 ~~~powershell
-.\.venv\Scripts\python.exe -B -m pytest tests/test_shared_memory.py tests/test_framework_integration.py tests/test_native_diagnostic_agent.py -v
+.\.venv\Scripts\python.exe -B -m pytest tests/test_supervisor_agent.py tests/test_shared_memory.py tests/test_framework_integration.py tests/test_native_diagnostic_agent.py -v
 ~~~
 
 The standalone baseline remains available through
@@ -211,8 +212,9 @@ The teammate's project plan (v1.1) also proposes:
 
 The root `orchestration/` now contains Shared Memory, explicit communication
 contracts and native/legacy Diagnostic adapters. It is the authoritative state
-service, not a second LLM memory store. `main.py`, `supervisor_agent/` and
-`maintenance_agent/` remain planned; no production implementation exists yet.
+service, not a second LLM memory store. `main.py` and `maintenance_agent/` remain
+planned. `supervisor_agent/` now implements the native
+Supervisor; see the [Supervisor integration guide](../docs/supervisor_integration.md).
 The structure above describes the Diagnostic component.
 
 Internal configuration, recovery, and cleanup reviews remain local and ignored.

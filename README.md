@@ -10,14 +10,14 @@ historical synthetic machine data.
 | Component | Role | Status |
 | --- | --- | --- |
 | Diagnostic Agent | Validate data, predict component risks, investigate evidence, and prepare a structured handoff | Native Microsoft Agent Framework implementation is primary; original standalone baseline retained |
-| Supervisor Agent | Coordinate agents and review diagnostic handoffs | Planned; not implemented |
+| Supervisor Agent | Coordinate specialists through bounded model-selected delegation and human review | Implemented in `supervisor_agent/`; Maintenance integration remains pending |
 | Maintenance Agent | Support maintenance planning and recommendations | Planned; not implemented |
 | Shared Memory | Typed investigation state, filtered communication contracts, lifecycle and approval records | Implemented in `orchestration/`; offline controller service |
-| Agent orchestration | Hierarchical Supervisor-to-specialist delegation | Framework compatibility prototype verified; complete MaintAI orchestration pending |
+| Agent orchestration | Hierarchical Supervisor-to-specialist delegation | Native Supervisor/Diagnostic execution verified; complete three-agent orchestration awaits Maintenance |
 | Main application | Start and integrate the multi-agent workflow | Planned; not implemented |
 
-A ready diagnostic handoff is an interface for future integration; it does not
-mean that the Supervisor Agent already exists. Shared Memory records state and
+A ready diagnostic handoff is consumed through the Supervisor's validated native
+delegation tool. Shared Memory records state and
 communication; it does not run agents or execute maintenance actions. See the
 [agent communication contract](docs/agent_communication_contract.md) for the
 provisional Maintenance Agent interface and approval boundary.
@@ -29,8 +29,10 @@ retained as the standalone baseline, with its legacy adapter as a fallback.
 Both implementations preserve the trusted Tool Gateway and structured validation.
 The [native Diagnostic milestone report](docs/native_diagnostic_agent.md) documents
 the native interface, bounded execution and development results. The intended
-complete system uses three distinct native LLM agents; only the Diagnostic Agent
-is currently implemented.
+complete system uses three distinct native LLM agents; Supervisor and Diagnostic
+are implemented, while the actual Maintenance Agent is still pending. The
+[Supervisor integration guide](docs/supervisor_integration.md) covers the injected
+Maintenance contract and trusted human-review pause/resume interface.
 
 ## Repository layout
 
@@ -57,10 +59,10 @@ MaintAI/
     .env                    # local-only credentials, ignored
     README.md
   maintenance_agent/        # planned; not created
-  supervisor_agent/         # planned; not created
+  supervisor_agent/         # native Supervisor, bound tools and human-review workflow
   orchestration/            # Shared Memory, contracts, native and legacy adapters
   prototypes/               # framework compatibility and native development runners
-  tests/                    # 132 offline regression tests
+  tests/                    # 174 offline regression tests
   docs/                     # communication, compatibility and native milestone reports
   requirements-framework.txt
   main.py                   # planned; not created
@@ -68,7 +70,7 @@ MaintAI/
   README.md
 ~~~
 
-The Diagnostic Agent and application-controlled Shared Memory are implemented.
+The Supervisor, Diagnostic Agent and application-controlled Shared Memory are implemented.
 The Diagnostic Agent's existing resources are retained at
 their corresponding component-relative paths. There are no placeholder agent
 implementations or root application entry point.
@@ -133,11 +135,11 @@ is `orchestration.framework_diagnostic.build_diagnostic_tool`.
 Run only the deterministic offline regression suite with:
 
 ~~~powershell
-.\.venv\Scripts\python.exe -B -m pytest tests/test_shared_memory.py tests/test_framework_integration.py tests/test_native_diagnostic_agent.py -v
+.\.venv\Scripts\python.exe -B -m pytest tests/test_supervisor_agent.py tests/test_shared_memory.py tests/test_framework_integration.py tests/test_native_diagnostic_agent.py -v
 ~~~
 
-Recorded result: **132 passed, 0 failed, 0 skipped** (85 Shared Memory, 13 framework
-integration and 34 native Diagnostic tests). Live tests are separate opt-in runs;
+Recorded result: **174 passed, 0 failed, 0 skipped** (42 Supervisor, 85 Shared Memory,
+13 framework integration and 34 native Diagnostic tests). Live tests are separate opt-in runs;
 the native development command is documented in the milestone report. It contacts
 the configured LLM and requires matching local datasets and models. Its private
 results remain ignored. Some legacy test scripts have fixed output paths; do not
