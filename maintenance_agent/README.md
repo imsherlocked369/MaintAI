@@ -17,7 +17,7 @@ The table below summarizes the main files:
 | `data/raw/PdM_maint.csv` | Part replacements of 100 machines from the Microsoft Azure Predictive Maintenance dataset (source and licence in `data/raw/README.md`) |
 | `tests/run_cases.py` | 9 test cases built from stored Diagnostic runs |
 | `tests/check_lehmus.py` | Check that a framework agent can call a tool through Lehmus AI |
-| `test_results/` | Summary and logs of the 27 test runs in [Test results](#test-results) |
+| `test_results/` | Summary and logs of the 27 test runs in [Test results](#test-results), and the Supervisor check in `supervisor_check/` |
 | `.env.example` | Format of the key file |
 | `results/` | Run logs, the work-order database, and the test databases (not in Git, created on the first run) |
 
@@ -55,7 +55,7 @@ from supervisor_agent import SupervisorAgent
 supervisor = SupervisorAgent(maintenance_invoker=plan_maintenance)
 ```
 
-The async function receives the view from `SharedMemory.maintenance_input` and returns the proposal. The work orders are saved in `maintenance_agent/results/work_orders.db` and kept between runs, so the agent also sees the open orders of earlier cases. To start with no work orders, delete `maintenance_agent/results/work_orders.db`. The connection with the Supervisor has not been tested yet.
+The async function receives the view from `SharedMemory.maintenance_input` and returns the proposal. The work orders are saved in `maintenance_agent/results/work_orders.db` and kept between runs, so the agent also sees the open orders of earlier cases. To start with no work orders, delete `maintenance_agent/results/work_orders.db`. The connection with the Supervisor was tested on DEV02, with the Diagnostic agent's stored result in place of a live run. The Supervisor recorded the plan, paused for the human approval, and finished with the outcome `maintenance_plan_approved` (see `test_results/supervisor_check/`).
 
 ## Design
 
@@ -181,7 +181,7 @@ However, three runs per case are few, and the cases are small. Moreover, the age
 ## Limitations
 
 - The engineers and the steps of the procedures are made up, and spare parts are left out. Hence, the plans show how the agent works, not how a real factory would plan its maintenance.
-- The agent has not been run with the Supervisor yet, since only the test cases call it so far.
+- The agent has been run with the Supervisor only once, on DEV02 with the Diagnostic agent's stored result, so a run of all three agents is still missing.
 - Approving or rejecting a plan in Shared Memory does not change the status of its work order. Therefore, the draft of a rejected plan still blocks the engineer and the part in later cases.
 - After a rejection, the agent does not get the human's reason, since the decision has no field for it, so a new plan cannot take it into account.
 - Jobs start on the hour, like the times in the dataset, and take a fixed time per part.

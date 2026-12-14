@@ -1,0 +1,915 @@
+{
+ "status": "completed",
+ "outcome_code": "maintenance_plan_approved",
+ "state": {
+  "schema_version": "1.0",
+  "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+  "context": {
+   "machine_id": 11,
+   "simulation_time": "2015-12-15 14:00:00",
+   "source_availability": {
+    "telemetry": true,
+    "errors": true,
+    "maintenance": true,
+    "metadata": true
+   }
+  },
+  "revision": 11,
+  "diagnostic": {
+   "task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+   "task_status": "finished",
+   "result_status": "completed",
+   "handoff_status": "ready",
+   "validated_findings": {
+    "report_version": "1.0",
+    "data_quality": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E001"
+      }
+     ],
+     "data_quality_status": "complete",
+     "prediction_allowed": true,
+     "screening_only": false,
+     "eligible_configurations": [
+      "A_full",
+      "B_no_errors",
+      "C_sensors_only"
+     ],
+     "recommended_configuration": "A_full",
+     "source_checks": {
+      "telemetry": {
+       "available_in_scenario": true,
+       "usable": true,
+       "status": "valid",
+       "coverage": {
+        "expected_observations": 48,
+        "available_observations": 48,
+        "missing_observations": 0,
+        "unexpected_observations": 0,
+        "coverage_percentage": 100.0,
+        "complete_window": true
+       }
+      },
+      "errors": {
+       "available_in_scenario": true,
+       "usable": true,
+       "status": "readable",
+       "recorded_errors": 1,
+       "logging_completeness_verified": false
+      },
+      "maintenance": {
+       "available_in_scenario": true,
+       "usable": true,
+       "status": "readable",
+       "recorded_replacements": 27
+      },
+      "metadata": {
+       "available_in_scenario": true,
+       "usable": true,
+       "status": "valid"
+      }
+     },
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ]
+    },
+    "prediction": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E002"
+      }
+     ],
+     "configuration": "A_full",
+     "prediction_horizon_hours": 24,
+     "score_type": "uncalibrated_random_forest_score",
+     "component_results": {
+      "comp1": {
+       "risk_score": 5.796e-05,
+       "decision_threshold": 0.54765703,
+       "threshold_exceeded": false,
+       "decision": "below_threshold"
+      },
+      "comp2": {
+       "risk_score": 0.0,
+       "decision_threshold": 0.68840554,
+       "threshold_exceeded": false,
+       "decision": "below_threshold"
+      },
+      "comp3": {
+       "risk_score": 0.99961668,
+       "decision_threshold": 0.35970102,
+       "threshold_exceeded": true,
+       "decision": "investigation_recommended"
+      },
+      "comp4": {
+       "risk_score": 0.0,
+       "decision_threshold": 0.74865736,
+       "threshold_exceeded": false,
+       "decision": "below_threshold"
+      }
+     },
+     "flagged_components": [
+      "comp3"
+     ],
+     "investigation_recommended": true,
+     "screening_only": false,
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ]
+    },
+    "machine_status": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E004"
+      }
+     ],
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ],
+     "machine_model": "model2",
+     "machine_age_years": 6,
+     "sensor_data_complete": true,
+     "current_sensor_readings": {
+      "volt": 187.7607,
+      "rotate": 490.3805,
+      "pressure": 138.8816,
+      "vibration": 46.2483
+     },
+     "measurement_scale": "original_dataset_scale_units_unverified"
+    },
+    "sensor_trends": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E005"
+      }
+     ],
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ],
+     "observations": [
+      {
+       "evidence_ref": {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E005"
+       },
+       "sensor": "pressure",
+       "lookback_hours": 48,
+       "coverage_percentage": 100.0,
+       "observation_count": 48,
+       "trend_direction": "increasing",
+       "first_value": 87.4125,
+       "current_value": 138.8816,
+       "mean": 114.8374,
+       "standard_deviation": 13.7717,
+       "minimum": 84.9604,
+       "maximum": 139.5474,
+       "percentage_change": 58.8807,
+       "linear_slope_per_hour": 0.5881,
+       "first_half_mean": 108.5101,
+       "second_half_mean": 121.1648
+      }
+     ]
+    },
+    "error_history": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E006"
+      }
+     ],
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ],
+     "observations": [
+      {
+       "evidence_ref": {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E006"
+       },
+       "lookback_hours": 24,
+       "error_filter": "error4",
+       "total_error_events": 1,
+       "error_counts": {
+        "error4": 1
+       },
+       "repeated_error_types": [],
+       "frequency_comparison": {
+        "earlier_half_count": 0,
+        "recent_half_count": 1,
+        "trend_direction": "increasing"
+       }
+      }
+     ]
+    },
+    "maintenance_history": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E008"
+      }
+     ],
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ],
+     "observations": [
+      {
+       "evidence_ref": {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E008"
+       },
+       "lookback_days": 30,
+       "component_filter": "comp3",
+       "total_replacements_in_window": 0,
+       "total_recorded_replacements": 7,
+       "component_details": {
+        "comp3": {
+         "replacements_in_window": 0,
+         "latest_replacement_known": true,
+         "latest_replacement_timestamp": "2015-10-02 06:00:00",
+         "hours_since_latest_replacement": 1784.0,
+         "days_since_latest_replacement": 74.33,
+         "mean_recorded_replacement_interval_days": 73.83
+        }
+       }
+      }
+     ]
+    },
+    "baseline_comparison": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E007"
+      }
+     ],
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ],
+     "observations": [
+      {
+       "evidence_ref": {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E007"
+       },
+       "comparison": {
+        "baseline_start": "2015-11-14 15:00:00",
+        "baseline_end": "2015-12-14 14:00:00",
+        "recent_start": "2015-12-14 15:00:00",
+        "recent_end": "2015-12-15 14:00:00",
+        "baseline_days": 30,
+        "recent_hours": 24,
+        "baseline_coverage": {
+         "expected_observations": 720,
+         "available_observations": 720,
+         "missing_observations": 0,
+         "unexpected_observations": 0,
+         "coverage_percentage": 100.0,
+         "complete_window": true
+        },
+        "recent_coverage": {
+         "expected_observations": 24,
+         "available_observations": 24,
+         "missing_observations": 0,
+         "unexpected_observations": 0,
+         "coverage_percentage": 100.0,
+         "complete_window": true
+        },
+        "sensors_currently_outside_reference": [
+         "pressure"
+        ],
+        "sensor_comparisons": {
+         "pressure": {
+          "sensor": "pressure",
+          "current_reference_position": "above_historical_reference",
+          "historical_mean": 102.9077,
+          "historical_standard_deviation": 13.194,
+          "historical_5th_percentile": 83.5741,
+          "historical_95th_percentile": 127.8046,
+          "recent_mean": 121.1648,
+          "current_value": 138.8816,
+          "recent_mean_absolute_change": 18.257,
+          "recent_mean_percentage_change": 17.7412,
+          "current_z_score": 2.7265,
+          "recent_mean_standardized_shift": 1.3837,
+          "recent_readings_outside_percentage": 29.1667,
+          "recent_readings_below_reference": 0,
+          "recent_readings_above_reference": 7,
+          "recent_readings_outside_reference": 7
+         }
+        }
+       }
+      }
+     ]
+    },
+    "component_signatures": {
+     "status": "assessed",
+     "evidence_refs": [
+      {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E003"
+      }
+     ],
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ],
+     "signatures": [
+      {
+       "evidence_ref": {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E003"
+       },
+       "component": "comp3",
+       "associated_sensor": "pressure",
+       "matched_failure_control_pairs": 77,
+       "mean_relationship": "higher_mean_in_pre_failure_windows",
+       "associated_error_ids": [
+        "error4"
+       ],
+       "pre_failure_sensor_mean": 126.069,
+       "control_sensor_mean": 100.533,
+       "relative_mean_difference_percent": 25.4,
+       "standardized_mean_difference": 7.33,
+       "temporal_trend_established": false
+      }
+     ]
+    },
+    "assessment": {
+     "outcome": "model_generated_failure_flags",
+     "flagged_components": [
+      "comp3"
+     ],
+     "physical_failure_confirmed": false,
+     "machine_safety_established": false,
+     "maintenance_action_authorized": false,
+     "human_approval_required": true,
+     "limitations": [
+      "Risk scores are uncalibrated model scores, not failure probabilities.",
+      "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+      "Physical units and engineering operating limits are not independently verified.",
+      "Error identifiers and training associations do not establish physical causation.",
+      "Historical replacement intervals are not recommended maintenance intervals.",
+      "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+      "Human review is mandatory; no automatic machine control or maintenance execution."
+     ]
+    },
+    "operational_restrictions": {
+     "decision_support_only": true,
+     "automatic_machine_control": false,
+     "automatic_maintenance_authorization": false,
+     "human_approval_required": true
+    },
+    "limitations": [
+     "Risk scores are uncalibrated model scores, not failure probabilities.",
+     "Model flags are not confirmed physical diagnoses or evidence of machine safety.",
+     "Physical units and engineering operating limits are not independently verified.",
+     "Error identifiers and training associations do not establish physical causation.",
+     "Historical replacement intervals are not recommended maintenance intervals.",
+     "Validation concerns structured consistency with trusted tool evidence, not LLM prose.",
+     "Human review is mandatory; no automatic machine control or maintenance execution."
+    ],
+    "evidence_index": [
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E001"
+      },
+      "tool": "validate_sensor_data",
+      "iteration": 1,
+      "status": "success"
+     },
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E002"
+      },
+      "tool": "predict_failure",
+      "iteration": 2,
+      "status": "success"
+     },
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E003"
+      },
+      "tool": "get_component_signature",
+      "iteration": 3,
+      "status": "success"
+     },
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E004"
+      },
+      "tool": "get_machine_status",
+      "iteration": 4,
+      "status": "success"
+     },
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E005"
+      },
+      "tool": "get_sensor_trends",
+      "iteration": 5,
+      "status": "success"
+     },
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E006"
+      },
+      "tool": "get_error_history",
+      "iteration": 6,
+      "status": "success"
+     },
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E007"
+      },
+      "tool": "compare_machine_baseline",
+      "iteration": 7,
+      "status": "success"
+     },
+     {
+      "evidence_ref": {
+       "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+       "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+       "evidence_id": "E008"
+      },
+      "tool": "get_maintenance_history",
+      "iteration": 8,
+      "status": "success"
+     }
+    ]
+   },
+   "validation_summary": {
+    "validator_version": "1.0",
+    "status": "valid",
+    "structured_facts_validated": true,
+    "llm_interpretation_validated": false,
+    "total_checks": 129,
+    "passed_checks": 129,
+    "failed_checks": 0
+   }
+  },
+  "maintenance": {
+   "task_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+   "task_status": "finished",
+   "result_status": "proposed",
+   "plan_revision": 1,
+   "proposed_plan": {
+    "actions": [
+     {
+      "action_id": "A001",
+      "component": "comp3",
+      "action": "replace",
+      "priority": "medium",
+      "evidence_refs": [
+       {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E002"
+       },
+       {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E006"
+       },
+       {
+        "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+        "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+        "evidence_id": "E008"
+       }
+      ]
+     }
+    ]
+   },
+   "validation_status": "not_validated"
+  },
+  "maintenance_implementation_available": true,
+  "human_review": {
+   "approval_id": "35356cb1-6a39-4104-bcc5-cea5ecaa251c",
+   "status": "approved",
+   "requested_plan_revision": 1,
+   "requested_action_scope": [
+    "A001"
+   ],
+   "approved_plan_revision": 1,
+   "approved_action_scope": [
+    "A001"
+   ]
+  },
+  "supervisor": {
+   "status": "closed",
+   "decisions": [
+    {
+     "decision_id": "6f96e69e-bb2b-47d5-b546-bdd9e88ae878",
+     "timestamp": "2026-12-14T17:55:53.626314+00:00",
+     "decision": "delegate_diagnostic",
+     "reason_code": "initial_assessment",
+     "task_id": null
+    },
+    {
+     "decision_id": "dc767bdd-3f78-485e-a9f5-c2266c318a59",
+     "timestamp": "2026-12-14T17:55:55.538172+00:00",
+     "decision": "delegate_maintenance",
+     "reason_code": "flagged_component",
+     "task_id": null
+    },
+    {
+     "decision_id": "33e4e658-beaa-4644-a980-480b3b439ac1",
+     "timestamp": "2026-12-14T17:56:19.801364+00:00",
+     "decision": "request_human_review",
+     "reason_code": "human_review",
+     "task_id": null
+    },
+    {
+     "decision_id": "81a3d9d8-c984-4eb1-8c15-22de12a3ca5e",
+     "timestamp": "2026-12-14T17:56:22.965859+00:00",
+     "decision": "close",
+     "reason_code": "complete",
+     "task_id": null
+    }
+   ],
+   "delegations": [
+    {
+     "task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+     "agent": "diagnostic",
+     "timestamp": "2026-12-14T17:55:53.627435+00:00",
+     "diagnostic_task_id": null
+    },
+    {
+     "task_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+     "agent": "maintenance",
+     "timestamp": "2026-12-14T17:55:55.545394+00:00",
+     "diagnostic_task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711"
+    }
+   ]
+  },
+  "events": [
+   {
+    "event_id": "cb43ad11-302e-4d98-87ee-2283db153d2d",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:55:51.512541+00:00",
+    "sender": "system",
+    "recipient": "supervisor",
+    "task_id": null,
+    "event_type": "investigation_created",
+    "payload_refs": [],
+    "state_revision": 0
+   },
+   {
+    "event_id": "93f62d69-b8c8-46db-8351-68cbd36b5475",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:55:53.626337+00:00",
+    "sender": "supervisor",
+    "recipient": "system",
+    "task_id": null,
+    "event_type": "decision_recorded",
+    "payload_refs": [
+     {
+      "kind": "supervisor_decision",
+      "reference_id": "6f96e69e-bb2b-47d5-b546-bdd9e88ae878",
+      "revision": 1
+     }
+    ],
+    "state_revision": 1
+   },
+   {
+    "event_id": "81011ce1-058c-4653-8be3-7e7848c5bee0",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:55:53.627452+00:00",
+    "sender": "supervisor",
+    "recipient": "diagnostic",
+    "task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+    "event_type": "diagnostic_started",
+    "payload_refs": [],
+    "state_revision": 2
+   },
+   {
+    "event_id": "bf5666f4-18b6-4844-86b0-487b67928e83",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:55:53.631811+00:00",
+    "sender": "diagnostic",
+    "recipient": "supervisor",
+    "task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+    "event_type": "diagnostic_accepted",
+    "payload_refs": [
+     {
+      "kind": "diagnostic_findings",
+      "reference_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+      "revision": 3
+     }
+    ],
+    "state_revision": 3
+   },
+   {
+    "event_id": "d68d0451-887e-43ca-a98d-56911b300fc8",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:55:55.538295+00:00",
+    "sender": "supervisor",
+    "recipient": "system",
+    "task_id": null,
+    "event_type": "decision_recorded",
+    "payload_refs": [
+     {
+      "kind": "supervisor_decision",
+      "reference_id": "dc767bdd-3f78-485e-a9f5-c2266c318a59",
+      "revision": 4
+     }
+    ],
+    "state_revision": 4
+   },
+   {
+    "event_id": "4b4d2d18-fd1d-4100-b3e7-a0927377f17d",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:55:55.545556+00:00",
+    "sender": "supervisor",
+    "recipient": "maintenance",
+    "task_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+    "event_type": "maintenance_started",
+    "payload_refs": [],
+    "state_revision": 5
+   },
+   {
+    "event_id": "84efc64b-2725-4817-91ed-f30a62245ea1",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:56:15.921572+00:00",
+    "sender": "maintenance",
+    "recipient": "supervisor",
+    "task_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+    "event_type": "maintenance_plan_recorded",
+    "payload_refs": [
+     {
+      "kind": "maintenance_plan",
+      "reference_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+      "revision": 1
+     }
+    ],
+    "state_revision": 6
+   },
+   {
+    "event_id": "db24d813-39ee-44d8-838c-9d42668223cd",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:56:19.797325+00:00",
+    "sender": "supervisor",
+    "recipient": "human",
+    "task_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+    "event_type": "approval_requested",
+    "payload_refs": [
+     {
+      "kind": "approval",
+      "reference_id": "35356cb1-6a39-4104-bcc5-cea5ecaa251c",
+      "revision": 1
+     }
+    ],
+    "state_revision": 7
+   },
+   {
+    "event_id": "ee08a6be-fa88-451e-bba1-b9ac47476c8f",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:56:19.801432+00:00",
+    "sender": "supervisor",
+    "recipient": "system",
+    "task_id": null,
+    "event_type": "decision_recorded",
+    "payload_refs": [
+     {
+      "kind": "supervisor_decision",
+      "reference_id": "33e4e658-beaa-4644-a980-480b3b439ac1",
+      "revision": 8
+     }
+    ],
+    "state_revision": 8
+   },
+   {
+    "event_id": "71085839-8e19-40b2-b255-8572511cc680",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:56:19.855183+00:00",
+    "sender": "human",
+    "recipient": "supervisor",
+    "task_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+    "event_type": "approval_approved",
+    "payload_refs": [
+     {
+      "kind": "approval",
+      "reference_id": "35356cb1-6a39-4104-bcc5-cea5ecaa251c",
+      "revision": 1
+     }
+    ],
+    "state_revision": 9
+   },
+   {
+    "event_id": "017daf19-81d7-4cc5-a1cf-4e5c29686f7d",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:56:22.965879+00:00",
+    "sender": "supervisor",
+    "recipient": "system",
+    "task_id": null,
+    "event_type": "decision_recorded",
+    "payload_refs": [
+     {
+      "kind": "supervisor_decision",
+      "reference_id": "81a3d9d8-c984-4eb1-8c15-22de12a3ca5e",
+      "revision": 10
+     }
+    ],
+    "state_revision": 10
+   },
+   {
+    "event_id": "a85b2064-9ec6-4456-8585-99326fb4956e",
+    "investigation_id": "5f76dd6e-ed65-4146-8b66-d7e827d107b7",
+    "timestamp": "2026-12-14T17:56:22.967015+00:00",
+    "sender": "supervisor",
+    "recipient": "system",
+    "task_id": null,
+    "event_type": "investigation_finalized",
+    "payload_refs": [],
+    "state_revision": 11
+   }
+  ],
+  "outcome": {
+   "status": "finalized",
+   "code": "plan_approved",
+   "summary": {
+    "diagnostic_result_status": "completed",
+    "handoff_status": "ready",
+    "maintenance_result_status": "proposed",
+    "plan_revision": 1,
+    "approval_status": "approved",
+    "human_approved_action_scope": [
+     "A001"
+    ],
+    "actions_executed": false,
+    "machine_safety_established": false
+   }
+  },
+  "operational_restrictions": {
+   "decision_support_only": true,
+   "automatic_machine_control": false,
+   "automatic_maintenance_authorization": false,
+   "human_approval_required": true
+  }
+ },
+ "human_request_id": null,
+ "supervisor_narrative": {
+  "status": "unvalidated",
+  "text": null
+ },
+ "execution": {
+  "termination_code": null,
+  "supervisor_model_requests": 5,
+  "supervisor_tool_requests": 5,
+  "supervisor_tool_invocations": 5,
+  "diagnostic_attempts": 1,
+  "maintenance_attempts": 1,
+  "routing": [
+   {
+    "tool": "investigate_machine_native",
+    "status": "returned",
+    "revision_before": 0,
+    "revision_after": 3
+   },
+   {
+    "tool": "request_maintenance_plan",
+    "status": "returned",
+    "revision_before": 3,
+    "revision_after": 6
+   },
+   {
+    "tool": "request_human_review",
+    "status": "rejected",
+    "revision_before": 6,
+    "code": "invalid_action_scope"
+   },
+   {
+    "tool": "request_human_review",
+    "status": "returned",
+    "revision_before": 6,
+    "revision_after": 8
+   },
+   {
+    "tool": "finalize_investigation",
+    "status": "returned",
+    "revision_before": 9,
+    "revision_after": 11
+   }
+  ],
+  "specialist_invocations": [
+   {
+    "agent": "diagnostic",
+    "task_id": "d6ce015f-1a31-46ff-b21d-35cf02e44711",
+    "status": "completed",
+    "model_requests": 9,
+    "tool_calls": 8,
+    "execution_time_seconds": 26.716,
+    "token_usage": {
+     "prompt_tokens": 55659,
+     "completion_tokens": 1071,
+     "total_tokens": 56730
+    }
+   },
+   {
+    "agent": "maintenance",
+    "task_id": "cc495960-6c9d-49f3-8d9e-e949e012c8ee",
+    "status": "proposed",
+    "model_requests": null
+   }
+  ],
+  "token_usage": {
+   "prompt_tokens": 33314,
+   "completion_tokens": 114,
+   "total_tokens": 33428,
+   "usage_available": true
+  },
+  "elapsed_seconds": 31.46
+ },
+ "safety": {
+  "decision_support_only": true,
+  "human_approval_required": true,
+  "actions_executed": false,
+  "automatic_machine_control": false,
+  "physical_failure_confirmed": false,
+  "machine_safety_established": false
+ }
+}
