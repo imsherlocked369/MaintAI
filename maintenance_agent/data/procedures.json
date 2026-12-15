@@ -1,0 +1,23 @@
+{
+  "parts": {
+    "comp1": {"errors": ["error1"]},
+    "comp2": {"errors": ["error2", "error3"]},
+    "comp3": {"errors": ["error4"]},
+    "comp4": {"errors": ["error5"]}
+  },
+  "actions": {
+    "inspect": {
+      "hours": 1,
+      "steps": ["Stop the machine and lock it out",
+                "Check the part for wear and damage",
+                "Record what was found"]
+    },
+    "replace": {
+      "hours": 2,
+      "steps": ["Stop the machine and lock it out",
+                "Replace the part",
+                "Test run the machine",
+                "Record the replacement"]
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+ "investigation_id": "cca4c56e-4250-4460-8404-104758301bdb",
+ "diagnostic_task_id": "99f5c651-a69b-49d5-83aa-bf7359f048b5",
+ "machine_id": 38,
+ "simulation_time": "2015-12-13 02:00:00",
+ "guard": false,
+ "summary": "Machine 38. Now: 2015-12-13 02:00. Deadline: 2015-12-14 02:00.\nFlagged parts: comp1, comp4. Not flagged: comp2, comp3.\nRecent error codes (last 48 hours): error1 x1, error2 x0, error3 x0, error4 x0, error5 x1, rising.",
+ "tool_calls": [
+  {
+   "tool": "get_inspection_procedure",
+   "input": {
+    "error_codes": [
+     "error1",
+     "error5"
+    ]
+   },
+   "result": {
+    "likely_parts": [
+     "comp1",
+     "comp4"
+    ],
+    "unknown_codes": [],
+    "inspect": {
+     "hours": 1,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Check the part for wear and damage",
+      "Record what was found"
+     ]
+    },
+    "replace": {
+     "hours": 2,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Replace the part",
+      "Test run the machine",
+      "Record the replacement"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "get_maintenance_history",
+   "input": {},
+   "result": {
+    "comp1": "replaced 44 days ago",
+    "comp2": "replaced 134 days ago",
+    "comp3": "replaced 59 days ago",
+    "comp4": "replaced 59 days ago"
+   }
+  },
+  {
+   "tool": "get_existing_work_orders",
+   "input": {},
+   "result": []
+  },
+  {
+   "tool": "get_available_engineers",
+   "input": {},
+   "result": {
+    "now": "2015-12-13 02:00",
+    "deadline": "2015-12-14 02:00",
+    "engineers": [
+     {
+      "engineer": "E1",
+      "on_call": false,
+      "free": [
+       "2015-12-13 06:00 to 2015-12-13 14:00"
+      ]
+     },
+     {
+      "engineer": "E2",
+      "on_call": false,
+      "free": [
+       "2015-12-13 14:00 to 2015-12-13 22:00"
+      ]
+     },
+     {
+      "engineer": "E3",
+      "on_call": false,
+      "free": [
+       "2015-12-13 02:00 to 2015-12-13 06:00",
+       "2015-12-13 22:00 to 2015-12-14 02:00"
+      ]
+     },
+     {
+      "engineer": "E4",
+      "on_call": true,
+      "free": [
+       "2015-12-13 02:00 to 2015-12-14 02:00"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "check_schedule",
+   "input": {
+    "action": "replace",
+    "parts": [
+     "comp1",
+     "comp4"
+    ],
+    "engineer": "E3",
+    "start": "2015-12-13 02:00"
+   },
+   "result": {
+    "ok": true,
+    "end": "2015-12-13 06:00",
+    "problems": [],
+    "warnings": []
+   }
+  },
+  {
+   "tool": "create_work_order_draft",
+   "input": {
+    "action": "replace",
+    "parts": [
+     "comp1",
+     "comp4"
+    ],
+    "engineer": "E3",
+    "start": "2015-12-13 02:00",
+    "reason": "Both flagged parts are older than 30 days and are pointed to by the recent error codes."
+   },
+   "result": {
+    "ok": true,
+    "draft_id": 1,
+    "priority": "medium",
+    "end": "2015-12-13 06:00",
+    "warnings": []
+   }
+  },
+  {
+   "tool": "check_schedule",
+   "input": {
+    "action": "inspect",
+    "parts": [
+     "comp1",
+     "comp4"
+    ],
+    "engineer": "E3",
+    "start": "2015-12-13 02:00"
+   },
+   "result": {
+    "ok": true,
+    "end": "2015-12-13 04:00",
+    "problems": [],
+    "warnings": []
+   }
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "status": "plan",
+    "reason": "Both flagged parts (comp1, comp4) are pointed to by the error codes and are older than 30 days, necessitating replacement. Engineer E3 is available at the earliest possible time.",
+    "draft_id": 1,
+    "alt_action": "inspect",
+    "alt_parts": [
+     "comp1",
+     "comp4"
+    ],
+    "alt_engineer": "E3",
+    "alt_start": "2015-12-13 02:00",
+    "alt_reason": "An inspection is an alternative to replacement to verify the failure.",
+    "message": ""
+   },
+   "result": "answer received"
+  }
+ ],
+ "model": "jwwqblcgkizlhxjjbkcp",
+ "answer": {
+  "status": "plan",
+  "reason": "Both flagged parts (comp1, comp4) are pointed to by the error codes and are older than 30 days, necessitating replacement. Engineer E3 is available at the earliest possible time.",
+  "draft_id": 1,
+  "alt_action": "inspect",
+  "alt_parts": [
+   "comp1",
+   "comp4"
+  ],
+  "alt_engineer": "E3",
+  "alt_start": "2015-12-13 02:00",
+  "alt_reason": "An inspection is an alternative to replacement to verify the failure.",
+  "message": ""
+ },
+ "checked": {
+  "status": "plan",
+  "reason": "Both flagged parts (comp1, comp4) are pointed to by the error codes and are older than 30 days, necessitating replacement. Engineer E3 is available at the earliest possible time.",
+  "message": "",
+  "notes": [],
+  "recommended": {
+   "draft_id": 1,
+   "action": "replace",
+   "parts": [
+    "comp1",
+    "comp4"
+   ],
+   "engineer": "E3",
+   "start": "2015-12-13 02:00",
+   "end": "2015-12-13 06:00",
+   "priority": "medium",
+   "warnings": []
+  },
+  "alternative": {
+   "action": "inspect",
+   "parts": [
+    "comp1",
+    "comp4"
+   ],
+   "engineer": "E3",
+   "start": "2015-12-13 02:00",
+   "end": "2015-12-13 04:00",
+   "reason": "An inspection is an alternative to replacement to verify the failure.",
+   "priority": "medium",
+   "warnings": []
+  }
+ },
+ "proposal": {
+  "actions": [
+   {
+    "action_id": "A001",
+    "component": "comp1",
+    "action": "replace",
+    "priority": "medium",
+    "evidence_refs": [
+     {
+      "investigation_id": "cca4c56e-4250-4460-8404-104758301bdb",
+      "diagnostic_task_id": "99f5c651-a69b-49d5-83aa-bf7359f048b5",
+      "evidence_id": "E002"
+     },
+     {
+      "investigation_id": "cca4c56e-4250-4460-8404-104758301bdb",
+      "diagnostic_task_id": "99f5c651-a69b-49d5-83aa-bf7359f048b5",
+      "evidence_id": "E005"
+     },
+     {
+      "investigation_id": "cca4c56e-4250-4460-8404-104758301bdb",
+      "diagnostic_task_id": "99f5c651-a69b-49d5-83aa-bf7359f048b5",
+      "evidence_id": "E007"
+     }
+    ]
+   },
+   {
+    "action_id": "A002",
+    "component": "comp4",
+    "action": "replace",
+    "priority": "medium",
+    "evidence_refs": [
+     {
+      "investigation_id": "cca4c56e-4250-4460-8404-104758301bdb",
+      "diagnostic_task_id": "99f5c651-a69b-49d5-83aa-bf7359f048b5",
+      "evidence_id": "E002"
+     },
+     {
+      "investigation_id": "cca4c56e-4250-4460-8404-104758301bdb",
+      "diagnostic_task_id": "99f5c651-a69b-49d5-83aa-bf7359f048b5",
+      "evidence_id": "E005"
+     },
+     {
+      "investigation_id": "cca4c56e-4250-4460-8404-104758301bdb",
+      "diagnostic_task_id": "99f5c651-a69b-49d5-83aa-bf7359f048b5",
+      "evidence_id": "E007"
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 80.7
+}

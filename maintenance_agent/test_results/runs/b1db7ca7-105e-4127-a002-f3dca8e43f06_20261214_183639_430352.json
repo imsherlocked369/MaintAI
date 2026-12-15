@@ -1,0 +1,234 @@
+{
+ "investigation_id": "b1db7ca7-105e-4127-a002-f3dca8e43f06",
+ "diagnostic_task_id": "a1a46282-6a1b-4757-857f-5709bf392b64",
+ "machine_id": 11,
+ "simulation_time": "2015-12-15 14:00:00",
+ "guard": false,
+ "summary": "Machine 11. Now: 2015-12-15 14:00. Deadline: 2015-12-16 14:00.\nFlagged parts: comp3. Not flagged: comp1, comp2, comp4.\nRecent error codes (last 24 hours): error4 x1, rising.",
+ "tool_calls": [
+  {
+   "tool": "get_inspection_procedure",
+   "input": {
+    "error_codes": [
+     "error4"
+    ]
+   },
+   "result": {
+    "likely_parts": [
+     "comp3"
+    ],
+    "unknown_codes": [],
+    "inspect": {
+     "hours": 1,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Check the part for wear and damage",
+      "Record what was found"
+     ]
+    },
+    "replace": {
+     "hours": 2,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Replace the part",
+      "Test run the machine",
+      "Record the replacement"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "get_maintenance_history",
+   "input": {},
+   "result": {
+    "comp1": "replaced 14 days ago",
+    "comp2": "replaced 89 days ago",
+    "comp3": "replaced 74 days ago",
+    "comp4": "replaced 29 days ago"
+   }
+  },
+  {
+   "tool": "get_existing_work_orders",
+   "input": {},
+   "result": []
+  },
+  {
+   "tool": "get_available_engineers",
+   "input": {},
+   "result": {
+    "now": "2015-12-15 14:00",
+    "deadline": "2015-12-16 14:00",
+    "engineers": [
+     {
+      "engineer": "E1",
+      "on_call": false,
+      "free": [
+       "2015-12-16 06:00 to 2015-12-16 14:00"
+      ]
+     },
+     {
+      "engineer": "E2",
+      "on_call": false,
+      "free": []
+     },
+     {
+      "engineer": "E3",
+      "on_call": false,
+      "free": [
+       "2015-12-15 22:00 to 2015-12-16 06:00"
+      ]
+     },
+     {
+      "engineer": "E4",
+      "on_call": true,
+      "free": [
+       "2015-12-15 14:00 to 2015-12-16 14:00"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "check_schedule",
+   "input": {
+    "action": "replace",
+    "parts": [
+     "comp3"
+    ],
+    "engineer": "E3",
+    "start": "2015-12-15 22:00"
+   },
+   "result": {
+    "ok": true,
+    "end": "2015-12-16 00:00",
+    "problems": [],
+    "warnings": []
+   }
+  },
+  {
+   "tool": "create_work_order_draft",
+   "input": {
+    "action": "replace",
+    "parts": [
+     "comp3"
+    ],
+    "engineer": "E3",
+    "start": "2015-12-15 22:00",
+    "reason": "Part comp3 is flagged, error4 points to it, and it was replaced more than 30 days ago."
+   },
+   "result": {
+    "ok": true,
+    "draft_id": 2,
+    "priority": "medium",
+    "end": "2015-12-16 00:00",
+    "warnings": []
+   }
+  },
+  {
+   "tool": "check_schedule",
+   "input": {
+    "action": "inspect",
+    "parts": [
+     "comp3"
+    ],
+    "engineer": "E3",
+    "start": "2015-12-15 22:00"
+   },
+   "result": {
+    "ok": true,
+    "end": "2015-12-15 23:00",
+    "problems": [],
+    "warnings": []
+   }
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "status": "plan",
+    "reason": "Part comp3 is flagged, error4 points to it, and it was replaced over 30 days ago. Engineer E3 is available before the deadline.",
+    "draft_id": 2,
+    "alt_action": "inspect",
+    "alt_parts": [
+     "comp3"
+    ],
+    "alt_engineer": "E3",
+    "alt_start": "2015-12-15 22:00",
+    "alt_reason": "Inspection instead of replacement to verify the failure.",
+    "message": ""
+   },
+   "result": "answer received"
+  }
+ ],
+ "model": "jwwqblcgkizlhxjjbkcp",
+ "answer": {
+  "status": "plan",
+  "reason": "Part comp3 is flagged, error4 points to it, and it was replaced over 30 days ago. Engineer E3 is available before the deadline.",
+  "draft_id": 2,
+  "alt_action": "inspect",
+  "alt_parts": [
+   "comp3"
+  ],
+  "alt_engineer": "E3",
+  "alt_start": "2015-12-15 22:00",
+  "alt_reason": "Inspection instead of replacement to verify the failure.",
+  "message": ""
+ },
+ "checked": {
+  "status": "plan",
+  "reason": "Part comp3 is flagged, error4 points to it, and it was replaced over 30 days ago. Engineer E3 is available before the deadline.",
+  "message": "",
+  "notes": [],
+  "recommended": {
+   "draft_id": 2,
+   "action": "replace",
+   "parts": [
+    "comp3"
+   ],
+   "engineer": "E3",
+   "start": "2015-12-15 22:00",
+   "end": "2015-12-16 00:00",
+   "priority": "medium",
+   "warnings": []
+  },
+  "alternative": {
+   "action": "inspect",
+   "parts": [
+    "comp3"
+   ],
+   "engineer": "E3",
+   "start": "2015-12-15 22:00",
+   "end": "2015-12-15 23:00",
+   "reason": "Inspection instead of replacement to verify the failure.",
+   "priority": "medium",
+   "warnings": []
+  }
+ },
+ "proposal": {
+  "actions": [
+   {
+    "action_id": "A001",
+    "component": "comp3",
+    "action": "replace",
+    "priority": "medium",
+    "evidence_refs": [
+     {
+      "investigation_id": "b1db7ca7-105e-4127-a002-f3dca8e43f06",
+      "diagnostic_task_id": "a1a46282-6a1b-4757-857f-5709bf392b64",
+      "evidence_id": "E002"
+     },
+     {
+      "investigation_id": "b1db7ca7-105e-4127-a002-f3dca8e43f06",
+      "diagnostic_task_id": "a1a46282-6a1b-4757-857f-5709bf392b64",
+      "evidence_id": "E006"
+     },
+     {
+      "investigation_id": "b1db7ca7-105e-4127-a002-f3dca8e43f06",
+      "diagnostic_task_id": "a1a46282-6a1b-4757-857f-5709bf392b64",
+      "evidence_id": "E008"
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 20.9
+}

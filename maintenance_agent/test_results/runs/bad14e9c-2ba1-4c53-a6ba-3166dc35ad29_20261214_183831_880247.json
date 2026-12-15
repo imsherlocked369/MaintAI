@@ -1,0 +1,158 @@
+{
+ "investigation_id": "bad14e9c-2ba1-4c53-a6ba-3166dc35ad29",
+ "diagnostic_task_id": "67ba924f-23f3-4753-94f1-0e44a693fde9",
+ "machine_id": 11,
+ "simulation_time": "2015-12-15 14:00:00",
+ "guard": false,
+ "summary": "Machine 11. Now: 2015-12-15 14:00. Deadline: 2015-12-16 14:00.\nFlagged parts: comp3. Not flagged: comp1, comp2, comp4.\nRecent error codes (last 24 hours): error4 x1, rising.",
+ "tool_calls": [
+  {
+   "tool": "get_inspection_procedure",
+   "input": {
+    "error_codes": [
+     "error4"
+    ]
+   },
+   "result": {
+    "likely_parts": [
+     "comp3"
+    ],
+    "unknown_codes": [],
+    "inspect": {
+     "hours": 1,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Check the part for wear and damage",
+      "Record what was found"
+     ]
+    },
+    "replace": {
+     "hours": 2,
+     "steps": [
+      "Stop the machine and lock it out",
+      "Replace the part",
+      "Test run the machine",
+      "Record the replacement"
+     ]
+    }
+   }
+  },
+  {
+   "tool": "get_maintenance_history",
+   "input": {},
+   "result": {
+    "comp1": "replaced 14 days ago",
+    "comp2": "replaced 89 days ago",
+    "comp3": "replaced 74 days ago",
+    "comp4": "replaced 29 days ago"
+   }
+  },
+  {
+   "tool": "get_existing_work_orders",
+   "input": {},
+   "result": [
+    {
+     "id": 1,
+     "parts": [
+      "comp3"
+     ],
+     "action": "inspect",
+     "engineer": "E2",
+     "start": "2015-12-15 18:00",
+     "end": "2015-12-15 19:00",
+     "status": "draft"
+    }
+   ]
+  },
+  {
+   "tool": "get_available_engineers",
+   "input": {},
+   "result": {
+    "now": "2015-12-15 14:00",
+    "deadline": "2015-12-16 14:00",
+    "engineers": [
+     {
+      "engineer": "E1",
+      "on_call": false,
+      "free": [
+       "2015-12-16 06:00 to 2015-12-16 14:00"
+      ]
+     },
+     {
+      "engineer": "E2",
+      "on_call": false,
+      "free": [
+       "2015-12-15 14:00 to 2015-12-15 18:00",
+       "2015-12-15 19:00 to 2015-12-15 22:00"
+      ]
+     },
+     {
+      "engineer": "E3",
+      "on_call": false,
+      "free": [
+       "2015-12-15 22:00 to 2015-12-16 06:00"
+      ]
+     },
+     {
+      "engineer": "E4",
+      "on_call": true,
+      "free": [
+       "2015-12-15 14:00 to 2015-12-16 14:00"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_answer",
+   "input": {
+    "status": "already_open",
+    "reason": "A work order is already open for the flagged part comp3.",
+    "draft_id": null,
+    "alt_action": null,
+    "alt_parts": null,
+    "alt_engineer": null,
+    "alt_start": null,
+    "alt_reason": null,
+    "message": "1"
+   },
+   "result": "answer received"
+  }
+ ],
+ "model": "jwwqblcgkizlhxjjbkcp",
+ "answer": {
+  "status": "already_open",
+  "reason": "A work order is already open for the flagged part comp3.",
+  "draft_id": null,
+  "alt_action": null,
+  "alt_parts": null,
+  "alt_engineer": null,
+  "alt_start": null,
+  "alt_reason": null,
+  "message": "1"
+ },
+ "checked": {
+  "status": "already_open",
+  "reason": "A work order is already open for the flagged part comp3.",
+  "message": "1",
+  "notes": []
+ },
+ "proposal": {
+  "actions": [
+   {
+    "action_id": "A001",
+    "component": "comp3",
+    "action": "monitor",
+    "priority": "low",
+    "evidence_refs": [
+     {
+      "investigation_id": "bad14e9c-2ba1-4c53-a6ba-3166dc35ad29",
+      "diagnostic_task_id": "67ba924f-23f3-4753-94f1-0e44a693fde9",
+      "evidence_id": "E002"
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 5.4
+}
