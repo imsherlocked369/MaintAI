@@ -18,7 +18,7 @@ from openai import AsyncOpenAI
 
 AGENT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AGENT_DIR.parent))  # so the maintenance_agent package is found from any folder
-from maintenance_agent.tools.maintenance import HORIZON_HOURS, MaintenanceTools, open_db
+from maintenance_agent.tools.maintenance import HORIZON_HOURS, MaintenanceTools, open_db, update_work_orders
 
 ################ Parameters ################
 
@@ -277,10 +277,20 @@ async def run_case(view, db_path=DB_PATH):
         log_dic['log_file'] = str(save_log(log_dic))
 
 
-async def plan_maintenance(view):
-    """The Supervisor's maintenance_invoker: a maintenance_input view in, a contract proposal out."""
-    proposal, _ = await run_case(view)
+async def plan_maintenance(view, db_path=DB_PATH):
+    """The Supervisor's maintenance_invoker: a maintenance_input view in, a contract proposal out.
+    For a fresh database per run, pass functools.partial(plan_maintenance, db_path=...)."""
+    proposal, _ = await run_case(view, db_path)
     return proposal
+
+
+def record_decision(work_order_ids, approved, db_path=DB_PATH):
+    """Called by the Supervisor after the human decision, so the work orders follow it."""
+    db = open_db(db_path)
+    try:
+        return update_work_orders(db, work_order_ids, approved)
+    finally:
+        db.close()
 
 
 if __name__ == '__main__':

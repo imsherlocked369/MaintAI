@@ -76,6 +76,20 @@ def insert_work_order(db, order):
     db.commit()  # written at once, so a crash does not lose the draft
     return cursor.lastrowid
 
+
+def update_work_orders(db, work_order_ids, approved):
+    """After the human decision: approved drafts stay booked, rejected ones are cancelled. Returns the number changed."""
+    if type(approved) is not bool or not all(type(i) is int for i in work_order_ids):
+        raise ValueError('work_order_ids must be integers and approved True or False')
+    # only drafts change, so a decision cannot reopen a cancelled or replaced order
+    status = 'approved' if approved else 'cancelled'
+    changed = 0
+    for work_order_id in work_order_ids:
+        changed += db.execute("UPDATE work_orders SET status = ? WHERE id = ? AND status = 'draft'",
+                              (status, work_order_id)).rowcount
+    db.commit()
+    return changed
+
 ################ Priority ################
 
 def get_priority(action, on_call, part_is_new, errors_mismatch):
@@ -389,6 +403,17 @@ if __name__ == '__main__':
     assert get_priority('inspect', False, True, False) == 'low'
     assert get_priority('inspect', False, False, True) == 'low'
     assert get_priority('replace', False, True, False) == 'medium'
+
+    ## The human decision: an approved draft keeps blocking, a rejected one releases the engineer and the part
+    assert update_work_orders(db, [draft['draft_id']], True) == 1
+    assert update_work_orders(db, [call_out['draft_id']], False) == 1
+    assert update_work_orders(db, [call_out['draft_id']], True) == 0  # a cancelled order is not reopened
+    status_dic = dict(db.execute('SELECT id, status FROM work_orders').fetchall())
+    print(f'after the decisions: {status_dic}')
+    assert status_dic[draft['draft_id']] == 'approved' and status_dic[call_out['draft_id']] == 'cancelled'
+    decided_tools = MaintenanceTools(dict(case, case_id=4), db)
+    assert not decided_tools.check_schedule('inspect', ['comp3'], 'E2', '2015-12-15 18:00')['ok']  # approved
+    assert decided_tools.check_schedule('inspect', ['comp2'], 'E4', '2015-12-15 23:00')['ok']  # cancelled
 
     ## The tool-call limit: tools refuse after MAX_TOOL_CALLS calls, but submit_answer still works
     limit_tools = MaintenanceTools(case, db)

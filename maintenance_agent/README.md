@@ -55,7 +55,7 @@ from supervisor_agent import SupervisorAgent
 supervisor = SupervisorAgent(maintenance_invoker=plan_maintenance)
 ```
 
-The async function receives the view from `SharedMemory.maintenance_input` and returns the proposal. The work orders are saved in `maintenance_agent/results/work_orders.db` and kept between runs, so the agent also sees the open orders of earlier cases. To start with no work orders, delete `maintenance_agent/results/work_orders.db`. The connection with the Supervisor was tested on DEV02, with the Diagnostic agent's stored result in place of a live run. The Supervisor recorded the plan, paused for the human approval, and finished with the outcome `maintenance_plan_approved` (see `test_results/supervisor_check/`).
+The async function receives the view from `SharedMemory.maintenance_input` and returns the proposal. The work orders are saved in `maintenance_agent/results/work_orders.db` and kept between runs, so the agent also sees the open orders of earlier cases. For a separate database, for example one per evaluation run, `functools.partial(plan_maintenance, db_path=...)` can be passed as the invoker. After the human decision, `record_decision(work_order_ids, approved)` sets the work orders to approved or cancelled, and a cancelled order no longer blocks the engineer and the part. The connection with the Supervisor was tested on DEV02, with the Diagnostic agent's stored result in place of a live run. The Supervisor recorded the plan, paused for the human approval, and finished with the outcome `maintenance_plan_approved` (see `test_results/supervisor_check/`).
 
 ## Design
 
@@ -182,7 +182,7 @@ However, three runs per case are few, and the cases are small. Moreover, the age
 
 - The engineers and the steps of the procedures are made up, and spare parts are left out. Hence, the plans show how the agent works, not how a real factory would plan its maintenance.
 - The agent has been run with the Supervisor only once, on DEV02 with the Diagnostic agent's stored result, so a run of all three agents is still missing.
-- Approving or rejecting a plan in Shared Memory does not change the status of its work order. Therefore, the draft of a rejected plan still blocks the engineer and the part until its time slot has passed.
+- The Supervisor does not call `record_decision` yet, since the proposal has no work-order ID until the contract is extended. Until then, the draft of a rejected plan still blocks the engineer and the part until its time slot has passed.
 - After a rejection, the agent does not get the human's reason, since the decision has no field for it, so a new plan cannot take it into account.
 - Jobs start on the hour, like the times in the dataset, and take a fixed time per part.
 - The tests cover 9 cases with three runs each, and only Gemma 4 31B was used. Another model may follow the instructions differently.
